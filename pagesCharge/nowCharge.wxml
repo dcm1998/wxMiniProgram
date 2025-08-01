@@ -1,0 +1,89 @@
+<view class="now-charge data-v-4d997955">
+    <nav-custom bind:__l="__l" class="data-v-4d997955" isBack="{{true}}" isBackHome="{{!isDetail}}" vueId="65963251-1" vueSlots="{{['content']}}">
+        <view class="data-v-4d997955" slot="content">正在充电</view>
+    </nav-custom>
+    <view class="charge_process data-v-4d997955">
+        <view class="process_line data-v-4d997955" style="{{'transform:'+'rotate('+-135+percent+'deg)'+';'}}"></view>
+        <view class="process_line_cell data-v-4d997955">
+            <view class="process_line_cell_number data-v-4d997955">正在充电中<text class="tips data-v-4d997955">...</text>
+            </view>
+            <view class="process_line_cell_time data-v-4d997955">实时功率<text class="time data-v-4d997955">{{''+(currentPower||0)+''}}</text>W</view>
+        </view>
+    </view>
+    <view class="car_img data-v-4d997955"></view>
+    <view class="charge_name data-v-4d997955">
+        <image class="data-v-4d997955" mode="aspectFit" src="/pagesCharge/static/nowCharge/fuwu.png"></image>
+        <text class="data-v-4d997955">{{''+(orderInfo.stationName||'吉利汽车服务中心')+''}}</text>
+    </view>
+    <view class="charge_data data-v-4d997955">
+        <view class="data_cell flex item-center justify-between data-v-4d997955">
+            <view class="cell_item flex item-center justify-center data-v-4d997955">
+                <image class="data-v-4d997955" mode="aspectFit" src="/pagesCharge/static/nowCharge/dangqian.png"></image>
+                <view class="cell_item_word data-v-4d997955">
+                    <view class="number data-v-4d997955">{{''+(orderInfo.totalPower||0)+''}}<text class="tips data-v-4d997955">度</text>
+                    </view>
+                    <view class="desc data-v-4d997955">当前充电电量</view>
+                </view>
+            </view>
+            <view class="cell_item flex item-center justify-center data-v-4d997955">
+                <image class="data-v-4d997955" mode="aspectFit" src="/pagesCharge/static/nowCharge/shichang.png"></image>
+                <view class="cell_item_word data-v-4d997955">
+                    <view class="number data-v-4d997955">{{''+(orderInfo.chargeDuration||0)+''}}</view>
+                    <view class="desc data-v-4d997955">已充电时长</view>
+                </view>
+            </view>
+        </view>
+        <view class="data_cell flex item-center justify-between data-v-4d997955">
+            <view class="cell_item flex item-center justify-center data-v-4d997955">
+                <image class="data-v-4d997955" mode="aspectFit" src="/pagesCharge/static/nowCharge/dianliu.png"></image>
+                <view class="cell_item_word data-v-4d997955">
+                    <view class="number data-v-4d997955">{{''+(orderInfo.actualCurrent||0)+''}}<text class="tips data-v-4d997955">A</text>
+                    </view>
+                    <view class="desc data-v-4d997955">实时电流</view>
+                </view>
+            </view>
+            <view class="cell_item flex item-center justify-center data-v-4d997955">
+                <image class="data-v-4d997955" mode="aspectFit" src="/pagesCharge/static/nowCharge/shiji.png"></image>
+                <view class="cell_item_word data-v-4d997955">
+                    <view class="number data-v-4d997955">{{''+(orderInfo.actualVoltage||0)+''}}<text class="tips data-v-4d997955">V</text>
+                    </view>
+                    <view class="desc data-v-4d997955">实时电压</view>
+                </view>
+            </view>
+        </view>
+    </view>
+    <view class="charge_info data-v-4d997955">
+        <view class="cell data-v-4d997955">
+            <view class="cell_item flex item-center justify-between data-v-4d997955">
+                <view class="name data-v-4d997955">充电设备编号</view>
+                <view class="desc data-v-4d997955">{{''+(orderInfo.connectorId||'-')+''}}</view>
+            </view>
+            <view class="cell_item flex item-center justify-between data-v-4d997955">
+                <view class="name data-v-4d997955">订单编编号</view>
+                <view class="desc data-v-4d997955">{{''+(orderInfo.orderNo||'-')+''}}</view>
+            </view>
+            <view class="cell_item flex item-center justify-between data-v-4d997955">
+                <view class="name data-v-4d997955">充电开始时间</view>
+                <view class="desc data-v-4d997955">{{''+(orderInfo.startTime||'-')+''}}</view>
+            </view>
+        </view>
+    </view>
+    <view class="bottom_cell flex item-center justify-between data-v-4d997955">
+        <view class="info data-v-4d997955">
+            <view class="number data-v-4d997955">{{''+(orderInfo.totalMoney||0)+''}}<text class="tips data-v-4d997955">元</text>
+            </view>
+            <view class="desc data-v-4d997955">当前充电金额</view>
+        </view>
+        <view bindtap="__e" class="btn data-v-4d997955" data-event-opts="{{[ [ 'tap',[ [ 'e0',['$event'] ] ] ] ]}}">停止充电</view>
+    </view>
+    <u-popup bind:__l="__l" bind:close="__e" class="data-v-4d997955" closeOnClickOverlay="{{true}}" data-event-opts="{{[ [ '^close',[ ['e1'] ] ] ]}}" mode="center" round="{{10}}" safeAreaInsetBottom="{{false}}" show="{{showPopup}}" vueId="65963251-2" vueSlots="{{['default']}}">
+        <view class="popup-cell data-v-4d997955">
+            <view class="title data-v-4d997955">确认要结束充电吗</view>
+            <view class="tips data-v-4d997955">结束充电后，系统将会计算本次充电的费用，请完成支付～</view>
+            <view class="choose_btn flex item-center justify-around data-v-4d997955">
+                <view bindtap="__e" class="cancel_btn data-v-4d997955" data-event-opts="{{[ [ 'tap',[ [ 'e2',['$event'] ] ] ] ]}}">取消</view>
+                <button bindtap="__e" class="sure_btn data-v-4d997955" data-event-opts="{{[ [ 'tap',[ [ 'endCharge',['$event'] ] ] ] ]}}" disabled="{{isLoading}}" loading="{{isLoading}}">确认</button>
+            </view>
+        </view>
+    </u-popup>
+</view>

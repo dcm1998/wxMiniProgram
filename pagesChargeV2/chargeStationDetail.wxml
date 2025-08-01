@@ -1,0 +1,208 @@
+<view class="data-v-7008d758">
+    <map class="data-v-7008d758" id="mymap" style="display:none;"></map>
+    <cu-custom bgImage="https://img.lgfw24hours.com:8443/upload/parkingManage/2023-12-21/1703145140335Theme=Light@2x.png" bind:__l="__l" class="data-v-7008d758" isBack="{{true}}" vueId="dddad6a4-1" vueSlots="{{['content']}}">
+        <view class="data-v-7008d758" slot="content">站点信息</view>
+    </cu-custom>
+    <view class="info data-v-7008d758">
+        <view class="_div data-v-7008d758" style="position:relative;">
+            <scroll-view class="scroll-view_H data-v-7008d758" scrollLeft="0" scrollX="true">
+                <view class="scroll-view-item_H data-v-7008d758" wx:for="{{pics}}" wx:key="id">
+                    <view bindtap="__e" class="scrollImage data-v-7008d758" data-event-opts="{{[ [ 'tap',[ [ 'handlePicturePreview',[index] ] ] ] ]}}" style="{{'background-image:url('+item+');width: 326rpx;height: 180rpx;background-size: cover;'}}"></view>
+                </view>
+            </scroll-view>
+            <view class="pages data-v-7008d758">{{'共'+$root.g0+'张'}}</view>
+        </view>
+        <view class="form-cell data-v-7008d758">
+            <view class="station data-v-7008d758">{{stationInfo.stationName||'-'}}</view>
+            <view class="service data-v-7008d758">
+                <text class="title data-v-7008d758">充电服务时间</text>{{''+(stationInfo.busineHours||'-')+''}}</view>
+            <view class="flex item-center justify-between data-v-7008d758">
+                <view class="data-v-7008d758">
+                    <view class="service data-v-7008d758">{{stationInfo.address||'-'}}</view>
+                    <view class="distance data-v-7008d758">{{'距离您当前位置约 '+(stationInfo.location.distance||'0 km')}}</view>
+                </view>
+                <view bindtap="__e" class="navi data-v-7008d758" data-event-opts="{{[ [ 'tap',[ [ 'startNavi',['$event'] ] ] ] ]}}">
+                    <image class="naviImage data-v-7008d758" mode="aspectFit" src="/static/charging/navi.png"></image>
+                    <view class="naviText data-v-7008d758">导航</view>
+                </view>
+            </view>
+            <view class="left_cell flex item-center data-v-7008d758">
+                <view class="slow_btn flex item-center justify-center data-v-7008d758">
+                    <view class="slow_word data-v-7008d758">慢</view>
+                    <text class="other data-v-7008d758">{{''+(stationInfo.alternating.free||0)+''}}</text>
+                    <text class="total data-v-7008d758">{{'/'+(stationInfo.alternating.total||0)+''}}</text>
+                </view>
+                <view class="fast_btn flex item-center justify-center data-v-7008d758">
+                    <view class="fast_word data-v-7008d758">快</view>
+                    <text class="other data-v-7008d758">{{''+(stationInfo.direct.free||0)+''}}</text>
+                    <text class="total data-v-7008d758">{{'/'+(stationInfo.direct.total||0)+''}}</text>
+                </view>
+            </view>
+        </view>
+        <card-panel bind:__l="__l" bind:moreClickCallBack="__e" class="form-cell2 data-v-7008d758" customTitle="{{true}}" data-event-opts="{{[ [ '^moreClickCallBack',[ [ 'moreClickCallBack',['cost'] ] ] ] ]}}" moreText="价格明细" style="position:relative;" vueId="dddad6a4-2" vueSlots="{{['default','title']}}">
+            <view class="priceInfo flex_row data-v-7008d758" slot="title" style="{{'padding-top:'+(isDiscount?'14rpx':'2rpx')+';'}}">
+                <view class="icon data-v-7008d758"></view>
+                <view class="data-v-7008d758" style="font-weight:600;">价格说明</view>
+            </view>
+            <view class="data-v-7008d758" style="display:flex;justify-content:space-between;align-items:center;margin:20rpx 0;padding:8rpx;border-radius:8rpx;">
+                <view bindtap="__e" class="data-v-7008d758" data-event-opts="{{[ [ 'tap',[ [ 'handleChargePirce',[index,'$0'],[ [ ['chargePirceTypes','',index,'value'] ] ] ] ] ] ]}}" style="{{'font-size:22rpx;width:100%;text-align:center;padding:8rpx 0;border-radius:8rpx;'+'color:'+(curPriceTab==index?'#ffffff':'#3C3D43')+';'+'background:'+(curPriceTab==index?'#246bfd':'#F3F3F3;')+';'}}" wx:for="{{chargePirceTypes}}" wx:key="index">
+                    <view class="data-v-7008d758">{{item.label}}</view>
+                </view>
+            </view>
+            <view class="flex_row_bet data-v-7008d758">
+                <view class="feeBox data-v-7008d758">
+                    <view class="data-v-7008d758">
+                        <view class="currentBox data-v-7008d758">当前</view>
+                        <view class="data-v-7008d758" style="margin-top:12rpx;font-weight:600;">{{''+(timeFees[isCurrentFeeIndex].startTime||'')+'-'+(timeFees[isCurrentFeeIndex].endTime||'')+''}}</view>
+                    </view>
+                    <view class="data-v-7008d758" wx:if="{{stationInfo.discountType==0}}">
+                        <view class="data-v-7008d758">电费</view>
+                        <view class="data-v-7008d758" style="margin-top:26rpx;font-weight:600;" wx:if="{{timeFees&&timeFees[isCurrentFeeIndex]&&timeFees[isCurrentFeeIndex].elecFee}}">{{''+$root.m0}}</view>
+                    </view>
+                    <view class="data-v-7008d758" wx:if="{{stationInfo.discountType==0}}">
+                        <view class="data-v-7008d758">服务费</view>
+                        <view class="data-v-7008d758" style="margin-top:26rpx;font-weight:600;" wx:if="{{timeFees&&timeFees[isCurrentFeeIndex]&&timeFees[isCurrentFeeIndex].servFee}}">{{''+$root.m1}}</view>
+                    </view>
+                    <view class="data-v-7008d758" style="text-align:right;">
+                        <view class="data-v-7008d758" style="color:#333333;">价格(元/度)</view>
+                        <view class="data-v-7008d758" style="margin-top:6rpx;font-size:42rpx;font-weight:600;" wx:if="{{timeFees&&timeFees[isCurrentFeeIndex]&&timeFees[isCurrentFeeIndex].totalFee}}">{{''+$root.m2+''}}</view>
+                    </view>
+                </view>
+                <view class="vipBox flex_column data-v-7008d758" style="margin-left:20rpx;align-items:flex-start;" wx:if="{{stationInfo.discountType!=0&&timeFees&&timeFees[isCurrentFeeIndex]&&timeFees[isCurrentFeeIndex].totalFee}}">
+                    <view class="small bold data-v-7008d758" style="color:#333333;">{{$root.m3}}</view>
+                    <view class="data-v-7008d758" style="font-size:48rpx;font-weight:600;color:#246bfd;">{{''+$root.m4+''}}<label class="_span data-v-7008d758" style="font-size:20rpx;color:#333333;font-weight:500;">元/度</label>
+                    </view>
+                </view>
+            </view>
+        </card-panel>
+        <card-panel bind:__l="__l" bind:moreClickCallBack="__e" class="form-cell2 data-v-7008d758" customTitle="{{true}}" data-event-opts="{{[ [ '^moreClickCallBack',[ [ 'moreClickCallBack',['connector'] ] ] ] ]}}" moreText="查看更多" vueId="dddad6a4-3" vueSlots="{{['default','title']}}">
+            <view class="priceInfo flex_row data-v-7008d758" slot="title" style="{{'padding-top:'+(isDiscount?'14rpx':'2rpx')+';'}}">
+                <view class="icon data-v-7008d758"></view>
+                <view class="data-v-7008d758" style="font-weight:600;">充电枪信息</view>
+            </view>
+            <view class="task-list data-v-7008d758">
+                <view class="{{['data-v-7008d758','task-list-item',item.m5]}}" wx:for="{{$root.l0}}" wx:key="index">
+                    <view class="task-list-item data-v-7008d758">
+                        <view class="{{['task-list-baseStatus','data-v-7008d758','task-list-status',item.m6]}}">{{''+item[$orig].status+''}}</view>
+                        <view class="task-list-title data-v-7008d758">
+                            <view class="data-v-7008d758">{{item[$orig].connectorId}}</view>
+                            <view class="task-list-tags data-v-7008d758">
+                                <view class="task-list-tag data-v-7008d758">{{''+(item[$orig].equipmentType==1?'交流':item[$orig].equipmentType==2?'直流':item[$orig].equipmentType==3?'交直流一体':'')+''}}</view>
+                                <view class="task-list-tag data-v-7008d758">{{item[$orig].power}}</view>
+                            </view>
+                        </view>
+                    </view>
+                    <view bindtap="__e" class="task-list-power data-v-7008d758" data-event-opts="{{[ [ 'tap',[ [ 'handleCopy',['$0'],[ [ ['fourEquipmentList','',index,'connectorId'] ] ] ] ] ] ]}}">
+                        <image class="data-v-7008d758" src="/static/charging/copy_icon.png" style="width:36rpx;height:36rpx;"></image>
+                    </view>
+                </view>
+            </view>
+        </card-panel>
+        <u-popup bind:__l="__l" bind:close="__e" class="data-v-7008d758" data-event-opts="{{[ [ '^close',[ ['closeDialog'] ] ] ]}}" round="{{10}}" show="{{showPriceDesc}}" vueId="dddad6a4-4" vueSlots="{{['default']}}">
+            <view class="popup-announcement data-v-7008d758" style="padding:32rpx 0;">
+                <view class="popup-title data-v-7008d758">价格详情</view>
+                <view class="flex data-v-7008d758" style="justify-content:space-between;padding:0 42rpx 20rpx;font-size:20rpx;color:#95979e;">
+                    <view class="data-v-7008d758" style="width:150rpx;color:#767676;font-size:20rpx;">时段</view>
+                    <view class="data-v-7008d758" style="text-align:center;width:150rpx;">
+                        <view class="data-v-7008d758" style="color:#767676;font-size:24rpx;padding-right:30rpx;">类型</view>
+                    </view>
+                    <view class="data-v-7008d758" style="text-align:center;">
+                        <view class="data-v-7008d758" style="color:#767676;font-size:24rpx;">价格</view>
+                        <view class="data-v-7008d758">(元/度)</view>
+                    </view>
+                    <view class="data-v-7008d758">=</view>
+                    <view class="data-v-7008d758" style="text-align:center;">
+                        <view class="data-v-7008d758" style="color:#767676;font-size:24rpx;">电费</view>
+                        <view class="data-v-7008d758">(元/度)</view>
+                    </view>
+                    <view class="data-v-7008d758">+</view>
+                    <view class="data-v-7008d758" style="text-align:center;">
+                        <view class="data-v-7008d758" style="color:#767676;font-size:24rpx;">服务费</view>
+                        <view class="data-v-7008d758">(元/度)</view>
+                    </view>
+                </view>
+                <scroll-view class="price-list data-v-7008d758" scrollY="true">
+                    <view class="{{['price-list-item','data-v-7008d758',isCurrentFeeIndex==index?'active':'']}}" wx:for="{{$root.l1}}" wx:key="index">
+                        <view class="time data-v-7008d758">{{item[$orig].startTime+'-'+item[$orig].endTime}}</view>
+                        <view class="priceBox flex_column data-v-7008d758" style="flex:1;">
+                            <view class="feeTopImgBox data-v-7008d758" wx:if="{{item.m7}}">
+                                <view class="white feeType box-label-bg data-v-7008d758" style="width:210rpx !important;">当前时段 | 全天最低</view>
+                            </view>
+                            <block wx:else>
+                                <view class="feeTopImgBox data-v-7008d758" wx:if="{{item.m8}}">
+                                    <view class="white feeType box-label-bg data-v-7008d758" style="width:100rpx;">{{''+(isCurrentFeeIndex==index?'当前时段':'全天最低')}}</view>
+                                </view>
+                            </block>
+                            <view class="upPrice flex_row data-v-7008d758" style="width:100%;">
+                                <view class="price priceItemType data-v-7008d758">
+                                    <view class="small gray data-v-7008d758">日常价</view>
+                                </view>
+                                <view class="price priceItem data-v-7008d758">
+                                    <view class="data-v-7008d758">{{item.m9}}</view>
+                                </view>
+                                <view class="electricity priceItem data-v-7008d758">
+                                    <view class="data-v-7008d758">{{item.m10}}</view>
+                                </view>
+                                <view class="service priceItem data-v-7008d758">
+                                    <view class="data-v-7008d758">{{item.m11}}</view>
+                                </view>
+                            </view>
+                            <view class="vipPrice flex_row data-v-7008d758" style="width:100%;" wx:if="{{stationInfo.discountType!=0}}">
+                                <view class="price priceItemType data-v-7008d758">
+                                    <view class="small chooseColor data-v-7008d758">{{$root.m12}}</view>
+                                </view>
+                                <view class="price priceItem chooseColor data-v-7008d758">
+                                    <view class="data-v-7008d758">{{item.m13}}</view>
+                                </view>
+                                <view class="electricity priceItem data-v-7008d758">
+                                    <view class="data-v-7008d758">{{item.m14}}</view>
+                                </view>
+                                <view class="service priceItem data-v-7008d758">
+                                    <view class="data-v-7008d758">{{item.m15}}</view>
+                                </view>
+                            </view>
+                        </view>
+                    </view>
+                </scroll-view>
+                <image bindtap="__e" class="close data-v-7008d758" data-event-opts="{{[ [ 'tap',[ ['closeDialog'] ] ] ]}}" mode="widthFix" src="/static/charging/icon_close.png"></image>
+            </view>
+        </u-popup>
+        <u-popup bind:__l="__l" bind:close="__e" class="data-v-7008d758" data-event-opts="{{[ [ '^close',[ ['closeDialog'] ] ] ]}}" round="{{10}}" show="{{showTaskDesc}}" vueId="dddad6a4-5" vueSlots="{{['default']}}">
+            <view class="popup-announcement data-v-7008d758">
+                <view class="popup-title data-v-7008d758">充电桩信息</view>
+                <view class="task-tab data-v-7008d758">
+                    <view bindtap="__e" class="{{['task-tab-item','data-v-7008d758',currentTabIndex===2?'active':'']}}" data-event-opts="{{[ [ 'tap',[ [ 'handlMoreTabChange',[2] ] ] ] ]}}">
+                        <view class="data-v-7008d758" style="position:relative;display:inline-block;">快充<view class="underline data-v-7008d758" wx:if="{{currentTabIndex===2}}"></view>
+                        </view>
+                    </view>
+                    <view bindtap="__e" class="{{['task-tab-item','data-v-7008d758',currentTabIndex===1?'active':'']}}" data-event-opts="{{[ [ 'tap',[ [ 'handlMoreTabChange',[1] ] ] ] ]}}">
+                        <view class="data-v-7008d758" style="position:relative;display:inline-block;">慢充<view class="underline data-v-7008d758" wx:if="{{currentTabIndex===1}}"></view>
+                        </view>
+                    </view>
+                </view>
+                <scroll-view class="task-list data-v-7008d758" scrollY="true" style="height:1000rpx;">
+                    <view class="{{['data-v-7008d758','task-list-item',item.m16]}}" style="height:96rpx;padding:16rpx 18rpx;margin-bottom:16rpx;background:#FAFAFA;border-radius:4rpx;" wx:for="{{$root.l2}}" wx:key="index">
+                        <view class="task-list-item data-v-7008d758">
+                            <view class="{{['task-list-baseStatus','data-v-7008d758','task-list-status',item.m17]}}">{{''+item[$orig].status}}</view>
+                            <view class="task-list-title data-v-7008d758">
+                                <view class="data-v-7008d758">{{item[$orig].connectorId}}</view>
+                                <view class="task-list-tags data-v-7008d758">
+                                    <view class="task-list-tag data-v-7008d758">{{item[$orig].equipmentType==1?'交流':item[$orig].equipmentType==2?'直流':item[$orig].equipmentType==3?'交直流一体':''}}</view>
+                                    <view class="task-list-tag data-v-7008d758">{{item[$orig].power}}</view>
+                                </view>
+                            </view>
+                        </view>
+                        <view bindtap="__e" class="task-list-power data-v-7008d758" data-event-opts="{{[ [ 'tap',[ [ 'handleCopy',['$0'],[ [ ['getEquipmentList','',index,'connectorId'] ] ] ] ] ] ]}}">
+                            <image class="data-v-7008d758" src="/static/charging/copy_icon.png" style="width:36rpx;height:36rpx;"></image>
+                        </view>
+                    </view>
+                </scroll-view>
+                <image bindtap="__e" class="close data-v-7008d758" data-event-opts="{{[ [ 'tap',[ ['closeDialog'] ] ] ]}}" mode="widthFix" src="/static/charging/icon_close.png"></image>
+            </view>
+        </u-popup>
+    </view>
+    <view class="bottom_cell flex item-center data-v-7008d758">
+        <view bindtap="__e" class="scan-btn data-v-7008d758" data-event-opts="{{[ [ 'tap',[ [ 'scanCharge',['$event'] ] ] ] ]}}">
+            <image class="png data-v-7008d758" mode="aspectFit" src="/pagesCharge/static/chargeInfo/scan.png"></image>扫码充电</view>
+    </view>
+</view>

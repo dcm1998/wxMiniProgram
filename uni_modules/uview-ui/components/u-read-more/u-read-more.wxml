@@ -1,0 +1,16 @@
+<view class="u-read-more data-v-459946da">
+    <view class="u-read-more__content data-v-459946da" style="{{'height:'+(isLongContent&&status==='close'?$root.g0:$root.g1)+';'+'text-indent:'+textIndent+';'}}">
+        <view class="{{['u-read-more__content__inner','data-v-459946da','vue-ref',elId]}}" data-ref="u-read-more__content__inner">
+            <slot></slot>
+        </view>
+    </view>
+    <view class="u-read-more__toggle data-v-459946da" style="{{$root.s0}}" wx:if="{{isLongContent}}">
+        <slot name="toggle" wx:if="{{$slots.toggle}}"></slot>
+        <view bindtap="__e" class="u-read-more__toggle__text data-v-459946da" data-event-opts="{{[ [ 'tap',[ [ 'toggleReadMore',['$event'] ] ] ] ]}}" wx:else>
+            <u--text bind:__l="__l" class="data-v-459946da" color="{{color}}" lineHeight="{{fontSize}}" margin="0 5px 0 0" size="{{fontSize}}" text="{{status==='close'?closeText:openText}}" vueId="6d8e925a-1"></u--text>
+            <view class="u-read-more__toggle__icon data-v-459946da">
+                <u-icon bind:__l="__l" class="data-v-459946da" color="{{color}}" name="{{status==='close'?'arrow-down':'arrow-up'}}" size="{{fontSize+2}}" vueId="6d8e925a-2"></u-icon>
+            </view>
+        </view>
+    </view>
+</view>

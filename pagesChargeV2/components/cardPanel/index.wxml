@@ -1,0 +1,18 @@
+<view class="panel data-v-129d7ea7" style="{{$root.s0}}">
+    <view class="hot_img data-v-129d7ea7">
+        <slot name="hot-img"></slot>
+    </view>
+    <view class="panel-title data-v-129d7ea7" wx:if="{{title!==''||customTitle}}">
+        <text class="data-v-129d7ea7" style="font-weight:600;" wx:if="{{!customTitle}}">{{title}}</text>
+        <slot name="title" wx:else></slot>
+        <view bindtap="__e" class="more data-v-129d7ea7" data-event-opts="{{[ [ 'tap',[ [ 'handleMoreClick',['$event'] ] ] ] ]}}" wx:if="{{moreText!==''}}">{{''+moreText+''}}<image class="data-v-129d7ea7" mode="widthFix" src="/static/charging/ic_right.png" style="width:32rpx;"></image>
+        </view>
+        <view class="subtitle data-v-129d7ea7" wx:if="{{subtitle!==''}}">{{''+subtitle+''}}</view>
+    </view>
+    <view class="panel-content data-v-129d7ea7">
+        <slot></slot>
+    </view>
+    <view class="img_bg data-v-129d7ea7">
+        <slot name="picture-bg"></slot>
+    </view>
+</view>

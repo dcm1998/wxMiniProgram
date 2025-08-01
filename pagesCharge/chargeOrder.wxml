@@ -1,0 +1,54 @@
+<view class="charge-order data-v-77a80736">
+    <cu-custom bgImage="https://img.lgfw24hours.com:8443/upload/parkingManage/2023-12-21/1703145140335Theme=Light@2x.png" bind:__l="__l" class="data-v-77a80736" isBack="{{true}}" vueId="7d57dd7e-1" vueSlots="{{['content']}}">
+        <view class="data-v-77a80736" slot="content">我的订单</view>
+    </cu-custom>
+    <view class="order-wrap data-v-77a80736">
+        <tn-tabs-swiper activeColor="#246BFD" barHeight="6" barWidth="64" bind:__l="__l" bind:change="__e" class="tabs-swiper data-v-77a80736 vue-ref" current="{{tabsIndex}}" data-event-opts="{{[ [ '^change',[ ['tabsChange'] ] ] ]}}" data-ref="tabs" inactiveColor="#616161" isScroll="{{false}}" list="{{list}}" vueId="7d57dd7e-2"></tn-tabs-swiper>
+        <swiper bindanimationfinish="__e" bindtransition="__e" class="swiper__box data-v-77a80736" current="{{swiperIndex}}" data-event-opts="{{[ [ 'transition',[ [ 'swiperTransition',['$event'] ] ] ],[ 'animationfinish',[ [ 'swiperAnimationFinish',['$event'] ] ] ] ]}}">
+            <swiper-item class="swiper__item data-v-77a80736">
+                <cc-pull-scrool-view backTop="{{true}}" bind:__l="__l" bind:handleOnReachBottom="__e" class="pullScrollView data-v-77a80736 vue-ref" data-event-opts="{{[ [ '^handleOnReachBottom',[ ['handleALLOnReachBottom'] ] ] ]}}" data-ref="pullAllScroll" pullDown="{{pullAllDown}}" vueId="7d57dd7e-3" vueSlots="{{['default']}}" wx:if="{{$root.g0>0}}">
+                    <view class="{{['order__item','data-v-77a80736',index===item.g1-1?'last-block':'']}}" wx:for="{{$root.l0}}" wx:key="index">
+                        <charge-order-item bind:__l="__l" class="data-v-77a80736" item="{{item[$orig]}}" vueId="{{'7d57dd7e-4-'+index+','+'7d57dd7e-3'}}" wx:if="{{activeOrder===0}}"></charge-order-item>
+                        <order-item bind:__l="__l" class="data-v-77a80736" item="{{item[$orig]}}" vueId="{{'7d57dd7e-5-'+index+','+'7d57dd7e-3'}}" wx:else></order-item>
+                    </view>
+                </cc-pull-scrool-view>
+                <view class="empty flex item-center justify-center data-v-77a80736" wx:else>
+                    <tn-empty bind:__l="__l" class="data-v-77a80736" mode="data" vueId="7d57dd7e-6"></tn-empty>
+                </view>
+            </swiper-item>
+            <swiper-item class="swiper__item data-v-77a80736">
+                <cc-pull-scrool-view backTop="{{true}}" bind:__l="__l" bind:handleOnReachBottom="__e" class="pullScrollView data-v-77a80736 vue-ref" data-event-opts="{{[ [ '^handleOnReachBottom',[ ['handleUnpayOnReachBottom'] ] ] ]}}" data-ref="pullUnpayScroll" pullDown="{{pullUnpayDown}}" vueId="7d57dd7e-7" vueSlots="{{['default']}}" wx:if="{{$root.g2>0}}">
+                    <view class="{{['order__item','data-v-77a80736',index===item.g3-1?'last-block':'']}}" wx:for="{{$root.l1}}" wx:key="index">
+                        <charge-order-item bind:__l="__l" class="data-v-77a80736" item="{{item[$orig]}}" vueId="{{'7d57dd7e-8-'+index+','+'7d57dd7e-7'}}" wx:if="{{activeOrder===0}}"></charge-order-item>
+                        <order-item bind:__l="__l" class="data-v-77a80736" item="{{item[$orig]}}" vueId="{{'7d57dd7e-9-'+index+','+'7d57dd7e-7'}}" wx:else></order-item>
+                    </view>
+                </cc-pull-scrool-view>
+                <view class="empty flex item-center justify-center data-v-77a80736" wx:else>
+                    <tn-empty bind:__l="__l" class="data-v-77a80736" mode="data" vueId="7d57dd7e-10"></tn-empty>
+                </view>
+            </swiper-item>
+            <swiper-item class="swiper__item data-v-77a80736">
+                <cc-pull-scrool-view backTop="{{true}}" bind:__l="__l" bind:handleOnReachBottom="__e" class="pullScrollView data-v-77a80736 vue-ref" data-event-opts="{{[ [ '^handleOnReachBottom',[ ['handleUnFinishedOnReachBottom'] ] ] ]}}" data-ref="pullUnFinishedScroll" pullDown="{{pullUnFinishedDown}}" vueId="7d57dd7e-11" vueSlots="{{['default']}}" wx:if="{{$root.g4>0}}">
+                    <view class="{{['order__item','data-v-77a80736',index===item.g5-1?'last-block':'']}}" wx:for="{{$root.l2}}" wx:key="index">
+                        <charge-order-item bind:__l="__l" class="data-v-77a80736" item="{{item[$orig]}}" vueId="{{'7d57dd7e-12-'+index+','+'7d57dd7e-11'}}" wx:if="{{activeOrder===0}}"></charge-order-item>
+                        <order-item bind:__l="__l" class="data-v-77a80736" item="{{item[$orig]}}" vueId="{{'7d57dd7e-13-'+index+','+'7d57dd7e-11'}}" wx:else></order-item>
+                    </view>
+                </cc-pull-scrool-view>
+                <view class="empty flex item-center justify-center data-v-77a80736" wx:else>
+                    <tn-empty bind:__l="__l" class="data-v-77a80736" mode="data" vueId="7d57dd7e-14"></tn-empty>
+                </view>
+            </swiper-item>
+            <swiper-item class="swiper__item data-v-77a80736">
+                <cc-pull-scrool-view backTop="{{true}}" bind:__l="__l" bind:handleOnReachBottom="__e" class="pullScrollView data-v-77a80736 vue-ref" data-event-opts="{{[ [ '^handleOnReachBottom',[ ['handleFinishedOnReachBottom'] ] ] ]}}" data-ref="pullFinishedScroll" pullDown="{{pullFinishedDown}}" vueId="7d57dd7e-15" vueSlots="{{['default']}}" wx:if="{{$root.g6>0}}">
+                    <view class="{{['order__item','data-v-77a80736',index===item.g7-1?'last-block':'']}}" wx:for="{{$root.l3}}" wx:key="index">
+                        <charge-order-item bind:__l="__l" class="data-v-77a80736" item="{{item[$orig]}}" vueId="{{'7d57dd7e-16-'+index+','+'7d57dd7e-15'}}" wx:if="{{activeOrder===0}}"></charge-order-item>
+                        <order-item bind:__l="__l" class="data-v-77a80736" item="{{item[$orig]}}" vueId="{{'7d57dd7e-17-'+index+','+'7d57dd7e-15'}}" wx:else></order-item>
+                    </view>
+                </cc-pull-scrool-view>
+                <view class="empty flex item-center justify-center data-v-77a80736" wx:else>
+                    <tn-empty bind:__l="__l" class="data-v-77a80736" mode="data" vueId="7d57dd7e-18"></tn-empty>
+                </view>
+            </swiper-item>
+        </swiper>
+    </view>
+</view>

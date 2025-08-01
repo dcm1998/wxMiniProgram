@@ -1,0 +1,80 @@
+<view class="order_cell data-v-fe33cdb8">
+    <view class="top flex justify-between item-center data-v-fe33cdb8">
+        <view class="top_title flex item-center data-v-fe33cdb8">
+            <image class="data-v-fe33cdb8" mode="aspectFit" src="/static/order/car.png"></image>{{''+item.plateNo+''}}</view>
+        <view class="top_status flex item-center data-v-fe33cdb8" style="{{item.payStatus===5?'color: #00d27a':'color: #FA8A14'}}">
+            <view class="dot data-v-fe33cdb8" style="{{item.payStatus===5?'background-color: #00d27a':'background-color: #FA8A14'}}"></view>
+            <view class="data-v-fe33cdb8">{{item.payStatus===5?'已完成':'进行中'}}</view>
+        </view>
+    </view>
+    <view class="center data-v-fe33cdb8">
+        <view class="center_cell data-v-fe33cdb8">
+            <view class="center_title flex item-center data-v-fe33cdb8">
+                <image class="data-v-fe33cdb8" mode="aspectFit" src="/static/order/location.png"></image>场库信息:</view>
+            <view class="center_desc data-v-fe33cdb8">{{''+(item.warehouseName||'-')+''}}</view>
+        </view>
+        <view class="center_cell data-v-fe33cdb8">
+            <view class="center_title flex item-center data-v-fe33cdb8">
+                <image class="data-v-fe33cdb8" mode="aspectFit" src="/static/order/startTime.png"></image>
+                <view class="data-v-fe33cdb8">开始时间:</view>
+            </view>
+            <view class="center_desc data-v-fe33cdb8">{{''+(item.beginParkingTime||'-')+''}}</view>
+        </view>
+        <view class="center_cell data-v-fe33cdb8">
+            <view class="center_title flex item-center data-v-fe33cdb8">
+                <image class="data-v-fe33cdb8" mode="aspectFit" src="/static/order/endTime.png"></image>
+                <view class="data-v-fe33cdb8">结束时间:</view>
+            </view>
+            <view class="center_desc data-v-fe33cdb8">{{''+(item.endParkingTime||'-')+''}}</view>
+        </view>
+        <view class="center_cell data-v-fe33cdb8">
+            <view class="center_title flex item-center data-v-fe33cdb8">
+                <image class="data-v-fe33cdb8" mode="aspectFit" src="/static/order/time.png"></image>停车时长:</view>
+            <view class="center_desc data-v-fe33cdb8">{{''+(item.parkingDuration||'0')+'分钟'}}</view>
+        </view>
+        <u-line bind:__l="__l" class="data-v-fe33cdb8" vueId="c844e73c-1"></u-line>
+    </view>
+    <view class="bottom flex justify-between item-center data-v-fe33cdb8" wx:if="{{item.payStatus===5}}">
+        <view class="price data-v-fe33cdb8">
+            <text class="tips data-v-fe33cdb8">￥</text>{{''+(item.paymentAmount||'0')+''}}</view>
+        <view class="flex item-center justify-end data-v-fe33cdb8">
+            <view bindtap="__e" class="flex item-center justify-between data-v-fe33cdb8" data-event-opts="{{[ [ 'tap',[ [ 'chooseEmail',['$0'],['item.invoiceRecord.id'] ] ] ] ]}}" wx:if="{{item.invoiceRecord.status==='ISSUED'}}">
+                <view class="data-v-fe33cdb8"></view>
+                <view class="btn-disable flex item-center data-v-fe33cdb8">
+                    <image class="data-v-fe33cdb8" mode="aspectFit" src="/static/order/fapiao-active.png"></image>发送邮箱</view>
+            </view>
+            <view class="flex item-center justify-between data-v-fe33cdb8" wx:if="{{(item.invoiceRecord.status==='UNISSU'||item.invoiceRecord.status==='CLOSED')&&!item.invoiceRecord.reopenSign}}">
+                <view class="data-v-fe33cdb8"></view>
+                <view catchtap="__e" class="btn flex item-center data-v-fe33cdb8" data-event-opts="{{[ [ 'tap',[ [ 'routeToInvoice',['$0'],['item'] ] ] ] ]}}">
+                    <image class="data-v-fe33cdb8" mode="aspectFit" src="/static/order/fapiao.png"></image>开发票</view>
+            </view>
+            <view class="flex item-center justify-between data-v-fe33cdb8" wx:if="{{item.invoiceRecord.status==='ISSUED'&&!item.invoiceRecord.reopenSign||item.invoiceRecord.status==='CLOSED'&&item.invoiceRecord.reopenSign||item.invoiceRecord.status==='REVERSED'}}">
+                <view class="data-v-fe33cdb8"></view>
+                <view catchtap="__e" class="btn flex item-center data-v-fe33cdb8" data-event-opts="{{[ [ 'tap',[ [ 'routeToInvoice',['$0'],['item'] ] ] ] ]}}">
+                    <image class="data-v-fe33cdb8" mode="aspectFit" src="/static/order/fapiao.png"></image>申请换开</view>
+            </view>
+        </view>
+    </view>
+    <view class="bottom flex justify-between item-center data-v-fe33cdb8" wx:else>
+        <view class="price data-v-fe33cdb8">
+            <text class="tips data-v-fe33cdb8">￥</text>{{''+(item.paymentAmount||'0')+''}}</view>
+        <view bindtap="__e" class="btn data-v-fe33cdb8" data-event-opts="{{[ [ 'tap',[ [ 'handleGoPay',['$0'],['item'] ] ] ] ]}}">立即支付</view>
+    </view>
+    <u-popup bind:__l="__l" bind:close="__e" class="data-v-fe33cdb8" closeOnClickOverlay="{{true}}" data-event-opts="{{[ [ '^close',[ ['e0'] ] ] ]}}" mode="center" round="{{10}}" safeAreaInsetBottom="{{false}}" show="{{showPopup}}" vueId="c844e73c-2" vueSlots="{{['default']}}">
+        <view class="popup-cell data-v-fe33cdb8">
+            <view class="email data-v-fe33cdb8">
+                <view class="content_item flex item-center data-v-fe33cdb8">
+                    <view class="email-title data-v-fe33cdb8">电子邮箱</view>
+                    <view class="data-v-fe33cdb8" style="width:100%;">
+                        <u-input bind:__l="__l" bind:input="__e" border="none" class="data-v-fe33cdb8" clearable="{{true}}" color="#616161" data-event-opts="{{[ [ '^input',[ [ '__set_model',[ '','notifyEmail','$event',[] ] ] ] ] ]}}" fontSize="28rpx" placeholder="请输入您的电子邮箱"  value="{{notifyEmail}}" vueId="{{'c844e73c-3'+','+'c844e73c-2'}}"></u-input>
+                    </view>
+                </view>
+                <view class="desc data-v-fe33cdb8">如无特殊情况，我们将于24小时之内将发票发送至您的邮箱。</view>
+            </view>
+            <view class="choose_btn flex item-center justify-around data-v-fe33cdb8">
+                <view bindtap="__e" class="cancel_btn data-v-fe33cdb8" data-event-opts="{{[ [ 'tap',[ [ 'e1',['$event'] ] ] ] ]}}">取消</view>
+                <view bindtap="__e" class="sure_btn data-v-fe33cdb8" data-event-opts="{{[ [ 'tap',[ [ 'handlePostInvoiceSend',['$event'] ] ] ] ]}}">确认</view>
+            </view>
+        </view>
+    </u-popup>
+</view>

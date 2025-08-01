@@ -1,0 +1,3 @@
+<view class="u-grid data-v-121efd29 vue-ref" data-ref="u-grid" style="{{$root.s0}}">
+    <slot></slot>
+</view>

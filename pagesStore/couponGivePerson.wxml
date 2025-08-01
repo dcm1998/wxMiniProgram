@@ -1,0 +1,40 @@
+<view class="data-v-07719fc0">
+    <cu-custom bgImage="https://img.lgfw24hours.com:8443/upload/parkingManage/2023-12-21/1703145140335Theme=Light@2x.png" bind:__l="__l" class="data-v-07719fc0" isBack="{{true}}" vueId="327a4d74-1" vueSlots="{{['content']}}">
+        <view class="data-v-07719fc0" slot="content">卡券转赠</view>
+    </cu-custom>
+    <view class="cell data-v-07719fc0">
+        <view class="top-cell flex item-center justify-center data-v-07719fc0">
+            <view class="top-cell-title data-v-07719fc0">
+                <view class="title data-v-07719fc0">卡券转赠</view>
+                <view class="desc data-v-07719fc0">Coupon Give</view>
+            </view>
+            <image class="data-v-07719fc0" mode="aspectFit" src="https://img.lgfw24hours.com:8443/upload/parkingManage/2024-02-22/1708584553284image 1131@2x.png"></image>
+        </view>
+        <view class="form-cell data-v-07719fc0">
+            <view class="form-item data-v-07719fc0">
+                <view class="form-item-title data-v-07719fc0">所选优惠券数量</view>
+                <view class="data-v-07719fc0">
+                    <u-input bind:__l="__l" bind:input="__e" border="none" class="data-v-07719fc0" clearable="{{true}}" color="#9e9e9e" customStyle="{{paddingLeft:'30rpx',paddingTop:'30rpx',paddingBottom:'22rpx',borderBottom:'2rpx solid rgba(189,189,189,0.2)'}}" data-event-opts="{{[ [ '^input',[ [ '__set_model',[ '$0','length','$event',[] ],['checkCouponIdList'] ] ] ] ]}}" disabled="{{true}}" fontSize="32rpx" placeholder="请输入所选优惠券数量" placeholderStyle="{{color:'#9e9e9e'}}" suffixIcon="edit-pen" suffixIconStyle="color: #9e9e9e" value="{{$root.g0}}" vueId="327a4d74-2"></u-input>
+                </view>
+            </view>
+            <view class="form-item data-v-07719fc0">
+                <view class="form-item-title data-v-07719fc0">车主手机号</view>
+                <view class="data-v-07719fc0">
+                    <u-input bind:__l="__l" bind:input="__e" border="none" class="data-v-07719fc0" clearable="{{true}}" color="#9e9e9e" customStyle="{{paddingLeft:'0',paddingTop:'30rpx',paddingBottom:'22rpx',borderBottom:'2rpx solid rgba(189,189,189,0.2)'}}" data-event-opts="{{[ [ '^input',[ [ '__set_model',[ '','phoneNumber','$event',[] ] ] ] ] ]}}" fontSize="32rpx" maxlength="11" placeholder="请输入车主手机号" placeholderStyle="{{color:'#9e9e9e'}}" suffixIcon="edit-pen" suffixIconStyle="color: #9e9e9e" type="number" value="{{phoneNumber}}" vueId="327a4d74-3"></u-input>
+                </view>
+            </view>
+            <block wx:if="{{donateUserId}}">
+                <view class="person_info flex item-center justify-between data-v-07719fc0">车主信息<image bindtap="__e" class="data-v-07719fc0" data-event-opts="{{[ [ 'tap',[ [ 'deleteUser',['$event'] ] ] ] ]}}" mode="aspectFit" src="/pagesStore/static/images/delete.png"></image>
+                </view>
+                <view class="person_cell flex item-center data-v-07719fc0">
+                    <image class="png data-v-07719fc0" mode="widthFix" src="{{avatarUrl}}"></image>{{''+nickName+''}}</view>
+            </block>
+        </view>
+    </view>
+    <view class="padding flex flex-direction data-v-07719fc0" wx:if="{{donateUserId}}">
+        <uni-button bind:__l="__l" bind:tap="__e" class="common-btn data-v-07719fc0" data-event-opts="{{[ [ '^tap',[ ['handleGive'] ] ] ]}}" vueId="327a4d74-4" vueSlots="{{['default']}}">确认赠送</uni-button>
+    </view>
+    <view class="padding flex flex-direction data-v-07719fc0" wx:else>
+        <uni-button bind:__l="__l" bind:tap="__e" class="common-btn data-v-07719fc0" data-event-opts="{{[ [ '^tap',[ ['handleSearchUser'] ] ] ]}}" vueId="327a4d74-5" vueSlots="{{['default']}}">查询车主信息</uni-button>
+    </view>
+</view>

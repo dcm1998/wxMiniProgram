@@ -1,0 +1,13 @@
+<view class="data-v-57280228">
+    <home bind:__l="__l" class="data-v-57280228 vue-ref" data-ref="homeRef" vueId="8dd740cc-1" wx:if="{{PageCur=='home'}}"></home>
+    <block wx:else>
+        <order bind:__l="__l" class="data-v-57280228 vue-ref" data-ref="orderRef" vueId="8dd740cc-2" wx:if="{{PageCur=='order'}}"></order>
+        <block wx:else>
+            <news bind:__l="__l" class="data-v-57280228 vue-ref" data-ref="newsRef" vueId="8dd740cc-3" wx:if="{{PageCur=='news'}}"></news>
+            <block wx:else>
+                <me bind:__l="__l" class="data-v-57280228 vue-ref" data-ref="meRef" vueId="8dd740cc-4" wx:if="{{PageCur=='me'}}"></me>
+            </block>
+        </block>
+    </block>
+    <tqb-tabbar bind:NavChange="__e" bind:__l="__l" class="data-v-57280228" data-event-opts="{{[ [ '^NavChange',[ ['NavChange'] ] ] ]}}" vueId="8dd740cc-5"></tqb-tabbar>
+</view>

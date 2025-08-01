@@ -1,0 +1,48 @@
+<view class="coupon_list data-v-f2d285ea">
+    <cu-custom bgImage="https://img.lgfw24hours.com:8443/upload/parkingManage/2023-12-21/1703145140335Theme=Light@2x.png" bind:__l="__l" class="data-v-f2d285ea" isBack="{{true}}" vueId="4c41655b-1" vueSlots="{{['content']}}">
+        <view class="data-v-f2d285ea" slot="content">卡券转赠</view>
+    </cu-custom>
+    <view class="order-wrap data-v-f2d285ea">
+        <view bindtap="__e" class="order_history data-v-f2d285ea" data-event-opts="{{[ [ 'tap',[ [ 'routeToCouponGiveHistory',['$event'] ] ] ] ]}}">
+            <view class="order_history_text data-v-f2d285ea">查看卡券转赠历史<u-icon bind:__l="__l" class="data-v-f2d285ea" color="#fff" name="arrow-right" size="13" vueId="4c41655b-2"></u-icon>
+            </view>
+        </view>
+        <cc-pull-scrool-view backTop="{{true}}" bind:__l="__l" bind:handleOnReachBottom="__e" class="pullScrollView data-v-f2d285ea vue-ref" data-event-opts="{{[ [ '^handleOnReachBottom',[ ['handleOnReachBottom'] ] ] ]}}" data-ref="pullScroll" pullDown="{{pullDown}}" vueId="4c41655b-3" vueSlots="{{['default']}}">
+            <view class="block data-v-f2d285ea" wx:for="{{$root.l0}}" wx:key="index">
+                <view class="left_cell data-v-f2d285ea" style="{{'background-image:url('+item.m0+');'}}">
+                    <view class="data-v-f2d285ea">
+                        <block wx:if="{{item[$orig].discountType===2}}">
+                            <text class="price data-v-f2d285ea">{{''+item[$orig].discountValueLabel+''}}</text>
+                            <text class="unit data-v-f2d285ea">折</text>
+                        </block>
+                        <block wx:else>
+                            <text class="tips data-v-f2d285ea">¥</text>
+                            <text class="price data-v-f2d285ea">{{''+item[$orig].discountValueLabel+''}}</text>
+                        </block>
+                        <view class="desc data-v-f2d285ea">{{''+item.m1+''}}</view>
+                        <view class="desc data-v-f2d285ea" wx:if="{{item[$orig].maxDiscountAmount>0}}">{{'最高优惠'+item[$orig].maxDiscountAmount+'元'}}</view>
+                    </view>
+                </view>
+                <view class="right_cell data-v-f2d285ea">
+                    <view class="data-v-f2d285ea">
+                        <view class="name data-v-f2d285ea">{{''+item[$orig].discountTypeName+''}}</view>
+                        <view class="date data-v-f2d285ea">有效期至:</view>
+                        <view class="date data-v-f2d285ea">{{''+item[$orig].endTime+''}}</view>
+                        <view bindtap="__e" class="rules data-v-f2d285ea" data-event-opts="{{[ [ 'tap',[ [ 'openShowModal',['$0'],[ [ ['couponList','',index] ] ] ] ] ] ]}}">使用规则<image class="data-v-f2d285ea" mode="aspectFit" src="/pagesStore/static/coupon/right.png"></image>
+                        </view>
+                    </view>
+                    <button bindtap="__e" class="pop-btn data-v-f2d285ea" data-event-opts="{{[ [ 'tap',[ [ 'chooseCell',['$0'],[ [ ['couponList','',index] ] ] ] ] ] ]}}" openType="share">转赠</button>
+                </view>
+            </view>
+        </cc-pull-scrool-view>
+    </view>
+    <u-popup bind:__l="__l" bind:close="__e" class="data-v-f2d285ea" closeOnClickOverlay="{{true}}" data-event-opts="{{[ [ '^close',[ ['e0'] ] ] ]}}" mode="center" round="{{10}}" safeAreaInsetBottom="{{false}}" show="{{showModal}}" vueId="4c41655b-4" vueSlots="{{['default']}}">
+        <view class="popup-cell data-v-f2d285ea">
+            <view class="title data-v-f2d285ea">{{''+couponInfo.couponName+''}}</view>
+            <view class="tips data-v-f2d285ea">{{''+couponInfo.remark+''}}</view>
+            <view class="choose_btn flex item-center justify-around data-v-f2d285ea">
+                <button bindtap="__e" class="sure_btn data-v-f2d285ea" data-event-opts="{{[ [ 'tap',[ [ 'e1',['$event'] ] ] ] ]}}">确认</button>
+            </view>
+        </view>
+    </u-popup>
+</view>

@@ -1,0 +1,1 @@
+{"navigationStyle":"custom","usingComponents":{"tqb-tabbar":"/components/tqb-tabbar/tqb-tabbar","home":"/pages/index/homePage","order":"/pages/index/orders","news":"/pages/index/messages","me":"/pages/index/me","cu-custom":"/colorui/components/cu-custom","nav-custom":"/components/NavCustom/NavCustom"}}

@@ -1,0 +1,39 @@
+<view class="now-charge data-v-dbae89be">
+    <cu-custom bgImage="https://img.lgfw24hours.com:8443/upload/parkingManage/2023-12-21/1703145140335Theme=Light@2x.png" bind:__l="__l" class="data-v-dbae89be" isBack="{{true}}" vueId="9a21abf6-1" vueSlots="{{['content']}}">
+        <view class="data-v-dbae89be" slot="content">启动充电</view>
+    </cu-custom>
+    <view class="content data-v-dbae89be">
+        <view class="top_cell data-v-dbae89be">
+            <view class="title_cell flex item-center justify-between data-v-dbae89be">
+                <view class="name data-v-dbae89be">{{''+(connectorInfo.stationName||'-')+''}}</view>
+            </view>
+            <view class="info_cell flex item-center justify-between data-v-dbae89be">
+                <view class="title data-v-dbae89be">充电设备编号</view>
+                <view class="data-v-dbae89be">{{''+(connectorInfo.connectorId||'-')+''}}</view>
+            </view>
+            <view class="info_cell flex item-center justify-between data-v-dbae89be">
+                <view class="title flex item-center data-v-dbae89be">
+                    <image class="data-v-dbae89be" mode="aspectFit" src="/pagesCharge/static/startCharge/chongdian.png"></image>本时段充电价格</view>
+                <view class="desc data-v-dbae89be">{{'¥ '+(connectorInfo.chargeFee||0)+'/度'}}</view>
+            </view>
+            <view class="info_cell flex item-center justify-between data-v-dbae89be">
+                <view class="title flex item-center data-v-dbae89be">
+                    <image class="data-v-dbae89be" mode="aspectFit" src="/pagesCharge/static/startCharge/tingche.png"></image>停车场收费</view>
+                <view class="data-v-dbae89be">参照停车场收费标准</view>
+            </view>
+            <view class="tips data-v-dbae89be">(仅供参考，以实际价格为准)</view>
+        </view>
+    </view>
+    <view class="bottom_cell flex item-center data-v-dbae89be">
+        <button bindtap="__e" class="btn data-v-dbae89be" data-event-opts="{{[ [ 'tap',[ [ 'routeOpen',['$event'] ] ] ] ]}}" disabled="{{isLoading}}" loading="{{isLoading}}">立即启动</button>
+    </view>
+    <u-popup bind:__l="__l" class="data-v-dbae89be" mode="center" round="{{10}}" safeAreaInsetBottom="{{false}}" show="{{showPopup}}" vueId="9a21abf6-2" vueSlots="{{['default']}}">
+        <view class="popup-cell data-v-dbae89be">
+            <view class="title data-v-dbae89be">{{''+errorTitle+''}}</view>
+            <view class="tips data-v-dbae89be">{{''+errorContent+''}}</view>
+            <view class="choose_btn flex item-center justify-center data-v-dbae89be">
+                <view bindtap="__e" class="sure_btn data-v-dbae89be" data-event-opts="{{[ [ 'tap',[ [ 'routeToHome',['$event'] ] ] ] ]}}">知道了</view>
+            </view>
+        </view>
+    </u-popup>
+</view>

@@ -1,0 +1,26 @@
+<view class="order_cell data-v-4f274d50" style="{{'background-image:url('+$root.m0+');'}}">
+    <view class="content_cell data-v-4f274d50">
+        <view class="left_cell data-v-4f274d50">
+            <view class="price data-v-4f274d50">
+                <block wx:if="{{item.discountType===2}}">{{''+item.discountValueLabel+''}}<text class="unit data-v-4f274d50">折</text>
+                </block>
+                <block wx:else>
+                    <text class="unit data-v-4f274d50">¥</text>{{''+item.discountValueLabel+''}}</block>
+            </view>
+            <view class="type data-v-4f274d50">{{''+$root.m1+''}}</view>
+        </view>
+        <view class="right_cell data-v-4f274d50">
+            <view class="name data-v-4f274d50">{{''+item.discountTypeName+''}}</view>
+            <view class="date data-v-4f274d50">
+                <image class="data-v-4f274d50" mode="aspectFit" src="/static/me/kaitong.png"></image>{{item.issueEndTime+''}}</view>
+            <view class="progress_line data-v-4f274d50">
+                <view class="progress_bar data-v-4f274d50">
+                    <view class="progress data-v-4f274d50" style="{{'width:'+$root.g0+'%'+';'}}"></view>
+                </view>
+                <view class="percentage data-v-4f274d50">{{''+$root.g1+'%'}}</view>
+            </view>
+        </view>
+    </view>
+    <view class="expire_btn data-v-4f274d50" wx:if="{{item.isReceive}}">已领取</view>
+    <view bindtap="__e" class="submit_btn data-v-4f274d50" data-event-opts="{{[ [ 'tap',[ [ 'handleAddCoupon',['$0'],['item'] ] ] ] ]}}" wx:else>立即领</view>
+</view>

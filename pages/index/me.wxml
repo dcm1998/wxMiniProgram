@@ -1,0 +1,139 @@
+<view class="me data-v-83431224">
+    <view bindtap="__e" class="me-bg flex item-center data-v-83431224" data-event-opts="{{[ [ 'tap',[ [ 'routeLogin',['$event'] ] ] ] ]}}">
+        <view class="user_info flex item-center data-v-83431224">
+            <image class="user_info_img data-v-83431224" mode="aspectFit" src="{{userObj.img}}"></image>
+            <view class="user_info_right data-v-83431224">
+                <view class="me-bg-name data-v-83431224">{{''+userObj.nickName+''}}</view>
+                <view class="flex item-center data-v-83431224">
+                    <view class="user_info_vip_img data-v-83431224">{{''+(isVip?'会员':'临客')}}</view>
+                    <view class="user_info_vip_img data-v-83431224" wx:if="{{userType}}">{{''+userType}}</view>
+                </view>
+            </view>
+        </view>
+    </view>
+    <view class="black_bg flex justify-between data-v-83431224">
+        <view class="data-v-83431224">
+            <view class="black_bg_title data-v-83431224">累计充电总金额</view>
+            <view class="black_bg_desc data-v-83431224">
+                <text class="tips data-v-83431224" style="margin-right:8rpx;">￥</text>
+                <block wx:if="{{accountBalance}}">{{''+accountBalance+''}}</block>
+                <block wx:else>0.00</block>
+            </view>
+        </view>
+        <view class="black_bg_right flex justify-center data-v-83431224">
+            <view bindtap="__e" class="black_bg_btn data-v-83431224" data-event-opts="{{[ [ 'tap',[ [ 'routePage',['/pagesCharge/chargeOrder'] ] ] ] ]}}">查看</view>
+        </view>
+    </view>
+    <view class="cell data-v-83431224">
+        <view class="cell_title data-v-83431224">车辆管理</view>
+        <view bindtap="__e" class="car-cell flex item-center justify-between data-v-83431224" data-event-opts="{{[ [ 'tap',[ [ 'routePage',['/pagesStore/myCar'] ] ] ] ]}}">
+            <view class="white-cell data-v-83431224"></view>
+            <view class="car-info data-v-83431224">
+                <view class="name data-v-83431224">我的车辆</view>
+                <view class="plateNo data-v-83431224">{{''+(defaultCarInfo.plateNo||'-')+''}}</view>
+            </view>
+            <view class="btn data-v-83431224">去管理</view>
+        </view>
+        <view class="cell_title data-v-83431224">其他功能</view>
+        <u-scroll-list bind:__l="__l" class="data-v-83431224" vueId="0d70e7d8-1" vueSlots="{{['default']}}">
+            <view class="choose_cell data-v-83431224">
+                <view class="choose_cell_item data-v-83431224">
+                    <button bindtap="__e" class="choose_cell_item_btn data-v-83431224" data-event-opts="{{[ [ 'tap',[ [ 'routePage',['/pagesCharge/chargeOrder'] ] ] ] ]}}">
+                        <image class="png data-v-83431224" mode="aspectFit" src="https://img.lgfw24hours.com:8443/upload/parkingManage/2024-03-06/1709692222729Group 1000003360@2x.png"></image>
+                        <view class="choose_cell_item_btn_title data-v-83431224">充电订单</view>
+                    </button>
+                </view>
+                <view class="choose_cell_item data-v-83431224">
+                    <button bindtap="__e" class="choose_cell_item_btn data-v-83431224" data-event-opts="{{[ [ 'tap',[ [ 'routePage',['/pagesStore/invoiceTitle'] ] ] ] ]}}">
+                        <image class="png data-v-83431224" mode="aspectFit" src="https://img.lgfw24hours.com:8443/upload/parkingManage/2024-03-06/1709716399923Frame@2x.png"></image>
+                        <view class="choose_cell_item_btn_title data-v-83431224">抬头管理</view>
+                    </button>
+                </view>
+                <view class="choose_cell_item data-v-83431224">
+                    <button bindtap="__e" class="choose_cell_item_btn data-v-83431224" data-event-opts="{{[ [ 'tap',[ [ 'routePage',['/pagesCharge/invoiceManage'] ] ] ] ]}}">
+                        <image class="png data-v-83431224" mode="aspectFit" src="https://img.lgfw24hours.com:8443/upload/parkingManage/2023-12-26/170357962061013.png"></image>
+                        <view class="choose_cell_item_btn_title data-v-83431224">发票管理</view>
+                    </button>
+                </view>
+                <view class="choose_cell_item data-v-83431224">
+                    <button bindtap="__e" class="choose_cell_item_btn data-v-83431224" data-event-opts="{{[ [ 'tap',[ [ 'routePage',['/pagesInvoice/invoiceSelect'] ] ] ] ]}}">
+                        <image class="png data-v-83431224" mode="aspectFit" src="https://img.lgfw24hours.com:8443/upload/parkingManage/2023-12-26/170357962061013.png"></image>
+                        <view class="choose_cell_item_btn_title data-v-83431224">充电开票</view>
+                    </button>
+                </view>
+                <view class="choose_cell_item data-v-83431224">
+                    <button bindtap="__e" class="choose_cell_item_btn data-v-83431224" data-event-opts="{{[ [ 'tap',[ [ 'routePage',['/pagesStore/vipGift'] ] ] ] ]}}">
+                        <image class="png data-v-83431224" mode="aspectFit" src="https://img.lgfw24hours.com:8443/upload/parkingManage/2024-05-31/1717138540049图标.png"></image>
+                        <view class="choose_cell_item_btn_title data-v-83431224">帮人购买</view>
+                    </button>
+                </view>
+                <view class="choose_cell_item data-v-83431224">
+                    <button bindtap="__e" class="choose_cell_item_btn data-v-83431224" data-event-opts="{{[ [ 'tap',[ [ 'routePage',['/pagesStore/couponMine'] ] ] ] ]}}">
+                        <image class="png data-v-83431224" mode="aspectFit" src="https://img.lgfw24hours.com:8443/upload/parkingManage/2024-07-04/142108.png"></image>
+                        <view class="choose_cell_item_btn_title data-v-83431224">我的卡包</view>
+                    </button>
+                </view>
+                <view class="choose_cell_item data-v-83431224">
+                    <button bindtap="__e" class="choose_cell_item_btn data-v-83431224" data-event-opts="{{[ [ 'tap',[ [ 'routePage',['/pagesStore/couponGiveHistory'] ] ] ] ]}}">
+                        <image class="png data-v-83431224" mode="aspectFit" src="https://img.lgfw24hours.com:8443/upload/parkingManage/2024-03-06/1709714819167Frame@2x.png"></image>
+                        <view class="choose_cell_item_btn_title data-v-83431224">转券记录</view>
+                    </button>
+                </view>
+                <view class="choose_cell_item data-v-83431224">
+                    <button bindtap="__e" class="choose_cell_item_btn data-v-83431224" data-event-opts="{{[ [ 'tap',[ [ 'routePage',['/pagesStore/editUser'] ] ] ] ]}}">
+                        <image class="png data-v-83431224" mode="aspectFit" src="https://img.lgfw24hours.com:8443/upload/parkingManage/2023-12-26/170357952378711.png"></image>
+                        <view class="choose_cell_item_btn_title data-v-83431224">用户设置</view>
+                    </button>
+                </view>
+                <view class="choose_cell_item data-v-83431224">
+                    <button bindtap="__e" class="choose_cell_item_btn data-v-83431224" data-event-opts="{{[ [ 'tap',[ [ 'handleLogOut',['$event'] ] ] ] ]}}">
+                        <image class="png data-v-83431224" mode="aspectFit" src="https://img.lgfw24hours.com:8443/upload/parkingManage/2023-12-26/170357986768018.png"></image>
+                        <view class="choose_cell_item_btn_title data-v-83431224">退出登录</view>
+                    </button>
+                </view>
+            </view>
+            <view class="choose_cell data-v-83431224">
+                <view class="choose_cell_item data-v-83431224">
+                    <button bindtap="__e" class="choose_cell_item_btn data-v-83431224" data-event-opts="{{[ [ 'tap',[ [ 'e0',['$event'] ] ] ] ]}}">
+                        <image class="png data-v-83431224" mode="aspectFit" src="https://img.lgfw24hours.com:8443/upload/parkingManage/2023-12-26/170357973851415.png"></image>
+                        <view class="choose_cell_item_btn_title data-v-83431224">联系客服</view>
+                    </button>
+                </view>
+                <view class="choose_cell_item data-v-83431224">
+                    <button class="choose_cell_item_btn data-v-83431224" openType="share">
+                        <image class="png data-v-83431224" mode="aspectFit" src="https://img.lgfw24hours.com:8443/upload/parkingManage/2023-12-26/170357978151316.png"></image>
+                        <view class="choose_cell_item_btn_title data-v-83431224">分享应用</view>
+                    </button>
+                </view>
+                <view class="choose_cell_item data-v-83431224">
+                    <button class="choose_cell_item_btn data-v-83431224" openType="feedback">
+                        <image class="png data-v-83431224" mode="aspectFit" src="https://img.lgfw24hours.com:8443/upload/parkingManage/2023-12-26/170357982511517.png"></image>
+                        <view class="choose_cell_item_btn_title data-v-83431224">问题反馈</view>
+                    </button>
+                </view>
+                <view class="choose_cell_item data-v-83431224">
+                    <button class="choose_cell_item_btn data-v-83431224">
+                        <image class="png data-v-83431224" mode="aspectFit" src="https://img.lgfw24hours.com:8443/upload/parkingManage/2024-03-06/1709714872548Frame@2x (1).png"></image>
+                        <view class="choose_cell_item_btn_title data-v-83431224">更多功能</view>
+                    </button>
+                </view>
+            </view>
+        </u-scroll-list>
+    </view>
+    <u-popup bind:__l="__l" bind:close="__e" class="data-v-83431224" closeOnClickOverlay="{{true}}" data-event-opts="{{[ [ '^close',[ ['e1'] ] ] ]}}" round="{{20}}" show="{{showContactModal}}" vueId="0d70e7d8-2" vueSlots="{{['default']}}">
+        <view class="popup-cell data-v-83431224">
+            <view class="title data-v-83431224">请选择联系方式</view>
+            <u-cell-group bind:__l="__l" border="{{false}}" class="data-v-83431224" vueId="{{'0d70e7d8-3-'+index+','+'0d70e7d8-2'}}" vueSlots="{{['default']}}" wx:for="{{contactList}}" wx:key="id">
+                <u-cell bind:__l="__l" bind:click="__e" border="{{false}}" class="data-v-83431224" data-event-opts="{{[ [ '^click',[ [ 'chooseContact',[index] ] ] ] ]}}" vueId="{{'0d70e7d8-4-'+index+','+'0d70e7d8-3-'+index}}" vueSlots="{{['title','value']}}">
+                    <view class="plateNo flex item-center data-v-83431224" slot="title">
+                        <image class="data-v-83431224" mode="aspectFit" src="/static/message/notice.png"></image>{{''+item.name+''}}</view>
+                    <view class="data-v-83431224" slot="value">
+                        <image class="data-v-83431224" mode="aspectFit" src="/static/order/checked.png" style="width:48rpx;height:48rpx;" wx:if="{{isContact===index}}"></image>
+                        <image class="data-v-83431224" mode="aspectFit" src="/static/order/unCheck.png" style="width:48rpx;height:48rpx;" wx:else></image>
+                    </view>
+                </u-cell>
+            </u-cell-group>
+            <button bindtap="__e" class="pop-btn data-v-83431224" data-event-opts="{{[ [ 'tap',[ [ 'callPhoneNumber',['$event'] ] ] ] ]}}">拨打电话</button>
+        </view>
+    </u-popup>
+</view>

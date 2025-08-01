@@ -1,0 +1,4 @@
+<view class="llRefreshHeadContent data-v-184d6315" style="{{'height:'+headHeight+'px'+';'}}">
+    <image class="loadImage rotating-image data-v-184d6315" src="{{imageSrc}}" wx:if="{{headHeight>10&&showState==1}}"></image>
+    <view class="llRefreshHeadTitle data-v-184d6315" style="{{'color:'+textColor+';'}}" wx:if="{{headHeight>10}}">{{showTitle}}</view>
+</view>

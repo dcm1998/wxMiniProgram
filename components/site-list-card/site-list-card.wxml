@@ -1,0 +1,50 @@
+<view bindtap="__e" class="site-card" data-event-opts="{{[ [ 'tap',[ [ 'goDetail',['$0'],['item'] ] ] ] ]}}">
+    <view style="{{'padding:16rpx 32rpx 0 32rpx;position:relative;'+'padding-top:'+($root.m0?'50rpx':'16rpx')+';'}}">
+        <view style="position:absolute;top:-4rpx;left:0rpx;" wx:if="{{$root.m1}}">
+            <u-image bind:__l="__l" height="50rpx" src="/static/coupon/ic_time_money.png" vueId="2bfaab62-1" width="124rpx"></u-image>
+        </view>
+        <view class="flex_row_bet" style="position:relative;">
+            <view class="zhan-title" style="width:77%;">{{item.name+''}}</view>
+            <view bindtap="__e" data-event-opts="{{[ [ 'tap',[ [ 'openLocation',['$0'],['item'] ] ] ] ]}}" style="text-align:center;position:absolute;right:0;top:0;">
+                <image src="/static/charging/map_arrow.png" style="width:50rpx;height:50rpx;"></image>
+                <view class="zhan-min-txt">{{item.distance}}</view>
+            </view>
+        </view>
+        <view class="flex" style="flex-wrap:wrap;width:86%;margin-top:4rpx;">
+            <view class="flex" style="margin-top:16rpx;" wx:for="{{item.labels}}" wx:for-index="i" wx:for-item="ite" wx:key="i">
+                <view class="zhan-min-txt">{{ite.labelName}}</view>
+                <view class="zhan-tag-line" wx:if="{{i<$root.g0-1}}"></view>
+            </view>
+        </view>
+        <view class="flex_row_bet" style="margin-top:20rpx;">
+            <view class="flex">
+                <view class="flex" style="align-items:flex-end;" wx:if="{{item.discountType==1}}">
+                    <view class="zhan-num-txt" style="color:#FD7704;position:relative;top:-10rpx;">¥</view>
+                    <view class="zhan-num-txt" style="color:#FD7704;font-size:48rpx;font-weight:700;">{{''+item.discountTotalPrice+''}}</view>
+                    <view class="zhan-num-txt" style="color:#FD7704;font-size:24rpx;position:relative;top:-10rpx;">/度</view>
+                </view>
+                <view class="flex" style="align-items:flex-end;" wx:else>
+                    <view class="zhan-num-txt" style="color:#FD7704;position:relative;top:-10rpx;">¥</view>
+                    <view class="zhan-num-txt" style="color:#FD7704;font-size:48rpx;font-weight:700;">{{''+(item.price.total==0?'-':item.price.total)+''}}</view>
+                    <view class="zhan-num-txt" style="color:#FD7704;font-size:24rpx;position:relative;top:-10rpx;">/度</view>
+                </view>
+            </view>
+            <view class="flex_column" style="justify-content:flex-end;">
+                <view style="position:relative;" wx:if="{{item.fast.total&&item.fast.total!=0}}">
+                    <image src="/static/charging/charge_fast.png" style="width:170rpx;height:36rpx;"></image>
+                    <view class="zhan-num-txt" style="position:absolute;left:50rpx;margin-top:-42rpx;">{{'闲'+item.fast.left+''}}<text style="color:rgba(76, 76, 76, 0.31);">{{'/'+item.fast.total}}</text>
+                    </view>
+                </view>
+                <view style="position:relative;" wx:if="{{item.slow.total&&item.slow.total!=0}}">
+                    <image src="/static/charging/charge_slow.png" style="width:170rpx;height:36rpx;"></image>
+                    <view class="zhan-num-txt" style="position:absolute;left:50rpx;margin-top:-42rpx;">{{'闲'+item.slow.left+''}}<text style="color:rgba(76, 76, 76, 0.31);">{{'/'+item.slow.total}}</text>
+                    </view>
+                </view>
+            </view>
+        </view>
+    </view>
+    <view class="flex parkBox" wx:if="{{item.parkFee}}">
+        <view class="parkP">P</view>
+        <view class="zhan-min-txt parkText">{{item.parkFee}}</view>
+    </view>
+</view>

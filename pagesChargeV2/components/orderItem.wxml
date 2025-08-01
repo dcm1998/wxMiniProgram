@@ -1,0 +1,40 @@
+<view bindtap="__e" class="order_cell data-v-7e8cdb51" data-event-opts="{{[ [ 'tap',[ [ 'goDetail',['$0'],['item'] ] ] ] ]}}">
+    <view class="top flex justify-between item-center data-v-7e8cdb51">
+        <view class="top_title flex item-center data-v-7e8cdb51">
+            <image class="data-v-7e8cdb51" mode="aspectFit" src="/pagesCharge/static/orderDetail/chongdian.png"></image>{{''+item.stationName+''}}</view>
+        <view class="top_status flex item-center data-v-7e8cdb51" style="{{item.isComplete?item.payStatus===1?'color: #feae2a':'color: #31D7A1':'color: #52A0F1'}}">
+            <view class="dot data-v-7e8cdb51" style="{{item.isComplete?item.payStatus===1?'background-color: #feae2a':'background-color: #31D7A1':'background-color: #52A0F1'}}"></view>
+            <view class="data-v-7e8cdb51">{{item.isComplete?item.payStatus===1?'待支付':'已完成':'进行中'}}</view>
+        </view>
+    </view>
+    <view class="center data-v-7e8cdb51">
+        <view class="center_cell flex item-center justify-between data-v-7e8cdb51">
+            <view class="flex item-center data-v-7e8cdb51">
+                <image class="data-v-7e8cdb51" mode="aspectFit" src="https://img.lgfw24hours.com:8443/upload/parkingManage/2024-03-06/1709701754019Group 1000003462@2x.png"></image>
+                <view class="data-v-7e8cdb51">
+                    <view class="title data-v-7e8cdb51">充电电量</view>
+                    <view class="number data-v-7e8cdb51">{{''+(item.totalPower||'0')+''}}</view>
+                </view>
+            </view>
+        </view>
+        <view class="center_time flex item-center data-v-7e8cdb51">
+            <view class="start_time data-v-7e8cdb51">
+                <view class="name flex item-center data-v-7e8cdb51">
+                    <view class="start_dot data-v-7e8cdb51"></view>充电时间</view>
+                <view class="time data-v-7e8cdb51">{{''+(item.startTime?$root.g0:'-')+''}}</view>
+            </view>
+            <view class="start_time data-v-7e8cdb51">
+                <view class="name flex item-center data-v-7e8cdb51">
+                    <view class="end_dot data-v-7e8cdb51"></view>结束时间</view>
+                <view class="time data-v-7e8cdb51">{{''+(item.endTime?$root.g1:'-')+''}}</view>
+            </view>
+        </view>
+    </view>
+    <view class="bottom flex item-center justify-between data-v-7e8cdb51">
+        <view class="money flex item-center data-v-7e8cdb51">
+            <view class="title data-v-7e8cdb51">充电费用</view>
+            <view class="number data-v-7e8cdb51">¥<text class="price data-v-7e8cdb51">{{''+(item.totalMoney||'0')+''}}</text>
+            </view>
+        </view>
+    </view>
+</view>

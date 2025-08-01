@@ -1,0 +1,62 @@
+<view class="charge-order data-v-2f91f566">
+    <cu-custom bgImage="https://img.lgfw24hours.com:8443/upload/parkingManage/2023-12-21/1703145140335Theme=Light@2x.png" bind:__l="__l" class="data-v-2f91f566" isBack="{{true}}" vueId="1eaa2559-1" vueSlots="{{['content']}}">
+        <view class="data-v-2f91f566" slot="content">我的卡包</view>
+    </cu-custom>
+    <view class="order-wrap data-v-2f91f566">
+        <tn-tabs-swiper activeColor="#246BFD" barHeight="6" barWidth="64" bind:__l="__l" bind:change="__e" class="tabs-swiper data-v-2f91f566 vue-ref" current="{{tabsIndex}}" data-event-opts="{{[ [ '^change',[ ['tabsChange'] ] ] ]}}" data-ref="tabs" inactiveColor="#616161" isScroll="{{false}}" list="{{list}}" vueId="1eaa2559-2"></tn-tabs-swiper>
+        <swiper bindanimationfinish="__e" bindtransition="__e" class="swiper__box data-v-2f91f566" current="{{swiperIndex}}" data-event-opts="{{[ [ 'transition',[ [ 'swiperTransition',['$event'] ] ] ],[ 'animationfinish',[ [ 'swiperAnimationFinish',['$event'] ] ] ] ]}}">
+            <swiper-item class="swiper__item data-v-2f91f566">
+                <cc-pull-scrool-view backTop="{{true}}" bind:__l="__l" bind:handleOnReachBottom="__e" class="pullScrollView data-v-2f91f566 vue-ref" data-event-opts="{{[ [ '^handleOnReachBottom',[ ['handleUnUseOnReachBottom'] ] ] ]}}" data-ref="pullUnUseScroll" pullDown="{{pullUnUseDown}}" vueId="1eaa2559-3" vueSlots="{{['default']}}" wx:if="{{$root.g0}}">
+                    <view class="{{['order__item','data-v-2f91f566',index===item.g1-1?'last-block':'']}}" wx:for="{{$root.l0}}" wx:key="index">
+                        <coupon-mine-item bind:__l="__l" bind:choosePath="__e" class="data-v-2f91f566" data-event-opts="{{[ [ '^choosePath',[ ['choosePath'] ] ] ]}}" item="{{item[$orig]}}" swiperIndex="0" vueId="{{'1eaa2559-4-'+index+','+'1eaa2559-3'}}"></coupon-mine-item>
+                    </view>
+                    <view class="data-v-2f91f566" wx:for="{{couponDataList}}" wx:for-item="element" wx:key="couponName">
+                        <coupon-item-card bind:__l="__l" class="data-v-2f91f566" couponType="{{couponType}}" item="{{element}}" vueId="{{'1eaa2559-5-'+index+','+'1eaa2559-3'}}"></coupon-item-card>
+                    </view>
+                </cc-pull-scrool-view>
+                <view class="empty flex item-center justify-center data-v-2f91f566" wx:else>
+                    <tn-empty bind:__l="__l" class="data-v-2f91f566" mode="data" vueId="1eaa2559-6"></tn-empty>
+                </view>
+            </swiper-item>
+            <swiper-item class="swiper__item data-v-2f91f566">
+                <cc-pull-scrool-view backTop="{{true}}" bind:__l="__l" bind:handleOnReachBottom="__e" class="pullScrollView data-v-2f91f566 vue-ref" data-event-opts="{{[ [ '^handleOnReachBottom',[ ['handleUseOnReachBottom'] ] ] ]}}" data-ref="pullUseScroll" pullDown="{{pullUseDown}}" vueId="1eaa2559-7" vueSlots="{{['default']}}" wx:if="{{$root.g2}}">
+                    <view class="{{['order__item','data-v-2f91f566',index===item.g3-1?'last-block':'']}}" wx:for="{{$root.l1}}" wx:key="index">
+                        <coupon-mine-item bind:__l="__l" class="data-v-2f91f566" item="{{item[$orig]}}" swiperIndex="1" vueId="{{'1eaa2559-8-'+index+','+'1eaa2559-7'}}"></coupon-mine-item>
+                    </view>
+                    <view class="data-v-2f91f566">
+                        <view class="data-v-2f91f566" wx:for="{{couponDataList}}" wx:for-item="element" wx:key="couponName">
+                            <coupon-item-card bind:__l="__l" class="data-v-2f91f566" couponType="{{couponType}}" item="{{element}}" vueId="{{'1eaa2559-9-'+index+','+'1eaa2559-7'}}"></coupon-item-card>
+                        </view>
+                    </view>
+                </cc-pull-scrool-view>
+                <view class="empty flex item-center justify-center data-v-2f91f566" wx:else>
+                    <tn-empty bind:__l="__l" class="data-v-2f91f566" mode="data" vueId="1eaa2559-10"></tn-empty>
+                </view>
+            </swiper-item>
+            <swiper-item class="swiper__item data-v-2f91f566">
+                <cc-pull-scrool-view backTop="{{true}}" bind:__l="__l" bind:handleOnReachBottom="__e" class="pullScrollView data-v-2f91f566 vue-ref" data-event-opts="{{[ [ '^handleOnReachBottom',[ ['handleExpireOnReachBottom'] ] ] ]}}" data-ref="pullExpireScroll" pullDown="{{pullExpireDown}}" vueId="1eaa2559-11" vueSlots="{{['default']}}" wx:if="{{$root.g4}}">
+                    <view class="{{['order__item','data-v-2f91f566',index===item.g5-1?'last-block':'']}}" wx:for="{{$root.l2}}" wx:key="index">
+                        <coupon-mine-item bind:__l="__l" class="data-v-2f91f566" item="{{item[$orig]}}" swiperIndex="2" vueId="{{'1eaa2559-12-'+index+','+'1eaa2559-11'}}"></coupon-mine-item>
+                    </view>
+                    <view class="data-v-2f91f566">
+                        <view class="data-v-2f91f566" wx:for="{{couponDataList}}" wx:for-item="element" wx:key="couponName">
+                            <coupon-item-card bind:__l="__l" class="data-v-2f91f566" couponType="{{couponType}}" item="{{element}}" vueId="{{'1eaa2559-13-'+index+','+'1eaa2559-11'}}"></coupon-item-card>
+                        </view>
+                    </view>
+                </cc-pull-scrool-view>
+                <view class="empty flex item-center justify-center data-v-2f91f566" wx:else>
+                    <tn-empty bind:__l="__l" class="data-v-2f91f566" mode="data" vueId="1eaa2559-14"></tn-empty>
+                </view>
+            </swiper-item>
+        </swiper>
+    </view>
+    <u-popup bind:__l="__l" bind:close="__e" class="data-v-2f91f566" closeOnClickOverlay="{{true}}" data-event-opts="{{[ [ '^close',[ ['e0'] ] ] ]}}" mode="center" round="{{10}}" safeAreaInsetBottom="{{false}}" show="{{showModal}}" vueId="1eaa2559-15" vueSlots="{{['default']}}">
+        <view class="popup-cell data-v-2f91f566">
+            <view class="title data-v-2f91f566">{{''+couponInfo.couponName+''}}</view>
+            <view class="tips data-v-2f91f566">{{''+couponInfo.remark+''}}</view>
+            <view class="choose_btn flex item-center justify-around data-v-2f91f566">
+                <button bindtap="__e" class="sure_btn data-v-2f91f566" data-event-opts="{{[ [ 'tap',[ [ 'e1',['$event'] ] ] ] ]}}">确认</button>
+            </view>
+        </view>
+    </u-popup>
+</view>

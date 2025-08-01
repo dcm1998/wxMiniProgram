@@ -1,0 +1,65 @@
+<view class="home data-v-1b7bfbe4">
+    <map class="data-v-1b7bfbe4" id="mymap" style="display:none;"></map>
+    <tn-nav-bar alpha="{{true}}" bind:__l="__l" bottomShadow="{{false}}" class="data-v-1b7bfbe4" fixed="{{true}}" isBack="{{false}}" vueId="540401a2-1" vueSlots="{{['default']}}">
+        <view bindtap="__e" class="address flex item-center justify-between data-v-1b7bfbe4" data-event-opts="{{[ [ 'tap',[ [ 'chooseWarehouse',['$event'] ] ] ] ]}}" wx:if="{{hasLogin}}">
+            <image class="location-img data-v-1b7bfbe4" src="https://img.lgfw24hours.com:8443/upload/parkingManage/2024-08-21/105449.png"></image>
+            <text class="location-name data-v-1b7bfbe4">{{warehouseInfo.name}}</text>
+            <image class="{{['location-change','data-v-1b7bfbe4',showWarehouse?'active':'no-active']}}" src="https://img.lgfw24hours.com:8443/upload/parkingManage/2024-08-20/174921.png"></image>
+        </view>
+        <view bindtap="__e" class="address flex item-center justify-between data-v-1b7bfbe4" data-event-opts="{{[ [ 'tap',[ [ 'routeToLogin',['$event'] ] ] ] ]}}" wx:else>
+            <image class="location-img data-v-1b7bfbe4" src="https://img.lgfw24hours.com:8443/upload/parkingManage/2024-08-21/105449.png"></image>
+            <text class="location-name data-v-1b7bfbe4">暂未登录</text>
+            <image class="location-change data-v-1b7bfbe4" src="https://img.lgfw24hours.com:8443/upload/parkingManage/2024-08-20/174921.png"></image>
+        </view>
+    </tn-nav-bar>
+    <view class="content data-v-1b7bfbe4" wx:if="{{isLoading}}">
+        <view class="box data-v-1b7bfbe4">
+            <img-loading bind:__l="__l" class="data-v-1b7bfbe4" vueId="540401a2-2"></img-loading>
+        </view>
+    </view>
+    <block wx:else>
+        <view class="home_content data-v-1b7bfbe4">
+            <swiper autoplay="{{true}}" bindchange="__e" circular="{{true}}" class="tn-card-swiper data-v-1b7bfbe4" data-event-opts="{{[ [ 'change',[ [ 'cardSwiper',['$event'] ] ] ] ]}}" duration="500" interval="8000">
+                <swiper-item class="{{['data-v-1b7bfbe4',cardCur==index?'cur':'']}}" wx:for="{{swiperList}}" wx:key="index">
+                    <view class="swiper-item image-banner data-v-1b7bfbe4">
+                        <image class="data-v-1b7bfbe4" mode="aspectFill" src="{{item}}"></image>
+                    </view>
+                </swiper-item>
+            </swiper>
+            <view class="indication data-v-1b7bfbe4">
+                <view class="{{['spot','data-v-1b7bfbe4',cardCur==index?'active':'']}}" wx:for="{{swiperList}}" wx:key="index"></view>
+            </view>
+            <view class="content-cell data-v-1b7bfbe4">
+                <u-gap bgColor="#fff" bind:__l="__l" class="data-v-1b7bfbe4" height="30" vueId="540401a2-3"></u-gap>
+                <view class="data-v-1b7bfbe4" style="background-color:#fff;">
+                    <u-scroll-list bind:__l="__l" class="data-v-1b7bfbe4" vueId="540401a2-4" vueSlots="{{['default']}}">
+                        <u-grid bind:__l="__l" border="{{false}}" class="data-v-1b7bfbe4" col="3" vueId="{{'540401a2-5'+','+'540401a2-4'}}" vueSlots="{{['default']}}">
+                            <u-grid-item bind:__l="__l" bind:click="__e" class="data-v-1b7bfbe4" data-event-opts="{{[ [ '^click',[ [ 'routePage',['$0'],[ [ ['gridList','',listIndex] ] ] ] ] ] ]}}" vueId="{{'540401a2-6-'+listIndex+','+'540401a2-5'}}" vueSlots="{{['default']}}" wx:for="{{gridList}}" wx:for-index="listIndex" wx:key="listIndex">
+                                <image class="data-v-1b7bfbe4" src="{{item.name}}" style="height:88rpx;width:88rpx;"></image>
+                                <text class="grid-text data-v-1b7bfbe4">{{item.title}}</text>
+                            </u-grid-item>
+                        </u-grid>
+                        <u-grid bind:__l="__l" border="{{false}}" class="data-v-1b7bfbe4" col="3" vueId="{{'540401a2-7'+','+'540401a2-4'}}" vueSlots="{{['default']}}">
+                            <u-grid-item bind:__l="__l" bind:click="__e" class="data-v-1b7bfbe4" data-event-opts="{{[ [ '^click',[ [ 'routePage',['$0'],[ [ ['rightGridList','',listIndex] ] ] ] ] ] ]}}" vueId="{{'540401a2-8-'+listIndex+','+'540401a2-7'}}" vueSlots="{{['default']}}" wx:for="{{rightGridList}}" wx:for-index="listIndex" wx:key="listIndex">
+                                <image class="data-v-1b7bfbe4" src="{{item.name}}" style="height:88rpx;width:88rpx;"></image>
+                                <text class="grid-text data-v-1b7bfbe4">{{item.title}}</text>
+                            </u-grid-item>
+                        </u-grid>
+                    </u-scroll-list>
+                </view>
+            </view>
+        </view>
+        <u-action-sheet actions="{{warehouseList}}" bind:__l="__l" bind:close="__e" bind:select="__e" cancelText="取消" class="data-v-1b7bfbe4" data-event-opts="{{[ [ '^close',[ ['e0'] ] ],[ '^select',[ ['handleSelectWarehouse'] ] ] ]}}" round="20" safeAreaInsetBottom="true" show="{{showWarehouse}}" title="场库选择" vueId="540401a2-9"></u-action-sheet>
+        <u-popup bind:__l="__l" bind:close="__e" class="data-v-1b7bfbe4" closeOnClickOverlay="{{true}}" data-event-opts="{{[ [ '^close',[ ['e1'] ] ] ]}}" mode="center" round="{{10}}" safeAreaInsetBottom="{{false}}" show="{{showPopup}}" vueId="540401a2-10" vueSlots="{{['default']}}">
+            <view class="popup-cell data-v-1b7bfbe4">
+                <view class="name data-v-1b7bfbe4">{{'当前场库: '+(warehouseInfo.name||'-')+''}}</view>
+                <view class="title data-v-1b7bfbe4">请确认是否正确？</view>
+                <view class="tips data-v-1b7bfbe4">注：您可在左上角选择所属场库～</view>
+                <view class="choose_btn flex item-center justify-around data-v-1b7bfbe4">
+                    <view bindtap="__e" class="cancel_btn data-v-1b7bfbe4" data-event-opts="{{[ [ 'tap',[ [ 'handleEditWarehouse',['$event'] ] ] ] ]}}">修改</view>
+                    <button bindtap="__e" class="sure_btn data-v-1b7bfbe4" data-event-opts="{{[ [ 'tap',[ [ 'handleRouteVip',['$event'] ] ] ] ]}}">确认</button>
+                </view>
+            </view>
+        </u-popup>
+    </block>
+</view>

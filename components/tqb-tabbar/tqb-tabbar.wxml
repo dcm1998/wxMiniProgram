@@ -1,0 +1,15 @@
+<view class="tqb-tabbar data-v-88431ff8">
+    <view class="tqb-tabbar-body data-v-88431ff8">
+        <view bindtap="__e" class="tqb-tabbar-item data-v-88431ff8" data-event-opts="{{[ [ 'tap',[ [ 'switchClick',['$0'],[ [ ['tabBarList','',index] ] ] ] ] ] ]}}" wx:for="{{tabBarList}}" wx:key="index">
+            <view class="tabbar-item-body data-v-88431ff8" wx:if="{{index!==2}}">
+                <view class="tabbar-item-icon data-v-88431ff8">
+                    <image class="data-v-88431ff8" src="{{pageCur==item.pageCur?item.selectedIconPath:item.iconPath}}" style="width:48rpx;height:48rpx;"></image>
+                </view>
+                <view class="{{['data-v-88431ff8',pageCur==item.pageCur?'active':'','tab-bar-text']}}">{{item.text}}</view>
+            </view>
+            <view class="add-icon data-v-88431ff8" wx:else>
+                <image class="data-v-88431ff8" src="{{item.iconPath}}" style="width:88rpx;height:88rpx;"></image>
+            </view>
+        </view>
+    </view>
+</view>

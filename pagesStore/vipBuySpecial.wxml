@@ -1,0 +1,94 @@
+<view class="vip-buy data-v-d72a1268">
+    <cu-custom bind:__l="__l" class="data-v-d72a1268" isBack="{{true}}" vueId="0e17388c-1" vueSlots="{{['content']}}">
+        <view class="data-v-d72a1268" slot="content">VIP租户</view>
+    </cu-custom>
+    <view class="cell data-v-d72a1268">
+        <view bindtap="__e" class="top_cell data-v-d72a1268" data-event-opts="{{[ [ 'tap',[ [ 'routePage',['/pagesStore/vipBuyRecord'] ] ] ] ]}}">
+            <view class="top_name data-v-d72a1268">{{''+(currentWarehouseInfo.name||'')+''}}</view>
+            <view class="time data-v-d72a1268">{{'车位号: '+(vipDetail.parkingSpaceNo||'')+''}}</view>
+            <view class="time data-v-d72a1268">{{'有效期至: '+(vipDetail.endVipTime||'')+''}}</view>
+        </view>
+        <view class="loading-page data-v-d72a1268" wx:if="{{isFinish}}">
+            <view class="box data-v-d72a1268">
+                <com-loading bind:__l="__l" class="data-v-d72a1268" mask="true" text="加载中.." vueId="0e17388c-2"></com-loading>
+            </view>
+        </view>
+        <view class="center_cell data-v-d72a1268" wx:else>
+            <view class="center_cell_top data-v-d72a1268">
+                <view class="flex item-center data-v-d72a1268">
+                    <view class="number data-v-d72a1268">{{''+(vipDetail.vipParkNum||'0')+''}}</view>
+                </view>
+                <view class="center_cell_top_title flex item-center justify-between data-v-d72a1268">
+                    <view class="data-v-d72a1268">选择充值套餐</view>
+                </view>
+                <u-grid bind:__l="__l" border="{{false}}" class="data-v-d72a1268" col="3" vueId="0e17388c-3" vueSlots="{{['default']}}">
+                    <u-grid-item bind:__l="__l" bind:click="__e" class="data-v-d72a1268" data-event-opts="{{[ [ '^click',[ [ 'handleChoosePackage',['$0'],[ [ ['curriculum','id',item.id] ] ] ] ] ] ]}}" vueId="{{'0e17388c-4-'+__i0__+','+'0e17388c-3'}}" vueSlots="{{['default']}}" wx:for="{{curriculum}}" wx:for-index="__i0__" wx:key="id">
+                        <view class="{{['center_cell_top_block','data-v-d72a1268',choosePackage.id===item.id?'active':'']}}">
+                            <view class="center_cell_top_block_top data-v-d72a1268">
+                                <view class="package_name data-v-d72a1268">{{''+item.packageName+''}}</view>
+                                <text class="tips data-v-d72a1268">￥</text>{{''+item.packagePrice+''}}</view>
+                        </view>
+                    </u-grid-item>
+                </u-grid>
+            </view>
+            <button bindtap="__e" class="pop-btn data-v-d72a1268" data-event-opts="{{[ [ 'tap',[ [ 'openVipBuyPopup',['$event'] ] ] ] ]}}" disabled="{{isLoading}}" loading="{{isLoading}}" wx:if="{{vipDetail.vipStatus===1}}">立即续费</button>
+            <view bindtap="__e" class="submit-btn data-v-d72a1268" data-event-opts="{{[ [ 'tap',[ [ 'handleChooseCar',['$event'] ] ] ] ]}}" wx:if="{{!vipDetail.vipStatus||vipDetail.vipStatus===2}}">购买套餐</view>
+            <view class="flex item-center justify-center data-v-d72a1268">
+                <radio bindtap="__e" checked="{{isCheck}}" class="tips-radio data-v-d72a1268" color="#f37b1d" data-event-opts="{{[ [ 'tap',[ [ 'checkClick',['$event'] ] ] ] ]}}" shape="circle" style="transform:scale(0.7);"></radio>
+                <view class="tips-word data-v-d72a1268">开通即代表已阅读<label class="tips-desc _span data-v-d72a1268" style="margin-left:10rpx;">《会员服务协议》</label>
+                </view>
+            </view>
+        </view>
+    </view>
+    <u-popup bind:__l="__l" bind:close="__e" class="data-v-d72a1268" closeOnClickOverlay="{{true}}" data-event-opts="{{[ [ '^close',[ ['e0'] ] ] ]}}" round="{{20}}" show="{{showPopup}}" vueId="0e17388c-5" vueSlots="{{['default']}}">
+        <view class="popup-cell data-v-d72a1268">
+            <view class="title data-v-d72a1268">购买套餐</view>
+            <view bindtap="__e" class="cell-block data-v-d72a1268" data-event-opts="{{[ [ 'tap',[ [ 'chooseCarFn',['$event'] ] ] ] ]}}" wx:if="{{vipDetail.vipStatus!==2}}">
+                <view class="name data-v-d72a1268">选择车辆</view>
+                <u-input bind:__l="__l" bind:input="__e" border="none" class="data-v-d72a1268" clearable="{{true}}" color="#9e9e9e" customStyle="{{paddingLeft:'0',paddingTop:'30rpx',paddingBottom:'22rpx',borderBottom:'2rpx solid rgba(189,189,189,0.2)'}}" data-event-opts="{{[ [ '^input',[ [ '__set_model',[ '','chooseCarInfo','$event',[] ] ] ] ] ]}}" disabled="{{true}}" disabledColor="#ffffff" fontSize="28rpx" placeholder="请选择" placeholderStyle="{{color:'#9e9e9e'}}" suffixIcon="arrow-down" suffixIconStyle="color: #9e9e9e" value="{{chooseCarInfo}}" vueId="{{'0e17388c-6'+','+'0e17388c-5'}}"></u-input>
+            </view>
+            <block wx:if="{{vipSign||parkSign}}">
+                <view class="cell-block data-v-d72a1268" style="margin-bottom:10rpx;">
+                    <view class="name data-v-d72a1268">开通时间</view>
+                    <u-input bind:__l="__l" bind:input="__e" border="none" class="data-v-d72a1268" clearable="{{true}}" color="#9e9e9e" customStyle="{{paddingLeft:'0',paddingTop:'30rpx',paddingBottom:'22rpx',borderBottom:'2rpx solid rgba(189,189,189,0.2)'}}" data-event-opts="{{[ [ '^input',[ [ '__set_model',[ '','beginVipChoose','$event',[] ] ] ] ] ]}}" disabled="{{true}}" disabledColor="#ffffff" fontSize="28rpx" placeholder="请选择" placeholderStyle="{{color:'#9e9e9e'}}" suffixIcon="arrow-down" suffixIconStyle="color: #9e9e9e" value="{{beginVipChoose}}" vueId="{{'0e17388c-7'+','+'0e17388c-5'}}"></u-input>
+                </view>
+                <view class="tips_word data-v-d72a1268">{{''+tipsWord+''}}</view>
+            </block>
+            <view bindtap="__e" class="cell-block data-v-d72a1268" data-event-opts="{{[ [ 'tap',[ [ 'e1',['$event'] ] ] ] ]}}" wx:else>
+                <view class="name data-v-d72a1268">开通时间</view>
+                <u-input bind:__l="__l" bind:input="__e" border="none" class="data-v-d72a1268" clearable="{{true}}" color="#9e9e9e" customStyle="{{paddingLeft:'0',paddingTop:'30rpx',paddingBottom:'22rpx',borderBottom:'2rpx solid rgba(189,189,189,0.2)'}}" data-event-opts="{{[ [ '^input',[ [ '__set_model',[ '','beginVipChoose','$event',[] ] ] ] ] ]}}" disabled="{{true}}" disabledColor="#ffffff" fontSize="28rpx" placeholder="请选择" placeholderStyle="{{color:'#9e9e9e'}}" suffixIcon="arrow-down" suffixIconStyle="color: #9e9e9e" value="{{beginVipChoose}}" vueId="{{'0e17388c-8'+','+'0e17388c-5'}}"></u-input>
+            </view>
+            <view bindtap="__e" class="cell-block data-v-d72a1268" data-event-opts="{{[ [ 'tap',[ [ 'chooseAreaName',['$event'] ] ] ] ]}}">
+                <view class="name data-v-d72a1268">区域选择</view>
+                <u-input bind:__l="__l" bind:input="__e" border="none" class="data-v-d72a1268" clearable="{{true}}" color="#9e9e9e" customStyle="{{paddingLeft:'0',paddingTop:'30rpx',paddingBottom:'22rpx',borderBottom:'2rpx solid rgba(189,189,189,0.2)'}}" data-event-opts="{{[ [ '^input',[ [ '__set_model',[ '','areaName','$event',[] ] ] ] ] ]}}" disabled="{{true}}" disabledColor="#ffffff" fontSize="28rpx" placeholder="请选择" placeholderStyle="{{color:'#9e9e9e'}}" suffixIcon="arrow-down" suffixIconStyle="color: #9e9e9e" value="{{areaName}}" vueId="{{'0e17388c-9'+','+'0e17388c-5'}}"></u-input>
+            </view>
+            <view bindtap="__e" class="cell-block data-v-d72a1268" data-event-opts="{{[ [ 'tap',[ [ 'chooseVipParkCar',['$event'] ] ] ] ]}}" wx:if="{{areaName}}">
+                <view class="name data-v-d72a1268">车位选择</view>
+                <u-input bind:__l="__l" bind:input="__e" border="none" class="data-v-d72a1268" clearable="{{true}}" color="#9e9e9e" customStyle="{{paddingLeft:'0',paddingTop:'30rpx',paddingBottom:'22rpx',borderBottom:'2rpx solid rgba(189,189,189,0.2)'}}" data-event-opts="{{[ [ '^input',[ [ '__set_model',[ '','parkingSpaceNo','$event',[] ] ] ] ] ]}}" disabled="{{true}}" disabledColor="#ffffff" fontSize="28rpx" placeholder="请选择" placeholderStyle="{{color:'#9e9e9e'}}" suffixIcon="arrow-down" suffixIconStyle="color: #9e9e9e" value="{{parkingSpaceNo}}" vueId="{{'0e17388c-10'+','+'0e17388c-5'}}"></u-input>
+            </view>
+            <button bindtap="__e" class="pop-btn data-v-d72a1268" data-event-opts="{{[ [ 'tap',[ [ 'handleSureOrder',['$event'] ] ] ] ]}}" disabled="{{isLoading}}" loading="{{isLoading}}">确认订单</button>
+        </view>
+    </u-popup>
+    <u-popup bind:__l="__l" bind:close="__e" class="data-v-d72a1268" closeOnClickOverlay="{{true}}" data-event-opts="{{[ [ '^close',[ ['closeCarPopup'] ] ] ]}}" round="{{20}}" show="{{showCarPopup}}" vueId="0e17388c-11" vueSlots="{{['default']}}">
+        <view class="popup-cell data-v-d72a1268">
+            <view class="title data-v-d72a1268">选择车辆</view>
+            <view class="desc data-v-d72a1268">只可选择一辆爱车</view>
+            <block wx:if="{{$root.g0>0}}">
+                <u-cell-group bind:__l="__l" border="{{false}}" class="data-v-d72a1268" vueId="{{'0e17388c-12-'+__i1__+','+'0e17388c-11'}}" vueSlots="{{['default']}}" wx:for="{{$root.l0}}" wx:for-index="__i1__" wx:key="id">
+                    <u-cell bind:__l="__l" bind:click="__e" border="{{false}}" class="data-v-d72a1268" data-event-opts="{{[ [ '^click',[ [ 'chooseCar',['$0'],[ [ ['carList','id',item[$orig].id] ] ] ] ] ] ]}}" vueId="{{'0e17388c-13-'+__i1__+','+'0e17388c-12-'+__i1__}}" vueSlots="{{['title','value']}}">
+                        <view class="plateNo flex item-center data-v-d72a1268" slot="title">
+                            <image class="data-v-d72a1268" mode="aspectFit" src="/pagesStore/static/vip/car.png"></image>{{''+item[$orig].plateNo+''}}</view>
+                        <view class="data-v-d72a1268" slot="value">
+                            <image class="data-v-d72a1268" mode="aspectFit" src="/pagesStore/static/vip/checked.png" style="width:48rpx;height:48rpx;" wx:if="{{item.g1}}"></image>
+                            <view class="circle data-v-d72a1268" wx:else></view>
+                        </view>
+                    </u-cell>
+                </u-cell-group>
+                <button bindtap="__e" class="pop-btn data-v-d72a1268" data-event-opts="{{[ [ 'tap',[ [ 'sureChooseCar',['$event'] ] ] ] ]}}" disabled="{{isLoading}}" loading="{{isLoading}}">选择车辆</button>
+            </block>
+        </view>
+    </u-popup>
+    <u-calendar bind:__l="__l" bind:close="__e" bind:confirm="__e" class="data-v-d72a1268" closeOnClickOverlay="{{true}}" data-event-opts="{{[ [ '^confirm',[ ['handleConfirmTime'] ] ],[ '^close',[ ['e2'] ] ] ]}}" defaultDate="{{beginVipChoose}}" minDate="{{disabledTime}}" mode="single" monthNum="24" round="{{20}}" show="{{showTime}}" vueId="0e17388c-14" wx:if="{{showTime}}"></u-calendar>
+    <u-action-sheet actions="{{areaNameList}}" bind:__l="__l" bind:close="__e" bind:select="__e" cancelText="取消" class="data-v-d72a1268" data-event-opts="{{[ [ '^close',[ ['e3'] ] ],[ '^select',[ ['handleSelectAreaName'] ] ] ]}}" round="20" safeAreaInsetBottom="true" show="{{showAreaName}}" title="区域选择" vueId="0e17388c-15"></u-action-sheet>
+    <u-action-sheet actions="{{vipParkCarList}}" bind:__l="__l" bind:close="__e" bind:select="__e" cancelText="取消" class="data-v-d72a1268" data-event-opts="{{[ [ '^close',[ ['e4'] ] ],[ '^select',[ ['handleSelectVipParkCar'] ] ] ]}}" round="20" safeAreaInsetBottom="true" show="{{showVipParkCar}}" title="车位选择" vueId="0e17388c-16"></u-action-sheet>
+</view>

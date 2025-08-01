@@ -1,0 +1,39 @@
+<view class="{{['ccPullScroll','data-v-a5dea026',customClass]}}" style="{{'height:'+height+';'}}">
+    <scroll-view bindscroll="__e" bindscrolltolower="__e" bindtouchcancel="__e" bindtouchend="__e" bindtouchmove="__e" bindtouchstart="__e" class="ccPullScrollview data-v-a5dea026" data-event-opts="{{[ [ 'scroll',[ [ 'scroll',['$event'] ] ] ],[ 'touchstart',[ [ 'touchstart',['$event'] ] ] ],[ 'touchmove',[ [ 'touchmove',['$event'] ] ] ],[ 'touchend',[ [ 'touchend',['$event'] ] ] ],[ 'touchcancel',[ [ 'touchend',['$event'] ] ] ],[ 'scrolltolower',[ [ 'handleOnReachBottom',['$event'] ] ] ] ]}}" enableBackToTop="{{true}}" id="{{scrollId}}" lowerThreshold="{{upOffset}}" scrollTop="{{scrollTop}}" scrollWithAnimation="{{false}}" scrollY="{{scrollAble}}">
+        <view class="data-v-a5dea026" style="{{'transform:'+translateY+';'+'transition:'+transition+';'}}">
+            <view class="{{[ 'cc-pull-down-wrap','data-v-a5dea026',[isShowDownTip&&isDownSuccess?'is-success':''],[isShowDownTip&&isDownError?'is-error':''] ]}}" style="{{'height:'+downOffset+'rpx'+';'}}">
+                <view class="{{['cc-pull-loading-icon','data-v-a5dea026',isDownLoading?'cc-pull-loading-rotate':'']}}" style="{{'transform:'+downRotate+';'}}" wx:if="{{!isShowDownTip}}"></view>
+                <view class="data-v-a5dea026">{{downText}}</view>
+            </view>
+            <slot></slot>
+            <slot name="empty" wx:if="{{isEmpty}}"></slot>
+            <view class="cc-pull-up-wrap data-v-a5dea026">
+                <block wx:if="{{isUpLoading}}">
+                    <slot name="up-loading" wx:if="{{$slots.up-loading}}"></slot>
+                    <block wx:else>
+                        <view class="cc-pull-loading-icon cc-pull-loading-rotate data-v-a5dea026"></view>
+                        <view class="data-v-a5dea026">{{upLoadingText}}</view>
+                    </block>
+                </block>
+                <block wx:if="{{isUpError&&showUpError}}">
+                    <slot name="up-error" wx:if="{{$slots.up-error}}"></slot>
+                    <block wx:else>
+                        <view bindtap="__e" class="data-v-a5dea026" data-event-opts="{{[ [ 'tap',[ [ 'onUpErrorClick',['$event'] ] ] ] ]}}" wx:if="{{upErrorText}}">{{upErrorText}}</view>
+                    </block>
+                </block>
+                <block wx:else>
+                    <block wx:if="{{isUpFinish&&showUpFinish}}">
+                        <slot name="up-finish" wx:if="{{$slots.up-finish}}"></slot>
+                        <block wx:else>
+                            <view class="data-v-a5dea026" wx:if="{{upFinishText}}">{{upFinishText}}</view>
+                        </block>
+                    </block>
+                </block>
+            </view>
+        </view>
+    </scroll-view>
+    <view bindtap="__e" class="{{['cc-pull-back-top','data-v-a5dea026',isShowBackTop?'is-show':'']}}" data-event-opts="{{[ [ 'tap',[ [ 'onBackTop',['$event'] ] ] ] ]}}" wx:if="{{backTop}}">
+        <slot name="backtop" wx:if="{{$slots.backtop}}"></slot>
+        <image class="default-back-top data-v-a5dea026" mode="aspectFill" src="{{defaultBackTopImgSrc}}" wx:else></image>
+    </view>
+</view>

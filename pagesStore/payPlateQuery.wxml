@@ -1,0 +1,60 @@
+<view class="data-v-7f33a6d4">
+    <cu-custom bgImage="https://img.lgfw24hours.com:8443/upload/parkingManage/2023-12-21/1703145140335Theme=Light@2x.png" bind:__l="__l" class="data-v-7f33a6d4" isBack="{{true}}" vueId="4c5fe730-1" vueSlots="{{['content']}}">
+        <view class="data-v-7f33a6d4" slot="content">停车缴费</view>
+    </cu-custom>
+    <view class="cell data-v-7f33a6d4">
+        <view class="top-cell flex item-center data-v-7f33a6d4">
+            <view class="top-cell-title data-v-7f33a6d4">
+                <view class="title data-v-7f33a6d4">停车缴费</view>
+                <view class="desc data-v-7f33a6d4">Parking payment</view>
+            </view>
+            <image class="data-v-7f33a6d4" mode="aspectFit" src="https://img.lgfw24hours.com:8443/upload/parkingManage/2023-11-23/1700732358691image 1085@2x.png"></image>
+        </view>
+        <view class="form-cell data-v-7f33a6d4">
+            <view class="form-cell-title data-v-7f33a6d4">车牌号</view>
+            <view bindtap="__e" class="so-plate-body data-v-7f33a6d4" data-event-opts="{{[ [ 'tap',[ [ 'e0',['$event'] ] ] ] ]}}">
+                <view bindtap="__e" class="so-plate-word data-v-7f33a6d4" data-event-opts="{{[ [ 'tap',[ [ 'e1',['$event'] ] ] ] ]}}">
+                    <text class="data-v-7f33a6d4">{{$root.g0}}</text>
+                </view>
+                <view bindtap="__e" class="so-plate-word data-v-7f33a6d4" data-event-opts="{{[ [ 'tap',[ [ 'e2',['$event'] ] ] ] ]}}">
+                    <text class="data-v-7f33a6d4">{{$root.g1}}</text>
+                </view>
+                <view class="so-plate-dot data-v-7f33a6d4"></view>
+                <view bindtap="__e" class="so-plate-word data-v-7f33a6d4" data-event-opts="{{[ [ 'tap',[ [ 'e3',['$event'] ] ] ] ]}}">
+                    <text class="data-v-7f33a6d4">{{$root.g2}}</text>
+                </view>
+                <view bindtap="__e" class="so-plate-word data-v-7f33a6d4" data-event-opts="{{[ [ 'tap',[ [ 'e4',['$event'] ] ] ] ]}}">
+                    <text class="data-v-7f33a6d4">{{$root.g3}}</text>
+                </view>
+                <view bindtap="__e" class="so-plate-word data-v-7f33a6d4" data-event-opts="{{[ [ 'tap',[ [ 'e5',['$event'] ] ] ] ]}}">
+                    <text class="data-v-7f33a6d4">{{$root.g4}}</text>
+                </view>
+                <view bindtap="__e" class="so-plate-word data-v-7f33a6d4" data-event-opts="{{[ [ 'tap',[ [ 'e6',['$event'] ] ] ] ]}}">
+                    <text class="data-v-7f33a6d4">{{$root.g5}}</text>
+                </view>
+                <view bindtap="__e" class="so-plate-word data-v-7f33a6d4" data-event-opts="{{[ [ 'tap',[ [ 'e7',['$event'] ] ] ] ]}}">
+                    <text class="data-v-7f33a6d4">{{$root.g6}}</text>
+                </view>
+                <view bindtap="__e" class="so-plate-word data-v-7f33a6d4" data-event-opts="{{[ [ 'tap',[ [ 'e8',['$event'] ] ] ] ]}}" wx:if="{{PageCur=='2'}}">
+                    <text class="data-v-7f33a6d4">{{$root.g7}}</text>
+                </view>
+            </view>
+            <view class="form-cell-title flex item-center justify-between data-v-7f33a6d4">历史纪录<image bindtap="__e" class="data-v-7f33a6d4" data-event-opts="{{[ [ 'tap',[ [ 'deleteHistory',['$event'] ] ] ] ]}}" mode="aspectFit" src="/pagesStore/static/images/delete.png"></image>
+            </view>
+            <u-grid bind:__l="__l" border="{{false}}" class="data-v-7f33a6d4" col="3" vueId="4c5fe730-2" vueSlots="{{['default']}}" wx:if="{{$root.g8>0}}">
+                <u-grid-item bind:__l="__l" bind:click="__e" class="data-v-7f33a6d4" data-event-opts="{{[ [ '^click',[ [ 'handleChoosePlateNo',['$0'],[ [ ['plateNoHistoryList','',__i0__] ] ] ] ] ] ]}}" vueId="{{'4c5fe730-3-'+__i0__+','+'4c5fe730-2'}}" vueSlots="{{['default']}}" wx:for="{{plateNoHistoryList}}" wx:for-index="__i0__" wx:key="*this">
+                    <view class="center_cell_top_block data-v-7f33a6d4">
+                        <view class="package_name data-v-7f33a6d4">{{''+item+''}}</view>
+                    </view>
+                </u-grid-item>
+            </u-grid>
+            <view class="data-v-7f33a6d4" wx:else>
+                <tn-empty bind:__l="__l" class="data-v-7f33a6d4" mode="history" vueId="4c5fe730-4"></tn-empty>
+            </view>
+        </view>
+    </view>
+    <view class="padding flex flex-direction data-v-7f33a6d4">
+        <uni-button bind:__l="__l" bind:tap="__e" class="common-btn data-v-7f33a6d4" data-event-opts="{{[ [ '^tap',[ ['handleRoutePage'] ] ] ]}}" vueId="4c5fe730-5" vueSlots="{{['default']}}">下一步</uni-button>
+    </view>
+    <plate-input bind:__l="__l" bind:close="__e" bind:export="__e" bind:typeChange="__e" class="data-v-7f33a6d4" data-event-opts="{{[ [ '^typeChange',[ ['typeChange'] ] ],[ '^export',[ ['setPlate'] ] ],[ '^close',[ ['e9'] ] ] ]}}" plate="{{plateNo}}" vueId="4c5fe730-6" wx:if="{{plateShow}}"></plate-input>
+</view>

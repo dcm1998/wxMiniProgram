@@ -1,0 +1,8 @@
+<view catchtap="__e" class="{{['u-radio','data-v-5dfbf8b1','u-radio-label--'+parentData.iconPlacement,parentData.borderBottom&&parentData.placement==='column'&&'u-border-bottom']}}" data-event-opts="{{[ [ 'tap',[ [ 'wrapperClickHandler',['$event'] ] ] ] ]}}" style="{{$root.s0}}">
+    <view catchtap="__e" class="{{['u-radio__icon-wrap','data-v-5dfbf8b1',iconClasses]}}" data-event-opts="{{[ [ 'tap',[ [ 'iconClickHandler',['$event'] ] ] ] ]}}" style="{{$root.s1}}">
+        <slot name="icon" wx:if="{{$slots.icon}}"></slot>
+        <u-icon bind:__l="__l" class="u-radio__icon-wrap__icon data-v-5dfbf8b1" color="{{elIconColor}}" name="checkbox-mark" size="{{elIconSize}}" vueId="61839e75-1" wx:else></u-icon>
+    </view>
+    <slot wx:if="{{$slots.default}}"></slot>
+    <text catchtap="__e" class="u-radio__text data-v-5dfbf8b1" data-event-opts="{{[ [ 'tap',[ [ 'labelClickHandler',['$event'] ] ] ] ]}}" style="{{'color:'+(elDisabled?elInactiveColor:elLabelColor)+';'+'font-size:'+elLabelSize+';'+'line-height:'+elLabelSize+';'}}" wx:else>{{label}}</text>
+</view>

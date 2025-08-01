@@ -1,0 +1,106 @@
+<view class="order_select data-v-09a3fef5">
+    <cu-custom bgImage="https://img.lgfw24hours.com:8443/upload/parkingManage/2023-12-21/1703145140335Theme=Light@2x.png" bind:__l="__l" class="data-v-09a3fef5" isBack="{{true}}" vueId="2adc60b1-1" vueSlots="{{['content']}}">
+        <view class="data-v-09a3fef5" slot="content">开具充电发票</view>
+    </cu-custom>
+    <view class="flex data-v-09a3fef5" style="background:rgba(149,151,158,0.18);border-radius:618rpx;margin:32rpx;">
+        <view bindtap="__e" class="{{[ 'data-v-09a3fef5','tab-item '+(tabIndex==0?'active':'') ]}}" data-event-opts="{{[ [ 'tap',[ [ 'selectTab',[0] ] ] ] ]}}">可开票订单</view>
+        <view bindtap="__e" class="{{[ 'data-v-09a3fef5','tab-item '+(tabIndex==1?'active':'') ]}}" data-event-opts="{{[ [ 'tap',[ [ 'selectTab',[1] ] ] ] ]}}">其他订单</view>
+    </view>
+    <view class="row data-v-09a3fef5" style="padding:0 30rpx;box-sizing:border-box;display:none;">
+        <view class="tab data-v-09a3fef5">
+            <u-text align="center" bind:__l="__l" class="data-v-09a3fef5" prefixIcon="question-circle" text="开票说明" vueId="2adc60b1-2"></u-text>
+        </view>
+        <view class="tab data-v-09a3fef5">
+            <u-text align="center" bind:__l="__l" bind:click="__e" class="data-v-09a3fef5" data-event-opts="{{[ [ '^click',[ ['navToHistory'] ] ] ]}}" prefixIcon="order" text="开票历史" vueId="2adc60b1-3"></u-text>
+        </view>
+    </view>
+    <view bindtap="__e" class="order data-v-09a3fef5" data-event-opts="{{[ [ 'tap',[ [ 'change',[index] ] ] ] ]}}" wx:for="{{$root.l0}}" wx:key="index">
+        <u-text bind:__l="__l" class="data-v-09a3fef5" color="#95979E" size="24rpx" text="{{item[$orig].date}}" vueId="{{'2adc60b1-4-'+index}}"></u-text>
+        <view class="flex data-v-09a3fef5" style="justify-content:space-between;">
+            <view class="data-v-09a3fef5">
+                <view class="flex data-v-09a3fef5" style="margin-top:26rpx;">
+                    <view class="data-v-09a3fef5" style="font-size:24rpx;color:#95979E;">{{item[$orig].startTimeStr+' '+item[$orig].startTimeWeek}}</view>
+                </view>
+                <view class="flex data-v-09a3fef5" style="margin-top:26rpx;">
+                    <view class="data-v-09a3fef5" style="font-size:24rpx;color:#95979E;">充电站：</view>
+                    <view class="data-v-09a3fef5" style="font-size:28rpx;color:#272727;">{{item[$orig].stationName||'-'}}</view>
+                </view>
+                <view class="flex data-v-09a3fef5" style="margin-top:26rpx;">
+                    <view class="data-v-09a3fef5" style="font-size:24rpx;color:#95979E;">充电量：</view>
+                    <view class="data-v-09a3fef5" style="font-size:28rpx;color:#272727;">{{(item[$orig].elect||0)+'度'}}</view>
+                </view>
+            </view>
+            <u-checkbox-group bind:__l="__l" class="data-v-09a3fef5" size="32rpx" vueId="{{'2adc60b1-5-'+index}}" vueSlots="{{['default']}}" wx:if="{{tabIndex==0}}">
+                <u-checkbox activeColor="#246bfd" bind:__l="__l" bind:change="__e" checked="{{item.m0}}" class="data-v-09a3fef5" data-event-opts="{{[ [ '^change',[ [ 'change',[index] ] ] ] ]}}" name="{{index}}" shape="circle" vueId="{{'2adc60b1-6-'+index+','+'2adc60b1-5-'+index}}"></u-checkbox>
+            </u-checkbox-group>
+        </view>
+        <view class="right data-v-09a3fef5">
+            <view class="right_bottom flex data-v-09a3fef5" style="justify-content:space-between;">
+                <view class="flex data-v-09a3fef5">
+                    <view class="data-v-09a3fef5" style="font-size:24rpx;color:#95979E;">订单费用：</view>
+                    <view class="data-v-09a3fef5" style="font-size:28rpx;color:#272727;">{{'¥'+(item[$orig].totalMoney||0)}}</view>
+                </view>
+                <view class="flex data-v-09a3fef5">
+                    <view class="data-v-09a3fef5" style="font-size:24rpx;color:#95979E;">可开票费用：</view>
+                    <view class="data-v-09a3fef5" style="font-size:32rpx;color:#246bfd;">{{'¥'+(item[$orig].payMoney||0)}}</view>
+                </view>
+            </view>
+        </view>
+    </view>
+    <view class="data-v-09a3fef5" style="margin-top:130rpx;text-align:center;" wx:if="{{$root.g0===0}}">
+        <image mode class="data-v-09a3fef5" src="/static/charging/bg_no_content.png" style="width:600rpx;height:500rpx;"></image>
+        <view class="data-v-09a3fef5" style="color:#3C3D43;font-size:32rpx;margin-top:40rpx;">暂无受理中的发票申请</view>
+    </view>
+    <no-more bind:__l="__l" class="noData data-v-09a3fef5" vueId="2adc60b1-7" wx:if="{{$root.g1}}"></no-more>
+    <view class="bottom_banner data-v-09a3fef5" style="padding-top:32rpx;" wx:if="{{tabIndex==0}}">
+        <view class="flex data-v-09a3fef5" style="padding-left:32rpx;align-items:center;">
+            <view class="colorful1 data-v-09a3fef5" style="font-size:24rpx;color:#246bfd;">{{$root.g2}}</view>
+            <view class="data-v-09a3fef5" style="font-size:24rpx;color:#95979E;">条订单 | 总计</view>
+            <view class="colorful2 data-v-09a3fef5" style="font-size:24rpx;color:#246bfd;">{{'¥'+''+allPrice}}</view>
+            <view class="data-v-09a3fef5" style="font-size:24rpx;color:#95979E;">元</view>
+        </view>
+        <view class="container data-v-09a3fef5" wx:if="{{tabIndex==0}}">
+            <view class="data-v-09a3fef5" style="margin-left:30rpx;">
+                <u-checkbox-group bind:__l="__l" bind:change="__e" class="data-v-09a3fef5" data-event-opts="{{[ [ '^change',[ ['allBtnChange'] ] ] ]}}" size="40rpx" vueId="2adc60b1-8" vueSlots="{{['default']}}">
+                    <u-checkbox activeColor="#246bfd" bind:__l="__l" class="data-v-09a3fef5" label="全选" name="all" shape="circle" vueId="{{'2adc60b1-9'+','+'2adc60b1-8'}}"></u-checkbox>
+                </u-checkbox-group>
+            </view>
+            <view bindtap="__e" class="next-btn data-v-09a3fef5" data-event-opts="{{[ [ 'tap',[ ['confirmDialog'] ] ] ]}}" style="margin-right:32rpx;">下一步</view>
+        </view>
+    </view>
+    <view class="dialog-bg data-v-09a3fef5" wx:if="{{isShowCarAuthDialog}}"></view>
+    <view class="dialog-content data-v-09a3fef5" wx:if="{{isShowCarAuthDialog}}">
+        <view class="dialog-content-txt data-v-09a3fef5" style="color:#3C3D43;font-size:28rpx;text-align:left;">您选择了<text class="data-v-09a3fef5" style="color:#246bfd;">{{$root.g3}}</text>个订单，共计<text class="data-v-09a3fef5" style="color:#246bfd;">{{allPrice}}</text>{{'元，包含'+$root.g4+'个开票服务商，'+$root.g5+'张发票，分别如下：'}}</view>
+        <view class="flex data-v-09a3fef5" style="margin-top:16rpx;">
+            <view class="table-title data-v-09a3fef5">运营商</view>
+            <view class="table-title data-v-09a3fef5" style="margin-left:2rpx;">订单数</view>
+            <view class="table-title data-v-09a3fef5" style="margin-left:2rpx;">形式</view>
+            <view class="table-title data-v-09a3fef5" style="margin-left:2rpx;">额度</view>
+        </view>
+        <view class="data-v-09a3fef5">
+            <view class="data-v-09a3fef5" wx:for="{{chooseGroup}}" wx:for-index="__i0__">
+                <view class="flex data-v-09a3fef5">
+                    <view class="table-value data-v-09a3fef5">{{item.name}}</view>
+                    <view class="table-value data-v-09a3fef5" style="margin-left:2rpx;">{{item.count}}</view>
+                    <view class="table-value data-v-09a3fef5" style="margin-left:2rpx;">电子票</view>
+                    <view class="table-value data-v-09a3fef5" style="margin-left:2rpx;">{{item.fee}}</view>
+                </view>
+                <view class="data-v-09a3fef5" style="background-color:#E5E5E5;height:2rpx;"></view>
+            </view>
+        </view>
+        <view class="flex data-v-09a3fef5" style="margin-top:34rpx;">
+            <view bindtap="__e" class="dialog-cancel-btn data-v-09a3fef5" data-event-opts="{{[ [ 'tap',[ ['closeDialog'] ] ] ]}}">取消</view>
+            <view bindtap="__e" class="dialog-sure-btn data-v-09a3fef5" data-event-opts="{{[ [ 'tap',[ [ 'navTo',['$event'] ] ] ] ]}}">确认</view>
+        </view>
+    </view>
+    <view class="dialog-bg data-v-09a3fef5" wx:if="{{isShow}}"></view>
+    <view class="dialog-content data-v-09a3fef5" wx:if="{{isShow}}">
+        <view class="flex data-v-09a3fef5" style="justify-content:center;">
+            <u-image bind:__l="__l" class="data-v-09a3fef5" height="310rpx" src="/static/icon/common/ic_deving.png" vueId="2adc60b1-10" width="310rpx"></u-image>
+        </view>
+        <view class="dialog-content-txt data-v-09a3fef5">该功能正在开发中，即将上线，敬请期待。</view>
+        <view class="flex data-v-09a3fef5" style="margin-top:34rpx;justify-content:center;">
+            <view bindtap="__e" class="dialog-sure-btn data-v-09a3fef5" data-event-opts="{{[ [ 'tap',[ [ 'closeDialog',['$event'] ] ] ] ]}}" style="margin-left:0;">我知道了</view>
+        </view>
+    </view>
+</view>

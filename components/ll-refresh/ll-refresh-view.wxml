@@ -1,0 +1,9 @@
+<scroll-view bindscrolltolower="__e" bindtouchend="__e" bindtouchmove="__e" bindtouchstart="__e" class="llList data-v-54260604" data-event-opts="{{[ [ 'scrolltolower',[ [ 'loadMore',['$event'] ] ] ],[ 'touchstart',[ [ 'onTouchStart',['$event'] ] ] ],[ 'touchmove',[ [ 'onTouchMove',['$event'] ] ] ],[ 'touchend',[ [ 'onTouchEnd',['$event'] ] ] ] ]}}" scrollY="true" style="{{'height:'+pageHeight+';'}}">
+    <load-refresh bind:__l="__l" class="data-v-54260604" headHeight="{{headHeight}}" showState="{{showHeadState}}" textColor="{{textColor}}" vueId="3099b870-1"></load-refresh>
+    <slot name="lllistContentView"></slot>
+    <view class="flex_column data-v-54260604" style="align-items:center;margin-top:200rpx;" wx:if="{{showEmpty}}">
+        <image class="data-v-54260604" src="/static/image/empty_common.png" style="width:400rpx;height:400rpx;"></image>
+        <view class="middle data-v-54260604" style="white-space:pre-wrap;color:#bbb;">{{emptyDes}}</view>
+    </view>
+    <load-morer-foot bind:__l="__l" class="data-v-54260604" haveDone="{{haveNoMoreData}}" vueId="3099b870-2" wx:if="{{footRefresh&&showEmpty==false}}"></load-morer-foot>
+</scroll-view>

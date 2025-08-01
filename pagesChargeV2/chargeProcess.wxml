@@ -1,0 +1,100 @@
+<view class="now-charge data-v-2273fb3c">
+    <nav-custom bind:__l="__l" class="data-v-2273fb3c" isBack="{{true}}" isBackHome="{{!isDetail}}" vueId="2c0a6a38-1" vueSlots="{{['content']}}">
+        <view class="data-v-2273fb3c" slot="content">正在充电</view>
+    </nav-custom>
+    <view class="charge_process data-v-2273fb3c">
+        <view class="process_line data-v-2273fb3c" style="{{'transform:'+'rotate('+-135+percent+'deg)'+';'}}"></view>
+        <view class="process_line_cell data-v-2273fb3c">
+            <view class="process_line_cell_number data-v-2273fb3c">正在充电中<text class="tips data-v-2273fb3c">...</text>
+            </view>
+            <view class="process_line_cell_time data-v-2273fb3c">实时功率<text class="time data-v-2273fb3c">{{''+(getCurrentPower||0)+''}}</text>kW</view>
+        </view>
+    </view>
+    <view class="car_img data-v-2273fb3c"></view>
+    <view class="charge_name data-v-2273fb3c">
+        <image class="data-v-2273fb3c" mode="aspectFit" src="/static/charging/fuwu.png"></image>
+        <text class="data-v-2273fb3c">{{''+(chargeData.stationName||'吉利汽车服务中心')+''}}</text>
+    </view>
+    <view class="charge_data data-v-2273fb3c">
+        <view class="data_cell flex item-center justify-between data-v-2273fb3c">
+            <view class="cell_item flex item-center justify-center data-v-2273fb3c">
+                <image class="data-v-2273fb3c" mode="aspectFit" src="/static/charging/dangqian.png"></image>
+                <view class="cell_item_word data-v-2273fb3c">
+                    <view class="number data-v-2273fb3c">{{''+(chargeData.elect||0)+''}}<text class="tips data-v-2273fb3c">度</text>
+                    </view>
+                    <view class="desc data-v-2273fb3c">当前充电电量</view>
+                </view>
+            </view>
+            <view class="cell_item flex item-center justify-center data-v-2273fb3c">
+                <image class="data-v-2273fb3c" mode="aspectFit" src="/static/charging/shichang.png"></image>
+                <view class="cell_item_word data-v-2273fb3c">
+                    <view class="number data-v-2273fb3c">{{''+(useChargeTime||'00:00:00')+''}}</view>
+                    <view class="desc data-v-2273fb3c">已充电时长</view>
+                </view>
+            </view>
+        </view>
+        <view class="data_cell flex item-center justify-between data-v-2273fb3c">
+            <view class="cell_item flex item-center justify-center data-v-2273fb3c">
+                <image class="data-v-2273fb3c" mode="aspectFit" src="/static/charging/dianliu.png"></image>
+                <view class="cell_item_word data-v-2273fb3c">
+                    <view class="number data-v-2273fb3c">{{''+(chargeData.current||0)+''}}<text class="tips data-v-2273fb3c">A</text>
+                    </view>
+                    <view class="desc data-v-2273fb3c">实时电流</view>
+                </view>
+            </view>
+            <view class="cell_item flex item-center justify-center data-v-2273fb3c">
+                <image class="data-v-2273fb3c" mode="aspectFit" src="/static/charging/shiji.png"></image>
+                <view class="cell_item_word data-v-2273fb3c">
+                    <view class="number data-v-2273fb3c">{{''+(chargeData.voltage||0)+''}}<text class="tips data-v-2273fb3c">V</text>
+                    </view>
+                    <view class="desc data-v-2273fb3c">实时电压</view>
+                </view>
+            </view>
+        </view>
+    </view>
+    <view class="charge_info data-v-2273fb3c">
+        <view class="cell data-v-2273fb3c">
+            <view class="cell_item flex item-center justify-between data-v-2273fb3c">
+                <view class="name data-v-2273fb3c">充电设备接口编号</view>
+                <view class="desc data-v-2273fb3c">{{''+(chargeData.connectorId||'-')+''}}</view>
+            </view>
+            <view class="cell_item flex item-center justify-between data-v-2273fb3c">
+                <view class="name data-v-2273fb3c">订单编编号</view>
+                <view class="desc data-v-2273fb3c">{{''+(chargeData.chargeSeq||'-')+''}}</view>
+            </view>
+            <view class="cell_item flex item-center justify-between data-v-2273fb3c">
+                <view class="name data-v-2273fb3c">充电开始时间</view>
+                <view class="desc data-v-2273fb3c">{{''+(chargeData.startTime||'-')+''}}</view>
+            </view>
+        </view>
+    </view>
+    <view class="bottom_cell flex item-center justify-between data-v-2273fb3c">
+        <view class="info data-v-2273fb3c">
+            <view class="number data-v-2273fb3c">{{''+(chargeData.soc||0)}}</view>
+            <view class="desc data-v-2273fb3c">当前充电SOC</view>
+        </view>
+        <view class="info data-v-2273fb3c">
+            <view class="number data-v-2273fb3c">{{''+(chargeData.sumFee||0)+''}}<text class="tips data-v-2273fb3c">元</text>
+            </view>
+            <view class="desc data-v-2273fb3c">当前充电金额</view>
+        </view>
+        <view bindtap="__e" class="btn data-v-2273fb3c" data-event-opts="{{[ [ 'tap',[ [ 'e0',['$event'] ] ] ] ]}}">停止充电</view>
+    </view>
+    <view class="loading-container data-v-2273fb3c" wx:if="{{stopLoading}}">
+        <view class="content data-v-2273fb3c">
+            <customer-loading bind:__l="__l" class="data-v-2273fb3c" vueId="2c0a6a38-2"></customer-loading>
+            <view class="text text1 data-v-2273fb3c">充电停止中</view>
+            <view class="text data-v-2273fb3c">{{'请耐心等待('+(stopSecons||1)+'s)'}}</view>
+        </view>
+    </view>
+    <u-popup bind:__l="__l" bind:close="__e" class="data-v-2273fb3c" closeOnClickOverlay="{{true}}" data-event-opts="{{[ [ '^close',[ ['e1'] ] ] ]}}" mode="center" round="{{10}}" safeAreaInsetBottom="{{false}}" show="{{showPopup}}" vueId="2c0a6a38-3" vueSlots="{{['default']}}">
+        <view class="popup-cell data-v-2273fb3c">
+            <view class="title data-v-2273fb3c">确认要结束充电吗</view>
+            <view class="tips data-v-2273fb3c">结束充电后，系统将会计算本次充电的费用，请完成支付～</view>
+            <view class="choose_btn flex item-center justify-around data-v-2273fb3c">
+                <view bindtap="__e" class="cancel_btn data-v-2273fb3c" data-event-opts="{{[ [ 'tap',[ [ 'e2',['$event'] ] ] ] ]}}">取消</view>
+                <button bindtap="__e" class="sure_btn data-v-2273fb3c" data-event-opts="{{[ [ 'tap',[ [ 'e3',['$event'] ] ] ] ]}}" disabled="{{isLoading}}" loading="{{isLoading}}">确认</button>
+            </view>
+        </view>
+    </u-popup>
+</view>

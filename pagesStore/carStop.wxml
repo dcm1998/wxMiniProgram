@@ -1,0 +1,16 @@
+<view class="data-v-5979a572">
+    <cu-custom bgImage="https://img.lgfw24hours.com:8443/upload/parkingManage/2023-12-21/1703145140335Theme=Light@2x.png" bind:__l="__l" class="data-v-5979a572" vueId="5488ec58-1" vueSlots="{{['content']}}">
+        <view class="data-v-5979a572" slot="content">临停车辆</view>
+    </cu-custom>
+    <view class="car-register data-v-5979a572">
+        <view class="cell data-v-5979a572">
+            <view class="top-cell flex item-center justify-center data-v-5979a572">
+                <view class="top-cell-title data-v-5979a572">
+                    <view class="title data-v-5979a572">临停车辆</view>
+                    <view class="desc data-v-5979a572">car register</view>
+                </view>
+                <image class="data-v-5979a572" mode="aspectFit" src="https://img.lgfw24hours.com:8443/upload/parkingManage/2023-11-23/1700732358691image 1085@2x.png"></image>
+            </view>
+        </view>
+    </view>
+</view>

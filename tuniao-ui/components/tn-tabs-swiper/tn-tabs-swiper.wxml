@@ -1,0 +1,9 @@
+<view class="{{['tn-tabs-swiper-class','tn-tabs-swiper','data-v-1b37d63c',backgroundColorClass]}}" style="{{'background-color:'+backgroundColorStyle+';'+'margin-top:'+$root.g0+';'+'z-index:'+zIndex+';'}}">
+    <scroll-view class="tn-tabs-swiper__scroll-view data-v-1b37d63c" scrollLeft="{{scrollLeft}}" scrollWithAnimation="{{true}}" scrollX="{{true}}" style="{{'z-index:'+zIndex+1+';'}}">
+        <view class="{{['tn-tabs-swiper__scroll-view__box','data-v-1b37d63c',!isScroll?'tn-tabs-swiper__scroll-view--flex':'']}}">
+            <view bindtap="__e" class="tn-tabs-swiper__scroll-view__item tn-text-ellipsis data-v-1b37d63c" data-event-opts="{{[ [ 'tap',[ [ 'emit',[index] ] ] ] ]}}" id="{{'tn-tabs-swiper__scroll-view__item-'+index}}" style="{{item.s0}}" wx:for="{{$root.l0}}" wx:key="index">
+                <tn-badge absolute="{{true}}" backgroundColor="tn-bg-red" bind:__l="__l" class="data-v-1b37d63c" fontColor="#FFFFFF" right="{{badgeOffset[1]||0}}" top="{{badgeOffset[0]||0}}" vueId="{{'4bc3724a-1-'+index}}" vueSlots="{{['default']}}" wx:if="{{item[$orig][count]||item[$orig]['count']}}">{{item[$orig][count]||item[$orig]['count']}}</tn-badge>{{''+( item[$orig][name]||item[$orig]['name'] )+''}}</view>
+            <view class="tn-tabs-swiper__bar data-v-1b37d63c" style="{{$root.s1}}" wx:if="{{showBar}}"></view>
+        </view>
+    </scroll-view>
+</view>

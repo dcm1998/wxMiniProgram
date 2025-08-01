@@ -1,0 +1,9 @@
+<view class="loading-container data-v-5cce830f">
+    <view class="spinner data-v-5cce830f" style="{{'height:'+height+'px'+';'}}">
+        <view class="rect1 data-v-5cce830f" style="{{'background-color:'+color+';'}}"></view>
+        <view class="rect2 data-v-5cce830f" style="{{'background-color:'+color+';'}}"></view>
+        <view class="rect3 data-v-5cce830f" style="{{'background-color:'+color+';'}}"></view>
+        <view class="rect4 data-v-5cce830f" style="{{'background-color:'+color+';'}}"></view>
+        <view class="rect5 data-v-5cce830f" style="{{'background-color:'+color+';'}}"></view>
+    </view>
+</view>

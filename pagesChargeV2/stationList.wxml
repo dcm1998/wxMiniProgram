@@ -1,0 +1,55 @@
+<view class="error-charge data-v-24508979">
+    <cu-custom bind:__l="__l" class="data-v-24508979" isBack="{{true}}" vueId="65c126ad-1" vueSlots="{{['content']}}">
+        <view class="data-v-24508979" slot="content">扫码充电</view>
+    </cu-custom>
+    <view class="cell data-v-24508979">
+        <view class="cell-img data-v-24508979"></view>
+        <block wx:if="{{$root.g0>0}}">
+            <view bindtap="__e" class="cell-list data-v-24508979" data-event-opts="{{[ [ 'tap',[ [ 'routeToDetail',['$0'],[ [ ['chargeStationList','stationId',item.stationId] ] ] ] ] ] ]}}" wx:for="{{chargeStationList}}" wx:for-index="__i0__" wx:key="stationId">
+                <view class="cell-item data-v-24508979">
+                    <view class="top_cell flex item-center data-v-24508979">
+                        <view class="top_cell_logo data-v-24508979" style="{{'background-image:url('+item.stationImg+');'}}"></view>
+                        <view class="top_cell_content data-v-24508979">
+                            <view class="title data-v-24508979">{{''+(item.stationName||'')+''}}</view>
+                            <view class="address data-v-24508979">
+                                <view class="flex item-center data-v-24508979">
+                                    <view class="data-v-24508979">{{item.address||''}}</view>
+                                    <view bindtap="__e" class="item-center data-v-24508979" data-event-opts="{{[ [ 'tap',[ [ 'startNavi',['$0'],[ [ ['chargeStationList','stationId',item.stationId] ] ] ] ] ] ]}}" style="text-align:center;">
+                                        <image class="data-v-24508979" src="/static/charging/map_arrow.png" style="width:50rpx;height:50rpx;"></image>
+                                        <view class="zhan-min-txt data-v-24508979">1.13km</view>
+                                    </view>
+                                </view>
+                            </view>
+                            <view class="time flex item-center data-v-24508979">
+                                <image class="data-v-24508979" mode="aspectFit" src="/static/charging/time.png"></image>{{''+(item.busineHours||'')+''}}</view>
+                        </view>
+                    </view>
+                    <view class="content_cell flex item-center justify-around data-v-24508979">本时段收费标准:<view class="data-v-24508979">电费<text class="number data-v-24508979">{{''+(item.electricityFee||0)+''}}</text>元/度</view>
+                        <view class="data-v-24508979">服务费<text class="number data-v-24508979">{{''+(item.serviceFee||0)+''}}</text>元/度</view>
+                    </view>
+                    <view class="bottom_cell flex item-center justify-between data-v-24508979">
+                        <view class="left_cell flex item-center data-v-24508979">
+                            <view class="slow_btn flex item-center justify-center data-v-24508979">
+                                <view class="slow_word data-v-24508979">慢</view>
+                                <text class="other data-v-24508979">{{''+(item.slow.left||0)+''}}</text>
+                                <text class="total data-v-24508979">{{'/'+(item.slow.total||0)+''}}</text>
+                            </view>
+                            <view class="fast_btn flex item-center justify-center data-v-24508979">
+                                <view class="fast_word data-v-24508979">快</view>
+                                <text class="other data-v-24508979">{{''+(item.fast.left||0)+''}}</text>
+                                <text class="total data-v-24508979">{{'/'+(item.fast.total||0)+''}}</text>
+                            </view>
+                        </view>
+                        <view class="right_cell data-v-24508979">
+                            <view catchtap="__e" class="call_phone_btn flex item-center justify-center data-v-24508979" data-event-opts="{{[ [ 'tap',[ [ 'callPhoneNumber',['$0'],[ [ ['chargeStationList','stationId',item.stationId] ] ] ] ] ] ]}}">
+                                <image class="data-v-24508979" mode="aspectFit" src="/static/charging/phone.png"></image>咨询</view>
+                        </view>
+                    </view>
+                </view>
+            </view>
+        </block>
+        <view class="empty flex item-center justify-center data-v-24508979" wx:else>
+            <tn-empty bind:__l="__l" class="data-v-24508979" mode="data" vueId="65c126ad-2"></tn-empty>
+        </view>
+    </view>
+</view>

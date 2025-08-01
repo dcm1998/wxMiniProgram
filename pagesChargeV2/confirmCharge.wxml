@@ -1,0 +1,41 @@
+<view class="now-charge data-v-15ca225b">
+    <cu-custom bgImage="https://img.lgfw24hours.com:8443/upload/parkingManage/2023-12-21/1703145140335Theme=Light@2x.png" bind:__l="__l" class="data-v-15ca225b" isBack="{{true}}" vueId="b90aabea-1" vueSlots="{{['content']}}">
+        <view class="data-v-15ca225b" slot="content">充电确认</view>
+    </cu-custom>
+    <view class="content data-v-15ca225b">
+        <view class="top_cell data-v-15ca225b">
+            <view class="title_cell flex item-center justify-between data-v-15ca225b">
+                <view class="name data-v-15ca225b">{{''+(stationName||'-')+''}}</view>
+                <view bindtap="__e" class="desc flex item-center data-v-15ca225b" data-event-opts="{{[ [ 'tap',[ [ 'toStationDetail',['$event'] ] ] ] ]}}">查看详情<image class="data-v-15ca225b" mode="aspectFit" src="/pagesCharge/static/startCharge/jiantou.png"></image>
+                </view>
+            </view>
+            <view class="info_cell flex item-center justify-between data-v-15ca225b">
+                <view class="title data-v-15ca225b">充电设备接口编号</view>
+                <view class="data-v-15ca225b">{{''+(connectorId||'-')+''}}</view>
+            </view>
+            <view class="info_cell data-v-15ca225b">
+                <view class="flex data-v-15ca225b" style="padding:0 32rpx;margin-top:32rpx;justify-content:space-between;">
+                    <view class="data-v-15ca225b" style="font-size:28rpx;color:#95979E;">电费</view>
+                    <view class="data-v-15ca225b" style="font-size:28rpx;color:#3A3A3A;margin-left:124rpx;">{{'¥'+(discountElectRadio||'-')+'/度'}}</view>
+                </view>
+                <view class="flex data-v-15ca225b" style="padding:0 32rpx;margin-top:20rpx;justify-content:space-between;">
+                    <view class="data-v-15ca225b" style="font-size:28rpx;color:#95979E;">服务费</view>
+                    <view class="data-v-15ca225b" style="font-size:28rpx;color:#3A3A3A;margin-left:94rpx;">{{'¥'+(discountServiceRadio||'-')+'/度'}}</view>
+                </view>
+                <view class="flex data-v-15ca225b" style="padding:0 32rpx;margin-top:20rpx;justify-content:space-between;">
+                    <view class="data-v-15ca225b" style="font-size:28rpx;color:#95979E;">单价</view>
+                    <view class="data-v-15ca225b" style="font-size:32rpx;color:#B0691E;margin-left:68rpx;">{{'¥'+(discountTotalPrice||'-')+'/度'}}</view>
+                </view>
+            </view>
+            <view class="info_cell flex item-center justify-between data-v-15ca225b">
+                <view class="title flex item-center data-v-15ca225b">
+                    <image class="data-v-15ca225b" mode="aspectFit" src="/static/charging/tingche.png"></image>停车场收费</view>
+                <view class="data-v-15ca225b">参照停车场收费标准</view>
+            </view>
+            <view class="tips data-v-15ca225b">(仅供参考，以实际价格为准)</view>
+        </view>
+    </view>
+    <view class="bottom_cell flex item-center data-v-15ca225b">
+        <button bindtap="__e" class="btn data-v-15ca225b" data-event-opts="{{[ [ 'tap',[ [ 'e0',['$event'] ] ] ] ]}}" disabled="{{isLoading}}" loading="{{isLoading}}">立即启动</button>
+    </view>
+</view>

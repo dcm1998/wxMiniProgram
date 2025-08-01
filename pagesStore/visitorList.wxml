@@ -1,0 +1,38 @@
+<view class="visitor_list data-v-051f88a8">
+    <cu-custom bgImage="https://img.lgfw24hours.com:8443/upload/parkingManage/2023-12-21/1703145140335Theme=Light@2x.png" bind:__l="__l" class="data-v-051f88a8" isBack="{{true}}" vueId="c25be544-1" vueSlots="{{['content']}}">
+        <view class="data-v-051f88a8" slot="content">我的访客</view>
+    </cu-custom>
+    <view class="visitor-content data-v-051f88a8">
+        <cc-pull-scrool-view backTop="{{true}}" bind:__l="__l" class="pullScrollView data-v-051f88a8 vue-ref" data-ref="pullScroll" pullDown="{{pullDown}}" vueId="c25be544-2" vueSlots="{{['default']}}">
+            <view bindtap="__e" class="{{['block','data-v-051f88a8',index===$root.g0-1?'last-block':'']}}" data-event-opts="{{[ [ 'tap',[ [ 'routeDetail',['$0'],[ [ ['parkOrderList','id',item.id,'id'] ] ] ] ] ] ]}}" wx:for="{{parkOrderList}}" wx:key="id">
+                <view class="block_top flex justify-between data-v-051f88a8">
+                    <view class="flex item-center data-v-051f88a8">
+                        <image class="data-v-051f88a8" mode="aspectFit" src="/pagesStore/static/visitor/visitor_user.png"></image>
+                        <view class="data-v-051f88a8">
+                            <view class="name data-v-051f88a8">{{''+item.visitorName+''}}</view>
+                            <view class="plateNo data-v-051f88a8">{{'车牌信息：'+item.visitorPlateNo+''}}</view>
+                        </view>
+                    </view>
+                    <view class="block_top_btn data-v-051f88a8">访客</view>
+                </view>
+                <view class="blcok_bottom data-v-051f88a8">
+                    <view class="blcok_bottom_item flex item-center data-v-051f88a8">
+                        <image class="data-v-051f88a8" mode="aspectFit" src="/pagesStore/static/visitor/user.png"></image>
+                        <text class="title data-v-051f88a8">邀请人:</text>
+                        <text class="desc data-v-051f88a8">{{item.inviteName+''}}</text>
+                    </view>
+                    <view class="blcok_bottom_item flex item-center data-v-051f88a8">
+                        <image class="data-v-051f88a8" mode="aspectFit" src="/pagesStore/static/visitor/time.png"></image>
+                        <text class="title data-v-051f88a8">访问时长:</text>
+                        <text class="desc data-v-051f88a8">{{item.visitDuration+'天'}}</text>
+                    </view>
+                    <view class="blcok_bottom_item flex item-center data-v-051f88a8">
+                        <image class="data-v-051f88a8" mode="aspectFit" src="/pagesStore/static/visitor/date.png"></image>
+                        <text class="title data-v-051f88a8">访问日期:</text>
+                        <text class="desc data-v-051f88a8">{{item.visitTime+''}}</text>
+                    </view>
+                </view>
+            </view>
+        </cc-pull-scrool-view>
+    </view>
+</view>

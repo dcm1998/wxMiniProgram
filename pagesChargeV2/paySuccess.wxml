@@ -1,0 +1,16 @@
+<view class="data-v-f6f36cf8">
+    <cu-custom bgImage="https://img.lgfw24hours.com:8443/upload/parkingManage/2023-12-21/1703145140335Theme=Light@2x.png" bind:__l="__l" class="data-v-f6f36cf8" isBack="{{false}}" vueId="0c436802-1" vueSlots="{{['content']}}">
+        <view class="data-v-f6f36cf8" slot="content">支付成功</view>
+    </cu-custom>
+    <view class="container data-v-f6f36cf8">
+        <view class="flex data-v-f6f36cf8" style="justify-content:center;margin-top:30rpx;">
+            <u-image bind:__l="__l" class="data-v-f6f36cf8" height="116rpx" src="/static/charging/ic_complate.png" vueId="0c436802-2" width="116rpx"></u-image>
+        </view>
+        <view class="data-v-f6f36cf8" style="font-size:48rpx;color:#272727;margin-top:36rpx;text-align:center;">支付成功</view>
+        <view class="dialog-content-txt data-v-f6f36cf8" style="color:#969798;font-size:32rpx;margin-top:36rpx;text-align:center;">{{'¥'+(getPayMoney||'0.00')+''}}</view>
+        <view class="flex data-v-f6f36cf8" style="margin-top:34rpx;padding:0 40rpx;">
+            <view bindtap="__e" class="btn data-v-f6f36cf8" data-event-opts="{{[ [ 'tap',[ [ 'toOrderDetail',['$event'] ] ] ] ]}}">查看订单</view>
+            <view bindtap="__e" class="btn data-v-f6f36cf8" data-event-opts="{{[ [ 'tap',[ [ 'toHome',['$event'] ] ] ] ]}}">返回首页</view>
+        </view>
+    </view>
+</view>

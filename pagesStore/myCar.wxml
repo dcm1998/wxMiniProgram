@@ -1,0 +1,39 @@
+<view class="data-v-7ef863f8">
+    <cu-custom bgImage="https://img.lgfw24hours.com:8443/upload/parkingManage/2023-12-21/1703145140335Theme=Light@2x.png" bind:__l="__l" class="data-v-7ef863f8" isBack="{{true}}" vueId="4ff67382-1" vueSlots="{{['content']}}">
+        <view class="data-v-7ef863f8" slot="content">车辆管理</view>
+    </cu-custom>
+    <view class="container data-v-7ef863f8" wx:if="{{$root.g0>0}}">
+        <view class="title data-v-7ef863f8">我的车辆</view>
+        <view class="desc data-v-7ef863f8">可添加多个车辆</view>
+        <view class="cell data-v-7ef863f8" wx:for="{{carList}}" wx:for-index="__i0__" wx:key="id">
+            <view bindtap="__e" class="top-cell flex item-center justify-between data-v-7ef863f8" data-event-opts="{{[ [ 'tap',[ [ 'chooseCell',['$0'],[ [ ['carList','id',item.id] ] ] ] ] ] ]}}">
+                <view class="plateNo data-v-7ef863f8">
+                    <view class="plateNo-title flex item-center data-v-7ef863f8">
+                        <view class="name data-v-7ef863f8">{{''+(item.plateNo||'')+''}}</view>
+                        <view class="tips data-v-7ef863f8" wx:if="{{isCheckId===item.id}}">默认</view>
+                    </view>
+                    <view class="plateNo-desc data-v-7ef863f8">
+                        <text class="pr8 data-v-7ef863f8">{{item.carType||''}}</text>
+                        <text class="pr8 data-v-7ef863f8">{{item.energyTypeName||''}}</text>
+                        <text class="data-v-7ef863f8">{{item.carBrand||''}}</text>
+                    </view>
+                </view>
+                <image class="data-v-7ef863f8" mode="aspectFit" src="https://img.lgfw24hours.com:8443/upload/parkingManage/2024-01-01/1704073310193Frame 691316065@2x.png"></image>
+            </view>
+            <view class="bottom-cell flex item-center justify-between data-v-7ef863f8">
+                <view class="name data-v-7ef863f8">
+                    <radio bindtap="__e" checked="{{isCheckId===item.id}}" class="mr10 data-v-7ef863f8" color="#f37b1d" data-event-opts="{{[ [ 'tap',[ [ 'checkClick',['$0'],[ [ ['carList','id',item.id] ] ] ] ] ] ]}}" shape="circle" style="transform:scale(0.7);"></radio>设为默认车辆</view>
+                <view catchtap="__e" class="delete flex item-center data-v-7ef863f8" data-event-opts="{{[ [ 'tap',[ [ 'deleteCar',['$0'],[ [ ['carList','id',item.id] ] ] ] ] ] ]}}">
+                    <image class="data-v-7ef863f8" mode="aspectFit" src="/pagesStore/static/images/delete.png"></image>
+                    <view class="data-v-7ef863f8">删除</view>
+                </view>
+            </view>
+        </view>
+    </view>
+    <view class="empty flex item-center justify-center data-v-7ef863f8" wx:else>
+        <tn-empty bind:__l="__l" class="data-v-7ef863f8" mode="data" vueId="4ff67382-2"></tn-empty>
+    </view>
+    <view class="bottom-btn data-v-7ef863f8">
+        <uni-button bind:__l="__l" bind:tap="__e" class="common-btn data-v-7ef863f8" data-event-opts="{{[ [ '^tap',[ [ 'routePage',['/pagesStore/addCar'] ] ] ] ]}}" vueId="4ff67382-3" vueSlots="{{['default']}}">添加车辆</uni-button>
+    </view>
+</view>

@@ -1,0 +1,138 @@
+{
+  "permission": {
+    "scope.userLocation": {
+      "desc": "获取用户位置，制作地图定位功能"
+    },
+    "scope.userFuzzyLocation": {
+      "desc": "获取模糊地理位置"
+    }
+  },
+  "plugins": {
+  
+  },
+  "requiredPrivateInfos": [
+    "getLocation",
+    "chooseLocation",
+    "onLocationChange",
+    "startLocationUpdate"
+  ],
+  "componentFramework": "exparser",
+  "subPackages": [
+    {
+      "root": "pagesStore/",
+      "pages": [
+        "login",
+        "editUser",
+        "myCar",
+        "addCar",
+        "agreementInfo",
+        "carRegisterIn",
+        "carRegisterOut",
+        "carStop",
+        "carScanCode",
+        "privacyPolicy",
+        "parkVisitor",
+        "visitorList",
+        "invoiceTitle",
+        "addInvoiceTitle",
+        "contractManagement",
+        "payPlateQuery",
+        "payPlateDetail",
+        "vipQuery",
+        "vipGroup",
+        "vipGroupBuy",
+        "vipGroupCompany",
+        "vipGroupCompanyBuy",
+        "vipBuy",
+        "vipBuySpecial",
+        "vipBuyDetail",
+        "vipBuyRecord",
+        "vipGift",
+        "couponList",
+        "couponMine",
+        "couponGive",
+        "couponGivePerson",
+        "couponGiveHistory",
+        "couponGet"
+      ]
+    },
+    {
+      "root": "pagesCharge/",
+      "pages": [
+        "nowCharge",
+        "orderDetail",
+        "chargeStationInfo",
+        "startCharge",
+        "openCharge",
+        "errorCharge",
+        "chargeList",
+        "chargeOrder",
+        "openInvoice",
+        "invoiceManage"
+      ]
+    },
+    {
+      "root": "pagesChargeV2/",
+      "pages": [
+        "stationList",
+        "chargeStationDetail",
+        "confirmCharge",
+        "chargeStatrtProcess",
+        "chargeProcess",
+        "orderPay",
+        "orderDetail",
+        "orderList",
+        "paySuccess",
+        "payFail"
+      ]
+    },
+    {
+      "root": "pagesCoupon/",
+      "pages": [
+        "coupon",
+        "couponList",
+        "couponChooseList",
+        "couponCanUseStation"
+      ]
+    },
+    {
+      "root": "pagesInvoice/",
+      "pages": [
+        "invoiceSelect",
+        "invoice",
+        "applyInvoice",
+        "openInvoice",
+        "invoiceHistory"
+      ]
+    },
+    {
+      "root": "pagesVip/",
+      "pages": [
+        "groupPackageList",
+        "groupPackageAdd",
+        "groupPackageBuy",
+        "groupPackageRecord",
+        "groupPackageMember"
+      ]
+    },
+    {
+      "root": "pagesShop/",
+      "pages": [
+        "bluetoothConnect",
+        "customCamera",
+        "openDocument",
+        "charts",
+        "keyboard"
+      ]
+    }
+  ],
+  "window": {
+    "navigationBarTextStyle": "black",
+    "navigationBarTitleText": "uni-app",
+    "navigationBarBackgroundColor": "#F8F8F8",
+    "backgroundColor": "#F8F8F8"
+  },
+  "pages": [
+    "pages/index/index"
+  ]
+}

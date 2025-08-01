@@ -1,0 +1,29 @@
+<view class="order_cell data-v-ff0b693e">
+    <view class="left_cell data-v-ff0b693e" style="{{'background-image:url('+$root.m0+');'}}">
+        <view class="data-v-ff0b693e">
+            <block wx:if="{{item.discountType===2}}">
+                <text class="price data-v-ff0b693e">{{''+item.discountValueLabel+''}}</text>
+                <text class="unit data-v-ff0b693e">折</text>
+            </block>
+            <block wx:else>
+                <text class="tips data-v-ff0b693e">¥</text>
+                <text class="price data-v-ff0b693e">{{''+item.discountValueLabel+''}}</text>
+            </block>
+            <view class="desc data-v-ff0b693e">{{''+$root.m1+''}}</view>
+            <view class="desc data-v-ff0b693e" wx:if="{{item.maxDiscountAmount>0}}">{{'最高优惠'+item.maxDiscountAmount+'元'}}</view>
+        </view>
+    </view>
+    <view class="right_cell data-v-ff0b693e">
+        <view class="data-v-ff0b693e">
+            <view class="name data-v-ff0b693e">{{''+item.discountTypeName+''}}</view>
+            <view class="date data-v-ff0b693e">有效期至:</view>
+            <view class="date data-v-ff0b693e">{{''+item.endTime+''}}</view>
+            <view bindtap="__e" class="rules data-v-ff0b693e" data-event-opts="{{[ [ 'tap',[ [ 'openRulesPop',['$0'],['item'] ] ] ] ]}}">使用规则<image class="data-v-ff0b693e" mode="aspectFit" src="/pagesStore/static/coupon/right.png"></image>
+            </view>
+        </view>
+    </view>
+    <view bindtap="__e" class="data-v-ff0b693e" data-event-opts="{{[ [ 'tap',[ [ 'chooseCell',['$0'],['item'] ] ] ] ]}}" wx:if="{{swiperIndex===0}}">
+        <button class="pop-btn data-v-ff0b693e" openType="share">转赠</button>
+    </view>
+    <view class="{{['tips_word','data-v-ff0b693e',swiperClass]}}">{{''+$root.m2+''}}</view>
+</view>

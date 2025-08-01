@@ -1,0 +1,50 @@
+<view class="charge-order data-v-2a24f55a">
+    <cu-custom bgImage="https://img.lgfw24hours.com:8443/upload/parkingManage/2023-12-21/1703145140335Theme=Light@2x.png" bind:__l="__l" class="data-v-2a24f55a" isBack="{{true}}" vueId="72c3a613-1" vueSlots="{{['content']}}">
+        <view class="data-v-2a24f55a" slot="content">充电订单</view>
+    </cu-custom>
+    <view class="order-wrap data-v-2a24f55a">
+        <tn-tabs-swiper activeColor="#246BFD" barHeight="6" barWidth="64" bind:__l="__l" bind:change="__e" class="tabs-swiper data-v-2a24f55a vue-ref" current="{{tabsIndex}}" data-event-opts="{{[ [ '^change',[ ['tabsChange'] ] ] ]}}" data-ref="tabs" inactiveColor="#616161" isScroll="{{false}}" list="{{list}}" vueId="72c3a613-2"></tn-tabs-swiper>
+        <swiper bindanimationfinish="__e" bindtransition="__e" class="swiper__box data-v-2a24f55a" current="{{swiperIndex}}" data-event-opts="{{[ [ 'transition',[ [ 'swiperTransition',['$event'] ] ] ],[ 'animationfinish',[ [ 'swiperAnimationFinish',['$event'] ] ] ] ]}}">
+            <swiper-item class="swiper__item data-v-2a24f55a">
+                <cc-pull-scrool-view backTop="{{true}}" bind:__l="__l" bind:handleOnReachBottom="__e" class="pullScrollView data-v-2a24f55a vue-ref" data-event-opts="{{[ [ '^handleOnReachBottom',[ ['handleALLOnReachBottom'] ] ] ]}}" data-ref="pullAllScroll" pullDown="{{pullAllDown}}" vueId="72c3a613-3" vueSlots="{{['default']}}" wx:if="{{$root.g0>0}}">
+                    <view class="{{['order__item','data-v-2a24f55a',index===item.g1-1?'last-block':'']}}" wx:for="{{$root.l0}}" wx:key="index">
+                        <order-item bind:__l="__l" class="data-v-2a24f55a" item="{{item[$orig]}}" vueId="{{'72c3a613-4-'+index+','+'72c3a613-3'}}"></order-item>
+                    </view>
+                </cc-pull-scrool-view>
+                <view class="empty flex item-center justify-center data-v-2a24f55a" wx:else>
+                    <tn-empty bind:__l="__l" class="data-v-2a24f55a" mode="data" vueId="72c3a613-5"></tn-empty>
+                </view>
+            </swiper-item>
+            <swiper-item class="swiper__item data-v-2a24f55a">
+                <cc-pull-scrool-view backTop="{{true}}" bind:__l="__l" bind:handleOnReachBottom="__e" class="pullScrollView data-v-2a24f55a vue-ref" data-event-opts="{{[ [ '^handleOnReachBottom',[ ['handleUnpayOnReachBottom'] ] ] ]}}" data-ref="pullUnpayScroll" pullDown="{{pullUnpayDown}}" vueId="72c3a613-6" vueSlots="{{['default']}}" wx:if="{{$root.g2>0}}">
+                    <view class="{{['order__item','data-v-2a24f55a',index===item.g3-1?'last-block':'']}}" wx:for="{{$root.l1}}" wx:key="index">
+                        <order-item bind:__l="__l" class="data-v-2a24f55a" item="{{item[$orig]}}" vueId="{{'72c3a613-7-'+index+','+'72c3a613-6'}}"></order-item>
+                    </view>
+                </cc-pull-scrool-view>
+                <view class="empty flex item-center justify-center data-v-2a24f55a" wx:else>
+                    <tn-empty bind:__l="__l" class="data-v-2a24f55a" mode="data" vueId="72c3a613-8"></tn-empty>
+                </view>
+            </swiper-item>
+            <swiper-item class="swiper__item data-v-2a24f55a">
+                <cc-pull-scrool-view backTop="{{true}}" bind:__l="__l" bind:handleOnReachBottom="__e" class="pullScrollView data-v-2a24f55a vue-ref" data-event-opts="{{[ [ '^handleOnReachBottom',[ ['handleUnFinishedOnReachBottom'] ] ] ]}}" data-ref="pullUnFinishedScroll" pullDown="{{pullUnFinishedDown}}" vueId="72c3a613-9" vueSlots="{{['default']}}" wx:if="{{$root.g4>0}}">
+                    <view class="{{['order__item','data-v-2a24f55a',index===item.g5-1?'last-block':'']}}" wx:for="{{$root.l2}}" wx:key="index">
+                        <order-item bind:__l="__l" class="data-v-2a24f55a" item="{{item[$orig]}}" vueId="{{'72c3a613-10-'+index+','+'72c3a613-9'}}"></order-item>
+                    </view>
+                </cc-pull-scrool-view>
+                <view class="empty flex item-center justify-center data-v-2a24f55a" wx:else>
+                    <tn-empty bind:__l="__l" class="data-v-2a24f55a" mode="data" vueId="72c3a613-11"></tn-empty>
+                </view>
+            </swiper-item>
+            <swiper-item class="swiper__item data-v-2a24f55a">
+                <cc-pull-scrool-view backTop="{{true}}" bind:__l="__l" bind:handleOnReachBottom="__e" class="pullScrollView data-v-2a24f55a vue-ref" data-event-opts="{{[ [ '^handleOnReachBottom',[ ['handleFinishedOnReachBottom'] ] ] ]}}" data-ref="pullFinishedScroll" pullDown="{{pullFinishedDown}}" vueId="72c3a613-12" vueSlots="{{['default']}}" wx:if="{{$root.g6>0}}">
+                    <view class="{{['order__item','data-v-2a24f55a',index===item.g7-1?'last-block':'']}}" wx:for="{{$root.l3}}" wx:key="index">
+                        <order-item bind:__l="__l" class="data-v-2a24f55a" item="{{item[$orig]}}" vueId="{{'72c3a613-13-'+index+','+'72c3a613-12'}}"></order-item>
+                    </view>
+                </cc-pull-scrool-view>
+                <view class="empty flex item-center justify-center data-v-2a24f55a" wx:else>
+                    <tn-empty bind:__l="__l" class="data-v-2a24f55a" mode="data" vueId="72c3a613-14"></tn-empty>
+                </view>
+            </swiper-item>
+        </swiper>
+    </view>
+</view>

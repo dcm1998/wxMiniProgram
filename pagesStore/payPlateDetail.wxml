@@ -1,0 +1,54 @@
+<view class="pay-plate-detail data-v-1b40dbf3">
+    <cu-custom bgImage="https://img.lgfw24hours.com:8443/upload/parkingManage/2023-12-21/1703145140335Theme=Light@2x.png" bind:__l="__l" class="data-v-1b40dbf3" isBack="{{true}}" vueId="4cdb2373-1" vueSlots="{{['content']}}">
+        <view class="data-v-1b40dbf3" slot="content">停车缴费</view>
+    </cu-custom>
+    <view class="cell data-v-1b40dbf3">
+        <view class="top-cell flex item-center data-v-1b40dbf3">
+            <view class="top-cell-title data-v-1b40dbf3">
+                <view class="title data-v-1b40dbf3">停车信息确认</view>
+                <view class="desc data-v-1b40dbf3">Information confirmed</view>
+            </view>
+            <image class="data-v-1b40dbf3" mode="aspectFit" src="https://img.lgfw24hours.com:8443/upload/parkingManage/2023-11-23/1700732358691image 1085@2x.png"></image>
+        </view>
+        <view class="form_cell data-v-1b40dbf3">
+            <view class="form_cell_top flex justify-between data-v-1b40dbf3">
+                <view class="form_cell_top_plateNo flex item-center data-v-1b40dbf3">
+                    <image class="data-v-1b40dbf3" mode="aspectFit" src="/static/order/car.png"></image>{{''+plateNo+''}}</view>
+                <view bindtap="__e" class="form_cell_top_edit flex item-center data-v-1b40dbf3" data-event-opts="{{[ [ 'tap',[ [ 'back',['$event'] ] ] ] ]}}">
+                    <image class="data-v-1b40dbf3" mode="aspectFit" src="/pagesStore/static/order/edit.png"></image>修改车牌</view>
+            </view>
+            <view class="form_cell_word flex item-center data-v-1b40dbf3">
+                <image class="data-v-1b40dbf3" mode="aspectFit" src="/static/order/location.png"></image>场库信息：<text class="tips data-v-1b40dbf3">{{info.warehouseName||''}}</text>
+            </view>
+            <view class="form_cell_word flex item-center data-v-1b40dbf3">
+                <image class="data-v-1b40dbf3" mode="aspectFit" src="/static/order/startTime.png"></image>开始时间：<text class="tips data-v-1b40dbf3">{{info.beginParkingTime||''}}</text>
+            </view>
+            <view class="form_cell_word flex item-center data-v-1b40dbf3">
+                <image class="data-v-1b40dbf3" mode="aspectFit" src="/static/order/endTime.png"></image>结束时间：<text class="tips data-v-1b40dbf3">{{info.endParkingTime||''}}</text>
+            </view>
+            <view class="form_cell_word flex item-center data-v-1b40dbf3">
+                <image class="data-v-1b40dbf3" mode="aspectFit" src="/static/order/time.png"></image>停车时长：<text class="tips data-v-1b40dbf3">{{(info.parkingDuration||'0')+'分钟'}}</text>
+            </view>
+            <view class="form_cell_word flex item-center data-v-1b40dbf3">
+                <image class="data-v-1b40dbf3" mode="aspectFit" src="/static/order/status.png"></image>支付状态：<text class="tips data-v-1b40dbf3">{{$root.m0}}</text>
+            </view>
+            <view class="form_cell_word flex item-center data-v-1b40dbf3">
+                <image class="data-v-1b40dbf3" mode="aspectFit" src="/pagesStore/static/order/shifu.png"></image>订单金额：<text class="tips data-v-1b40dbf3">{{(info.paymentAmount||'0')+'元'}}</text>
+            </view>
+            <view bindtap="__e" class="form_cell_word dikou flex item-center data-v-1b40dbf3" data-event-opts="{{[ [ 'tap',[ [ 'routeToCouponList',['$event'] ] ] ] ]}}">
+                <image class="data-v-1b40dbf3" mode="aspectFit" src="/pagesStore/static/order/youhui.png"></image>优惠金额：<text class="desc data-v-1b40dbf3">已抵扣</text>
+                <text class="unit orange data-v-1b40dbf3">¥</text>
+                <text class="price data-v-1b40dbf3">{{''+(info.discountAmount||'0.00')+''}}</text>
+                <image class="data-v-1b40dbf3" mode="aspectFit" src="/pagesStore/static/coupon/right.png"></image>
+            </view>
+            <view class="form_cell_bottom data-v-1b40dbf3">
+                <text class="word data-v-1b40dbf3">实付金额：</text>
+                <text class="number data-v-1b40dbf3">
+                    <text class="tips data-v-1b40dbf3">￥</text>{{''+(info.actualPayment||'0')}}</text>
+            </view>
+        </view>
+        <view class="w-full data-v-1b40dbf3">
+            <button bindtap="__e" class="submit-btn data-v-1b40dbf3" data-event-opts="{{[ [ 'tap',[ [ 'handleSave',['$event'] ] ] ] ]}}" disabled="{{info.payStatus===5||info.paymentAmount===0||!info.paymentAmount}}" loading="{{isLoading}}">立即支付</button>
+        </view>
+    </view>
+</view>

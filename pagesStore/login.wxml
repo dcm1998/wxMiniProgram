@@ -1,0 +1,47 @@
+<view class="t-login data-v-c97b4b36">
+    <tn-nav-bar alpha="{{true}}" bind:__l="__l" class="data-v-c97b4b36" customBack="{{true}}" fixed="{{true}}" vueId="65ed197e-1" vueSlots="{{['back']}}">
+        <view bindtap="__e" class="tn-custom-nav-bar__back data-v-c97b4b36" data-event-opts="{{[ [ 'tap',[ [ 'goBack',['$event'] ] ] ] ]}}" slot="back">
+            <text class="icon tn-icon-left data-v-c97b4b36"></text>
+            <text class="icon tn-icon-home-capsule-fill data-v-c97b4b36"></text>
+        </view>
+    </tn-nav-bar>
+    <view class="login data-v-c97b4b36">
+        <view class="login__bg login__bg--top data-v-c97b4b36">
+            <image class="bg data-v-c97b4b36" mode="widthFix" src="https://img.lgfw24hours.com:8443/upload/parkingManage/2023-12-21/1703146385951Theme=Light@2x (1).png"></image>
+        </view>
+        <view class="t-b2 data-v-c97b4b36"></view>
+        <view class="cell data-v-c97b4b36">
+            <form class="cl data-v-c97b4b36">
+                <view class="t-a data-v-c97b4b36">
+                    <image class="data-v-c97b4b36" src="/static/svg/login/phone.svg"></image>
+                    <view class="line data-v-c97b4b36"></view>
+                    <input bindinput="__e" class="data-v-c97b4b36" data-event-opts="{{[ [ 'input',[ [ '__set_model',[ '','phone','$event',[] ] ] ] ] ]}}" maxlength="11" name="phone" placeholder="请输入手机号" type="number" value="{{phone}}"></input>
+                </view>
+                <view class="t-a data-v-c97b4b36">
+                    <image class="data-v-c97b4b36" src="/static/svg/login/yanzhengma.svg"></image>
+                    <view class="line data-v-c97b4b36"></view>
+                    <input bindinput="__e" class="data-v-c97b4b36" data-event-opts="{{[ [ 'input',[ [ '__set_model',[ '','yzm','$event',[] ] ] ] ] ]}}" maxlength="6" name="code" placeholder="请输入验证码" type="number" value="{{yzm}}"></input>
+                    <view bindtap="__e" class="t-c data-v-c97b4b36" data-event-opts="{{[ [ 'tap',[ ['getCode'] ] ] ]}}" wx:if="{{showText}}">发送短信</view>
+                    <view class="t-c data-v-c97b4b36" style="background-color:#a7a7a7;" wx:else>{{'重新发送('+second+')'}}</view>
+                </view>
+                <button bindtap="__e" class="data-v-c97b4b36" data-event-opts="{{[ [ 'tap',[ ['login'] ] ] ]}}" disabled="{{isLoading}}">登 录</button>
+            </form>
+            <view class="flex-center mt20 data-v-c97b4b36">
+                <radio bindtap="__e" checked="{{radioCheck}}" class="mr10 data-v-c97b4b36" color="#FFD84A" data-event-opts="{{[ [ 'tap',[ [ 'checkboxChange',['$event'] ] ] ] ]}}" shape="circle" style="transform:scale(0.7);"></radio>
+                <view class="data-v-c97b4b36" style="font-size:24rpx;">我已阅读并同意<label bindtap="__e" class="href text-blue _span data-v-c97b4b36" data-event-opts="{{[ [ 'tap',[ [ 'routePage',['/pagesStore/agreementInfo'] ] ] ] ]}}">《用户服务协议》</label>以及<label bindtap="__e" class="href text-blue _span data-v-c97b4b36" data-event-opts="{{[ [ 'tap',[ [ 'routePage',['/pagesStore/privacyPolicy'] ] ] ] ]}}">《隐私权政策》</label>
+                </view>
+            </view>
+            <block wx:if="{{from!=='couponGet'}}">
+                <view class="t-f data-v-c97b4b36">
+                    <text class="data-v-c97b4b36">————— 其他方式登录 —————</text>
+                </view>
+                <view class="t-e cl data-v-c97b4b36">
+                    <view bindtap="__e" class="t-g data-v-c97b4b36" data-event-opts="{{[ [ 'tap',[ ['wxLogin'] ] ] ]}}">
+                        <image class="data-v-c97b4b36" src="/static/svg/login/wechat.svg"></image>
+                    </view>
+                </view>
+            </block>
+        </view>
+    </view>
+    <u-modal bind:__l="__l" bind:cancel="__e" bind:close="__e" bind:confirm="__e" class="data-v-c97b4b36" content="您已阅读并同意《用户服务协议》以及《隐私权政策》？" data-event-opts="{{[ [ '^confirm',[ ['ensureRegister'] ] ],[ '^cancel',[ ['closeRegister'] ] ],[ '^close',[ ['closeRegister'] ] ] ]}}" show="{{showRegister}}" showCancelButton="true" title="确认同意注册" vueId="65ed197e-2"></u-modal>
+</view>

@@ -1,0 +1,99 @@
+<view class="open-invoice data-v-5337936a">
+    <cu-custom bgImage="https://img.lgfw24hours.com:8443/upload/parkingManage/2023-12-21/1703145140335Theme=Light@2x.png" bind:__l="__l" class="data-v-5337936a" isBack="{{true}}" vueId="13b9d7ca-1" vueSlots="{{['content']}}">
+        <view class="data-v-5337936a" slot="content">开具发票</view>
+    </cu-custom>
+    <view class="cell data-v-5337936a">
+        <view class="cell-title data-v-5337936a">发票详情</view>
+        <view class="content data-v-5337936a">
+            <view bindtap="__e" class="content_item flex item-center data-v-5337936a" data-event-opts="{{[ [ 'tap',[ [ 'e0',['$event'] ] ] ] ]}}" style="position:relative;">
+                <view class="title data-v-5337936a">发票类型</view>
+                <view class="word data-v-5337936a">{{''+(invoiceInfo.id?invoiceInfo.invoiceType===1?'专票':invoiceInfo.titleType===0?'个人':'公司':'请选择抬头')+''}}</view>
+                <image class="data-v-5337936a" mode="aspectFit" src="/pagesCharge/static/errorCharge/invoice.png"></image>
+            </view>
+            <view class="content_item flex item-center data-v-5337936a">
+                <view class="title data-v-5337936a">发票抬头</view>
+                <view class="word data-v-5337936a">{{''+(invoiceInfo.invoiceTitleContent||'')}}</view>
+            </view>
+            <view class="content_item flex item-center data-v-5337936a">
+                <view class="title data-v-5337936a">总金额</view>
+                <view class="word data-v-5337936a">
+                    <text class="money data-v-5337936a">{{''+(money||'0')+''}}</text>元</view>
+            </view>
+            <block wx:if="{{invoiceInfo.titleType===1||invoiceInfo.invoiceType===1}}">
+                <view class="content_item flex item-center data-v-5337936a">
+                    <view class="title data-v-5337936a">单位税号</view>
+                    <view class="word data-v-5337936a">{{''+(invoiceInfo.unitDutyParagraph||'')+''}}</view>
+                </view>
+                <view class="content_item flex item-center data-v-5337936a">
+                    <view class="title data-v-5337936a">注册地址</view>
+                    <view class="word data-v-5337936a">{{''+(invoiceInfo.registerAddress||'')+''}}</view>
+                </view>
+                <view class="content_item flex item-center data-v-5337936a">
+                    <view class="title data-v-5337936a">注册电话</view>
+                    <view class="word data-v-5337936a">{{''+(invoiceInfo.registerPhone||'')+''}}</view>
+                </view>
+                <view class="content_item flex item-center data-v-5337936a">
+                    <view class="title data-v-5337936a">开户银行</view>
+                    <view class="word data-v-5337936a">{{''+(invoiceInfo.depositBank||'')+''}}</view>
+                </view>
+                <view class="content_item flex item-center data-v-5337936a">
+                    <view class="title data-v-5337936a">银行账户</view>
+                    <view class="word data-v-5337936a">{{''+(invoiceInfo.bankAccount||'')+''}}</view>
+                </view>
+            </block>
+        </view>
+        <view class="cell-title data-v-5337936a">接收方式</view>
+        <view class="email data-v-5337936a">
+            <view class="content_item flex item-center data-v-5337936a">
+                <view class="title data-v-5337936a">电子邮箱</view>
+                <view class="data-v-5337936a" style="width:100%;">
+                    <u-input bind:__l="__l" bind:input="__e" border="none" class="data-v-5337936a" clearable="{{true}}" color="#616161"  data-event-opts="{{[ [ '^input',[ [ '__set_model',[ '','email','$event',[] ] ] ] ] ]}}" fontSize="28rpx" placeholder="请输入您的电子邮箱"  value="{{email}}" vueId="13b9d7ca-2"></u-input>
+                </view>
+            </view>
+            <view class="desc data-v-5337936a">如无特殊情况，我们将于24小时之内将发票发送至您的邮箱。</view>
+        </view>
+        <button bindtap="__e" class="btn data-v-5337936a" data-event-opts="{{[ [ 'tap',[ [ 'handleAddInvoice',['$event'] ] ] ] ]}}" disabled="{{isLoading}}" loading="{{isLoading}}">{{''+(isResume?'发票重开':'提交开票')+''}}</button>
+    </view>
+    <view class="tips_word data-v-5337936a">
+        <view class="tips_word_title data-v-5337936a">注意事项：</view>
+        <view class="tips_word_desc data-v-5337936a">1、开票完成，请前往【我的】-【充电开票】查看对应结果。邮件请耐心等待3-10分钟。</view>
+        <view class="tips_word_desc data-v-5337936a">2、仅本软件支付订单能开具发票，其他请前往对应软件或联系场地运营单位开具发票。</view>
+        <view class="tips_word_desc data-v-5337936a">3、若发票信息错误，请【申请换开】，同一订单发票仅支持重开一次。</view>
+    </view>
+    <view class="dialog-bg data-v-5337936a" wx:if="{{submitSuccess}}"></view>
+    <view class="dialog-content data-v-5337936a" wx:if="{{submitSuccess}}">
+        <view class="flex data-v-5337936a" style="justify-content:center;">
+            <u-image bind:__l="__l" class="data-v-5337936a" height="102rpx" src="/static/charging/ic_complate.png" vueId="13b9d7ca-3" width="102rpx"></u-image>
+        </view>
+        <view class="data-v-5337936a" style="font-size:36rpx;color:#272727;margin-top:36rpx;text-align:center;">提交成功</view>
+        <view class="dialog-content-txt data-v-5337936a" style="color:#3C3D43;font-size:28rpx;margin-top:36rpx;">发票会在提交后1~7个工作日内开具完成， 您可在开票历史中查看开具进度。</view>
+        <view class="flex data-v-5337936a" style="margin-top:34rpx;">
+            <view bindtap="__e" class="dialog-cancel-btn data-v-5337936a" data-event-opts="{{[ [ 'tap',[ [ 'goHome',['$event'] ] ] ] ]}}">返回首页</view>
+            <view bindtap="__e" class="dialog-sure-btn data-v-5337936a" data-event-opts="{{[ [ 'tap',[ [ 'goInvoiceHis',['$event'] ] ] ] ]}}">查看开票历史</view>
+        </view>
+    </view>
+    <u-popup bind:__l="__l" bind:close="__e" class="data-v-5337936a" closeOnClickOverlay="{{true}}" data-event-opts="{{[ [ '^close',[ ['e1'] ] ] ]}}" round="{{20}}" safeAreaInsetBottom="{{false}}" show="{{showPopup}}" vueId="13b9d7ca-4" vueSlots="{{['default']}}">
+        <view class="popup-cell data-v-5337936a">
+            <view class="title data-v-5337936a">发票类型</view>
+            <view class="data-v-5337936a" style="max-height:800rpx;overflow-y:scroll;">
+                <view bindtap="__e" class="content data-v-5337936a" data-event-opts="{{[ [ 'tap',[ [ 'chooseInvoice',['$0'],[ [ ['invoiceTitleList','id',item.id] ] ] ] ] ] ]}}" wx:for="{{invoiceTitleList}}" wx:for-index="__i0__" wx:key="id">
+                    <view class="cell_top_title flex item-center data-v-5337936a" wx:if="{{item.invoiceType===1}}">
+                        <image class="data-v-5337936a" mode="aspectFit" src="/pagesCharge/static/invoice/componey.png"></image>专用发票抬头</view>
+                    <block wx:else>
+                        <view class="cell_top_title flex item-center data-v-5337936a" wx:if="{{item.titleType===1}}">
+                            <image class="data-v-5337936a" mode="aspectFit" src="/pagesCharge/static/invoice/componey.png"></image>公司 · 普通发票抬头</view>
+                        <view class="cell_top_title flex item-center data-v-5337936a" wx:else>
+                            <image class="data-v-5337936a" mode="aspectFit" src="/pagesCharge/static/invoice/personal.png"></image>个人 · 普通发票抬头</view>
+                    </block>
+                    <view class="title data-v-5337936a">{{''+(item.invoiceTitleContent||'-')+''}}</view>
+                    <view class="bottom flex item-center justify-between data-v-5337936a">
+                        <view class="name data-v-5337936a">{{''+(item.unitDutyParagraph||'')+''}}</view>
+                        <view catchtap="__e" class="edit flex item-center data-v-5337936a" data-event-opts="{{[ [ 'tap',[ [ 'handleDetail',['$0'],[ [ ['invoiceTitleList','id',item.id] ] ] ] ] ] ]}}">
+                            <image class="data-v-5337936a" mode="aspectFit" src="/pagesCharge/static/invoice/edit.png"></image>编辑</view>
+                    </view>
+                </view>
+            </view>
+            <uni-button bind:__l="__l" bind:tap="__e" class="cu-btn choose_btn bg-gradual-blue w-full data-v-5337936a" data-event-opts="{{[ [ '^tap',[ [ 'routePage',['/pagesStore/addInvoiceTitle'] ] ] ] ]}}" vueId="{{'13b9d7ca-5'+','+'13b9d7ca-4'}}" vueSlots="{{['default']}}">添加发票抬头</uni-button>
+        </view>
+    </u-popup>
+</view>

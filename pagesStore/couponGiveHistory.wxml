@@ -1,0 +1,32 @@
+<view class="visitor_list data-v-17bbb339">
+    <cu-custom bgImage="https://img.lgfw24hours.com:8443/upload/parkingManage/2023-12-21/1703145140335Theme=Light@2x.png" bind:__l="__l" class="data-v-17bbb339" isBack="{{true}}" vueId="40899626-1" vueSlots="{{['content']}}">
+        <view class="data-v-17bbb339" slot="content">转券记录</view>
+    </cu-custom>
+    <view class="visitor-content data-v-17bbb339">
+        <cc-pull-scrool-view backTop="{{true}}" bind:__l="__l" class="pullScrollView data-v-17bbb339 vue-ref" data-ref="pullScroll" pullDown="{{pullDown}}" vueId="40899626-2" vueSlots="{{['default']}}">
+            <view class="{{['block','data-v-17bbb339',index===$root.g0-1?'last-block':'']}}" wx:for="{{couponGiveHistoryList}}" wx:key="id">
+                <view class="block_top flex justify-between data-v-17bbb339">
+                    <view class="flex item-center data-v-17bbb339">
+                        <image class="data-v-17bbb339" mode="aspectFit" src="{{item.donateImg}}"></image>
+                        <view class="data-v-17bbb339">
+                            <view class="name data-v-17bbb339">{{''+item.donateNickName+''}}</view>
+                            <view class="plateNo data-v-17bbb339">{{'手机号码：'+item.donatePhoneNumber+''}}</view>
+                        </view>
+                    </view>
+                </view>
+                <view class="blcok_bottom data-v-17bbb339">
+                    <view class="blcok_bottom_item flex item-center data-v-17bbb339">
+                        <image class="data-v-17bbb339" mode="aspectFit" src="/pagesStore/static/order/youhui.png"></image>
+                        <text class="title data-v-17bbb339">卡券名称:</text>
+                        <text class="desc data-v-17bbb339">{{item.discountTypeName+''}}</text>
+                    </view>
+                    <view class="blcok_bottom_item flex item-center data-v-17bbb339">
+                        <image class="data-v-17bbb339" mode="aspectFit" src="/pagesStore/static/visitor/date.png"></image>
+                        <text class="title data-v-17bbb339">转赠时间:</text>
+                        <text class="desc data-v-17bbb339">{{item.donateTime+''}}</text>
+                    </view>
+                </view>
+            </view>
+        </cc-pull-scrool-view>
+    </view>
+</view>

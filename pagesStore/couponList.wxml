@@ -1,0 +1,90 @@
+<view class="coupon_list data-v-ec9d17d0">
+    <cu-custom bgImage="https://img.lgfw24hours.com:8443/upload/parkingManage/2023-12-21/1703145140335Theme=Light@2x.png" bind:__l="__l" class="data-v-ec9d17d0" isBack="{{true}}" vueId="a704e024-1" vueSlots="{{['content']}}">
+        <view class="data-v-ec9d17d0" slot="content">选择优惠券</view>
+    </cu-custom>
+    <view class="order-wrap data-v-ec9d17d0">
+        <tn-tabs-swiper activeColor="#246BFD" barHeight="6" barWidth="64" bind:__l="__l" bind:change="__e" class="tabs-swiper data-v-ec9d17d0 vue-ref" current="{{tabsIndex}}" data-event-opts="{{[ [ '^change',[ ['tabsChange'] ] ] ]}}" data-ref="tabs" inactiveColor="#616161" isScroll="{{false}}" list="{{list}}" vueId="a704e024-2"></tn-tabs-swiper>
+        <swiper bindanimationfinish="__e" bindtransition="__e" class="swiper__box data-v-ec9d17d0" current="{{swiperIndex}}" data-event-opts="{{[ [ 'transition',[ [ 'swiperTransition',['$event'] ] ] ],[ 'animationfinish',[ [ 'swiperAnimationFinish',['$event'] ] ] ] ]}}">
+            <swiper-item class="swiper__item data-v-ec9d17d0">
+                <block wx:if="{{$root.g0>0}}">
+                    <view class="{{['block','data-v-ec9d17d0',index===item.g1-1?'last-block':'']}}" wx:for="{{$root.l0}}" wx:key="id">
+                        <view class="left_cell data-v-ec9d17d0" style="{{'background-image:url('+item.m0+');'}}">
+                            <view class="data-v-ec9d17d0">
+                                <block wx:if="{{item[$orig].discountType===2}}">
+                                    <text class="price data-v-ec9d17d0">{{''+item[$orig].discountValueLabel+''}}</text>
+                                    <text class="unit data-v-ec9d17d0">折</text>
+                                </block>
+                                <block wx:else>
+                                    <text class="tips data-v-ec9d17d0">¥</text>
+                                    <text class="price data-v-ec9d17d0">{{''+item[$orig].discountValueLabel+''}}</text>
+                                </block>
+                                <view class="desc data-v-ec9d17d0">{{''+item.m1+''}}</view>
+                                <view class="desc data-v-ec9d17d0" wx:if="{{item[$orig].maxDiscountAmount>0}}">{{'最高优惠'+item[$orig].maxDiscountAmount+'元'}}</view>
+                            </view>
+                        </view>
+                        <view class="right_cell data-v-ec9d17d0">
+                            <view class="data-v-ec9d17d0">
+                                <view class="name data-v-ec9d17d0">{{''+item[$orig].discountTypeName+''}}</view>
+                                <view class="date data-v-ec9d17d0">{{'有效期至：'+item[$orig].endTime+''}}</view>
+                                <view bindtap="__e" class="rules data-v-ec9d17d0" data-event-opts="{{[ [ 'tap',[ [ 'openShowModal',['$0'],[ [ ['unUseList','id',item[$orig].id] ] ] ] ] ] ]}}">使用规则<image class="data-v-ec9d17d0" mode="aspectFit" src="/pagesStore/static/coupon/right.png"></image>
+                                </view>
+                            </view>
+                            <image bindtap="__e" class="data-v-ec9d17d0" data-event-opts="{{[ [ 'tap',[ [ 'chooseCouponList',['$0'],[ [ ['unUseList','id',item[$orig].id] ] ] ] ] ] ]}}" mode="aspectFit" src="/pagesStore/static/coupon/checked.png" style="width:40rpx;height:40rpx;" wx:if="{{item.g2}}"></image>
+                            <image bindtap="__e" class="data-v-ec9d17d0" data-event-opts="{{[ [ 'tap',[ [ 'chooseCouponList',['$0'],[ [ ['unUseList','id',item[$orig].id] ] ] ] ] ] ]}}" mode="aspectFit" src="/pagesStore/static/coupon/unCheck.png" style="width:40rpx;height:40rpx;" wx:else></image>
+                        </view>
+                        <view class="tips_word unuse data-v-ec9d17d0" wx:if="{{!item[$orig].isCanUse}}">订单不满足使用门槛</view>
+                    </view>
+                </block>
+                <view class="empty flex item-center justify-center data-v-ec9d17d0" wx:else>
+                    <tn-empty bind:__l="__l" class="data-v-ec9d17d0" mode="data" vueId="a704e024-3"></tn-empty>
+                </view>
+            </swiper-item>
+            <swiper-item class="swiper__item data-v-ec9d17d0">
+                <block wx:if="{{$root.g3>0}}">
+                    <view class="{{['block','data-v-ec9d17d0',index===item.g4-1?'last-block':'']}}" wx:for="{{$root.l1}}" wx:key="id">
+                        <view class="left_cell data-v-ec9d17d0" style="{{'background-image:url('+item.m2+');'}}">
+                            <view class="data-v-ec9d17d0">
+                                <block wx:if="{{item[$orig].discountType===2}}">
+                                    <text class="price data-v-ec9d17d0">{{''+item[$orig].discountValueLabel+''}}</text>
+                                    <text class="unit data-v-ec9d17d0">折</text>
+                                </block>
+                                <block wx:else>
+                                    <text class="tips data-v-ec9d17d0">¥</text>
+                                    <text class="price data-v-ec9d17d0">{{''+item[$orig].discountValueLabel+''}}</text>
+                                </block>
+                                <view class="desc data-v-ec9d17d0">{{''+item.m3+''}}</view>
+                                <view class="desc data-v-ec9d17d0" wx:if="{{item[$orig].maxDiscountAmount>0}}">{{'最高优惠'+item[$orig].maxDiscountAmount+'元'}}</view>
+                            </view>
+                        </view>
+                        <view class="right_cell data-v-ec9d17d0">
+                            <view class="data-v-ec9d17d0">
+                                <view class="name data-v-ec9d17d0">{{''+item[$orig].discountTypeName+''}}</view>
+                                <view class="date data-v-ec9d17d0">{{'有效期至：'+item[$orig].endTime+''}}</view>
+                                <view bindtap="__e" class="rules data-v-ec9d17d0" data-event-opts="{{[ [ 'tap',[ [ 'openShowModal',['$0'],[ [ ['useList','id',item[$orig].id] ] ] ] ] ] ]}}">使用规则<image class="data-v-ec9d17d0" mode="aspectFit" src="/pagesStore/static/coupon/right.png"></image>
+                                </view>
+                            </view>
+                            <image bindtap="__e" class="data-v-ec9d17d0" data-event-opts="{{[ [ 'tap',[ [ 'chooseCoupon',['$0'],[ [ ['useList','id',item[$orig].id] ] ] ] ] ] ]}}" mode="aspectFit" src="/pagesStore/static/coupon/checked.png" style="width:40rpx;height:40rpx;" wx:if="{{checkCouponId===item[$orig].id}}"></image>
+                            <image bindtap="__e" class="data-v-ec9d17d0" data-event-opts="{{[ [ 'tap',[ [ 'chooseCoupon',['$0'],[ [ ['useList','id',item[$orig].id] ] ] ] ] ] ]}}" mode="aspectFit" src="/pagesStore/static/coupon/unCheck.png" style="width:40rpx;height:40rpx;" wx:else></image>
+                        </view>
+                        <view class="tips_word unuse data-v-ec9d17d0" wx:if="{{!item[$orig].isCanUse}}">订单不满足使用门槛</view>
+                    </view>
+                </block>
+                <view class="empty flex item-center justify-center data-v-ec9d17d0" wx:else>
+                    <tn-empty bind:__l="__l" class="data-v-ec9d17d0" mode="data" vueId="a704e024-4"></tn-empty>
+                </view>
+            </swiper-item>
+        </swiper>
+    </view>
+    <view class="bottom-btn data-v-ec9d17d0">
+        <uni-button bind:__l="__l" bind:tap="__e" class="common-btn data-v-ec9d17d0" data-event-opts="{{[ [ '^tap',[ ['sureChoose'] ] ] ]}}" vueId="a704e024-5" vueSlots="{{['default']}}">确认</uni-button>
+    </view>
+    <u-popup bind:__l="__l" bind:close="__e" class="data-v-ec9d17d0" closeOnClickOverlay="{{true}}" data-event-opts="{{[ [ '^close',[ ['e0'] ] ] ]}}" mode="center" round="{{10}}" safeAreaInsetBottom="{{false}}" show="{{showModal}}" vueId="a704e024-6" vueSlots="{{['default']}}">
+        <view class="popup-cell data-v-ec9d17d0">
+            <view class="title data-v-ec9d17d0">{{''+couponInfo.couponName+''}}</view>
+            <view class="tips data-v-ec9d17d0">{{''+couponInfo.remark+''}}</view>
+            <view class="choose_btn flex item-center justify-around data-v-ec9d17d0">
+                <button bindtap="__e" class="sure_btn data-v-ec9d17d0" data-event-opts="{{[ [ 'tap',[ [ 'e1',['$event'] ] ] ] ]}}">确认</button>
+            </view>
+        </view>
+    </u-popup>
+</view>

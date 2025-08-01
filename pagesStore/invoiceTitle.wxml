@@ -1,0 +1,77 @@
+<view class="data-v-3d91eadf">
+    <cu-custom bgImage="https://img.lgfw24hours.com:8443/upload/parkingManage/2023-12-21/1703145140335Theme=Light@2x.png" bind:__l="__l" class="data-v-3d91eadf" isBack="{{true}}" vueId="74abf207-1" vueSlots="{{['content']}}">
+        <view class="data-v-3d91eadf" slot="content">抬头管理</view>
+    </cu-custom>
+    <view class="invoice_title data-v-3d91eadf" wx:if="{{$root.g0>0}}">
+        <view class="data-v-3d91eadf" wx:for="{{invoiceTitleList}}" wx:for-index="__i0__" wx:key="id">
+            <view class="cell data-v-3d91eadf" wx:if="{{item.invoiceType===1}}">
+                <view class="cell_top flex item-center justify-between data-v-3d91eadf">
+                    <view class="cell_top_title flex item-center data-v-3d91eadf">
+                        <image class="data-v-3d91eadf" mode="aspectFit" src="/pagesStore/static/invoice/zhuangyong.png"></image>专用发票抬头</view>
+                    <view catchtap="__e" class="delete flex item-center data-v-3d91eadf" data-event-opts="{{[ [ 'tap',[ [ 'handleDelete',['$0'],[ [ ['invoiceTitleList','id',item.id] ] ] ] ] ] ]}}">
+                        <image class="data-v-3d91eadf" mode="aspectFit" src="/pagesStore/static/images/delete.png"></image>
+                        <view class="data-v-3d91eadf">删除</view>
+                    </view>
+                </view>
+                <view class="cell_bottom data-v-3d91eadf">
+                    <view class="cell_bottom_title data-v-3d91eadf">{{''+item.invoiceTitleContent+''}}</view>
+                    <view class="cell_bottom_cell flex item-center justify-between data-v-3d91eadf">
+                        <view class="cell_bottom_cell_title data-v-3d91eadf">{{''+item.unitDutyParagraph+''}}</view>
+                        <view bindtap="__e" class="edit flex item-center data-v-3d91eadf" data-event-opts="{{[ [ 'tap',[ [ 'handleDetail',['$0'],[ [ ['invoiceTitleList','id',item.id] ] ] ] ] ] ]}}">
+                            <image class="data-v-3d91eadf" mode="aspectFit" src="/pagesStore/static/invoice/edit.png"></image>
+                            <view class="data-v-3d91eadf">编辑</view>
+                        </view>
+                    </view>
+                </view>
+            </view>
+            <block wx:else>
+                <view class="cell data-v-3d91eadf" wx:if="{{item.titleType===1}}">
+                    <view class="cell_top flex item-center justify-between data-v-3d91eadf">
+                        <view class="cell_top_title flex item-center data-v-3d91eadf">
+                            <image class="data-v-3d91eadf" mode="aspectFit" src="/pagesStore/static/invoice/componey.png"></image>公司 · 普通发票抬头</view>
+                        <view catchtap="__e" class="delete flex item-center data-v-3d91eadf" data-event-opts="{{[ [ 'tap',[ [ 'handleDelete',['$0'],[ [ ['invoiceTitleList','id',item.id] ] ] ] ] ] ]}}">
+                            <image class="data-v-3d91eadf" mode="aspectFit" src="/pagesStore/static/images/delete.png"></image>
+                            <view class="data-v-3d91eadf">删除</view>
+                        </view>
+                    </view>
+                    <view class="cell_bottom data-v-3d91eadf">
+                        <view class="cell_bottom_title data-v-3d91eadf">{{''+item.invoiceTitleContent+''}}</view>
+                        <view class="cell_bottom_cell flex item-center justify-between data-v-3d91eadf">
+                            <view class="cell_bottom_cell_title data-v-3d91eadf">{{''+item.unitDutyParagraph+''}}</view>
+                            <view bindtap="__e" class="edit flex item-center data-v-3d91eadf" data-event-opts="{{[ [ 'tap',[ [ 'handleDetail',['$0'],[ [ ['invoiceTitleList','id',item.id] ] ] ] ] ] ]}}">
+                                <image class="data-v-3d91eadf" mode="aspectFit" src="/pagesStore/static/invoice/edit.png"></image>
+                                <view class="data-v-3d91eadf">编辑</view>
+                            </view>
+                        </view>
+                    </view>
+                </view>
+                <view class="cell data-v-3d91eadf" wx:else>
+                    <view class="cell_top flex item-center justify-between data-v-3d91eadf">
+                        <view class="cell_top_title flex item-center data-v-3d91eadf">
+                            <image class="data-v-3d91eadf" mode="aspectFit" src="/pagesStore/static/invoice/personal.png"></image>个人 · 普通发票抬头</view>
+                        <view catchtap="__e" class="delete flex item-center data-v-3d91eadf" data-event-opts="{{[ [ 'tap',[ [ 'handleDelete',['$0'],[ [ ['invoiceTitleList','id',item.id] ] ] ] ] ] ]}}">
+                            <image class="data-v-3d91eadf" mode="aspectFit" src="/pagesStore/static/images/delete.png"></image>
+                            <view class="data-v-3d91eadf">删除</view>
+                        </view>
+                    </view>
+                    <view class="cell_bottom data-v-3d91eadf">
+                        <view class="cell_bottom_title data-v-3d91eadf">{{''+item.invoiceTitleContent+''}}</view>
+                        <view class="cell_bottom_cell flex item-center justify-between data-v-3d91eadf">
+                            <view class="cell_bottom_cell_title data-v-3d91eadf">{{''+item.unitDutyParagraph+''}}</view>
+                            <view bindtap="__e" class="edit flex item-center data-v-3d91eadf" data-event-opts="{{[ [ 'tap',[ [ 'handleDetail',['$0'],[ [ ['invoiceTitleList','id',item.id] ] ] ] ] ] ]}}">
+                                <image class="data-v-3d91eadf" mode="aspectFit" src="/pagesStore/static/invoice/edit.png"></image>
+                                <view class="data-v-3d91eadf">编辑</view>
+                            </view>
+                        </view>
+                    </view>
+                </view>
+            </block>
+        </view>
+    </view>
+    <view class="empty flex item-center justify-center data-v-3d91eadf" wx:else>
+        <tn-empty bind:__l="__l" class="data-v-3d91eadf" mode="data" vueId="74abf207-2"></tn-empty>
+    </view>
+    <view class="bottom-btn data-v-3d91eadf">
+        <uni-button bind:__l="__l" bind:tap="__e" class="common-btn data-v-3d91eadf" data-event-opts="{{[ [ '^tap',[ [ 'routePage',['/pagesStore/addInvoiceTitle'] ] ] ] ]}}" vueId="74abf207-3" vueSlots="{{['default']}}">添加发票抬头</uni-button>
+    </view>
+</view>

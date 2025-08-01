@@ -1,0 +1,10 @@
+<view class="data-v-47b48d54">
+    <cu-custom bgImage="https://img.lgfw24hours.com:8443/upload/parkingManage/2023-12-21/1703145140335Theme=Light@2x.png" bind:__l="__l" class="data-v-47b48d54" isBack="{{true}}" vueId="a244c39c-1" vueSlots="{{['content']}}">
+        <view class="data-v-47b48d54" slot="content">用户服务协议</view>
+    </cu-custom>
+    <view class="container data-v-47b48d54">
+        <view class="data-v-47b48d54">
+            <rich-text nodes="{{agreementContent}}"></rich-text>
+        </view>
+    </view>
+</view>

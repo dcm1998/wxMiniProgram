@@ -1,0 +1,37 @@
+<view>
+    <cu-custom bgImage="https://img.lgfw24hours.com:8443/upload/parkingManage/2023-12-21/1703145140335Theme=Light@2x.png" bind:__l="__l" isBack="{{true}}" vueId="dcfa5a56-1" vueSlots="{{['content']}}">
+        <view slot="content">充电开票</view>
+    </cu-custom>
+    <view style="background-color:white;">
+        <view bindtap="__e" class="item flex" data-event-opts="{{[ [ 'tap',[ [ 'navTo',[0] ] ] ] ]}}" style="justify-content:space-between;">
+            <view class="flex">
+                <u-image bind:__l="__l" height="40rpx" src="/static/charging/car.png" vueId="dcfa5a56-2" width="40rpx"></u-image>
+                <view class="item-title">充电发票</view>
+            </view>
+            <view class="flex">
+                <view class="item-title" style="color:#95979E;">充电订单</view>
+                <u-image bind:__l="__l" height="40rpx" src="/static/charging/ic_right.png" vueId="dcfa5a56-3" width="40rpx"></u-image>
+            </view>
+        </view>
+    </view>
+    <view style="background-color:white;margin-top:16rpx;">
+        <view bindtap="__e" class="item flex" data-event-opts="{{[ [ 'tap',[ [ 'navToHistory',['$event'] ] ] ] ]}}" style="justify-content:space-between;">
+            <view class="flex">
+                <u-image bind:__l="__l" height="40rpx" src="/static/charging/ls.png" vueId="dcfa5a56-4" width="40rpx"></u-image>
+                <view class="item-title">开票历史</view>
+            </view>
+            <view class="flex">
+                <u-image bind:__l="__l" height="40rpx" src="/static/charging/ic_right.png" vueId="dcfa5a56-5" width="40rpx"></u-image>
+            </view>
+        </view>
+        <view bindtap="__e" class="item flex" data-event-opts="{{[ [ 'tap',[ [ 'navToHeader',['$event'] ] ] ] ]}}" style="justify-content:space-between;">
+            <view class="flex">
+                <u-image bind:__l="__l" height="40rpx" src="/static/charging/msg.png" vueId="dcfa5a56-6" width="40rpx"></u-image>
+                <view class="item-title">发票抬头</view>
+            </view>
+            <view class="flex">
+                <u-image bind:__l="__l" height="40rpx" src="/static/charging/ic_right.png" vueId="dcfa5a56-7" width="40rpx"></u-image>
+            </view>
+        </view>
+    </view>
+</view>

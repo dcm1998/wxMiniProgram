@@ -1,0 +1,66 @@
+<view class="vip-buy-detail data-v-7f4071e4">
+    <cu-custom bgImage="https://img.lgfw24hours.com:8443/upload/parkingManage/2023-12-21/1703145140335Theme=Light@2x.png" bind:__l="__l" class="data-v-7f4071e4" isBack="{{true}}" vueId="4b999bb8-1" vueSlots="{{['content']}}">
+        <view class="data-v-7f4071e4" slot="content">确认订单</view>
+    </cu-custom>
+    <view class="cell data-v-7f4071e4">
+        <view class="content data-v-7f4071e4">
+            <view class="content_item data-v-7f4071e4">
+                <view class="title data-v-7f4071e4">
+                    <image class="data-v-7f4071e4" mode="aspectFit" src="/pagesStore/static/coupon/changku.png"></image>场库名称</view>
+                <view class="word red data-v-7f4071e4">{{''+(orderInfo.warehouseName||'-')}}</view>
+            </view>
+            <view class="content_item data-v-7f4071e4">
+                <view class="title data-v-7f4071e4">
+                    <image class="data-v-7f4071e4" mode="aspectFit" src="/pagesStore/static/coupon/taocantype.png"></image>套餐类型</view>
+                <view class="word data-v-7f4071e4">{{''+(orderInfo.packageName||'-')+''}}</view>
+            </view>
+            <view class="content_item data-v-7f4071e4">
+                <view class="title data-v-7f4071e4">
+                    <image class="data-v-7f4071e4" mode="aspectFit" src="/pagesStore/static/coupon/chepai.png"></image>车牌牌号</view>
+                <view class="word data-v-7f4071e4">{{''+(plateNo||'-')+''}}</view>
+            </view>
+            <view class="content_item data-v-7f4071e4">
+                <view class="title data-v-7f4071e4">
+                    <image class="data-v-7f4071e4" mode="aspectFit" src="/pagesStore/static/coupon/kaitong.png"></image>开通时间</view>
+                <view class="word data-v-7f4071e4">{{''+(orderInfo.beginVipChoose||'-')+''}}</view>
+            </view>
+            <view class="content_item data-v-7f4071e4" wx:if="{{orderInfo.parkingSpaceNo}}">
+                <view class="title data-v-7f4071e4">
+                    <image class="data-v-7f4071e4" mode="aspectFit" src="/pagesStore/static/coupon/chepai.png"></image>车位号</view>
+                <view class="word data-v-7f4071e4">{{''+(orderInfo.parkingSpaceNo||'-')+''}}</view>
+            </view>
+            <view class="content_item data-v-7f4071e4">
+                <view class="title data-v-7f4071e4">
+                    <image class="data-v-7f4071e4" mode="aspectFit" src="/pagesStore/static/coupon/taocanprice.png"></image>套餐价格</view>
+                <view class="word data-v-7f4071e4">
+                    <text class="tips data-v-7f4071e4">¥</text>{{''+(orderInfo.packagePrice||'-')+''}}</view>
+            </view>
+            <view bindtap="__e" class="content_item data-v-7f4071e4" data-event-opts="{{[ [ 'tap',[ [ 'routeToCouponList',['$event'] ] ] ] ]}}">
+                <view class="title data-v-7f4071e4">
+                    <image class="data-v-7f4071e4" mode="aspectFit" src="/pagesStore/static/coupon/youhui.png"></image>优惠金额</view>
+                <view class="word dikou data-v-7f4071e4">
+                    <text class="desc data-v-7f4071e4">已抵扣</text>
+                    <text class="tips orange data-v-7f4071e4">¥</text>{{(discountAmount||'0.00')+''}}<image class="data-v-7f4071e4" mode="aspectFit" src="/pagesStore/static/coupon/right.png"></image>
+                </view>
+            </view>
+            <view class="content_item data-v-7f4071e4">
+                <view class="title data-v-7f4071e4">
+                    <image class="data-v-7f4071e4" mode="aspectFit" src="/pagesStore/static/coupon/shifu.png"></image>实付金额</view>
+                <view class="word money data-v-7f4071e4">
+                    <text class="tips red data-v-7f4071e4">¥</text>{{''+(actualPayment||'0.00')+''}}</view>
+            </view>
+        </view>
+        <button bindtap="__e" class="btn data-v-7f4071e4" data-event-opts="{{[ [ 'tap',[ [ 'e0',['$event'] ] ] ] ]}}">提交订单</button>
+    </view>
+    <u-popup bind:__l="__l" bind:close="__e" class="data-v-7f4071e4" closeOnClickOverlay="{{true}}" data-event-opts="{{[ [ '^close',[ ['e1'] ] ] ]}}" mode="center" round="{{10}}" safeAreaInsetBottom="{{false}}" show="{{showPopup}}" vueId="4b999bb8-2" vueSlots="{{['default']}}">
+        <view class="popup-cell data-v-7f4071e4">
+            <view class="name data-v-7f4071e4">{{'开通场库: '+(orderInfo.warehouseName||'-')+''}}</view>
+            <view class="title data-v-7f4071e4">请确认是否正确？</view>
+            <view class="tips data-v-7f4071e4">注：您可在"首页"左上角选择所属场库～</view>
+            <view class="choose_btn flex item-center justify-around data-v-7f4071e4">
+                <view bindtap="__e" class="cancel_btn data-v-7f4071e4" data-event-opts="{{[ [ 'tap',[ [ 'backToHome',['$event'] ] ] ] ]}}">修改</view>
+                <button bindtap="__e" class="sure_btn data-v-7f4071e4" data-event-opts="{{[ [ 'tap',[ [ 'handleSave',['$event'] ] ] ] ]}}" disabled="{{isLoading}}" loading="{{isLoading}}">确认</button>
+            </view>
+        </view>
+    </u-popup>
+</view>

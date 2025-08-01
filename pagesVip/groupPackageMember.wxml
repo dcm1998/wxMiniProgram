@@ -1,0 +1,23 @@
+<view class="vip_buy_record data-v-3b6726b9">
+    <cu-custom bgImage="https://img.lgfw24hours.com:8443/upload/parkingManage/2023-12-21/1703145140335Theme=Light@2x.png" bind:__l="__l" class="data-v-3b6726b9" isBack="{{true}}" vueId="317e316d-1" vueSlots="{{['content']}}">
+        <view class="data-v-3b6726b9" slot="content">团购成员</view>
+    </cu-custom>
+    <view class="common data-v-3b6726b9" wx:if="{{$root.g0>0}}">
+        <view class="cell data-v-3b6726b9" wx:for="{{carList}}" wx:for-index="__i0__" wx:key="id">
+            <view class="top-cell flex item-center justify-between data-v-3b6726b9">
+                <view class="plateNo data-v-3b6726b9">
+                    <view class="plateNo-title flex item-center data-v-3b6726b9">
+                        <view class="name data-v-3b6726b9">{{''+(item.plateNo||'')+''}}</view>
+                    </view>
+                    <view class="plateNo-desc data-v-3b6726b9">{{''+item.warehouseName+''}}</view>
+                    <view class="plateNo-desc data-v-3b6726b9">{{''+item.phoneNumber+''}}</view>
+                    <view class="plateNo-time data-v-3b6726b9">{{'会员开始时间: '+(item.beginVipTime||'-')}}</view>
+                </view>
+                <image class="data-v-3b6726b9" mode="aspectFit" src="https://img.lgfw24hours.com:8443/upload/parkingManage/2024-01-01/1704073310193Frame 691316065@2x.png"></image>
+            </view>
+        </view>
+    </view>
+    <view class="empty flex item-center justify-center data-v-3b6726b9" wx:else>
+        <tn-empty bind:__l="__l" class="data-v-3b6726b9" mode="data" vueId="317e316d-2"></tn-empty>
+    </view>
+</view>

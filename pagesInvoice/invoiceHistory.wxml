@@ -1,0 +1,67 @@
+<view class="data-v-c77353e2">
+    <cu-custom bgImage="https://img.lgfw24hours.com:8443/upload/parkingManage/2023-12-21/1703145140335Theme=Light@2x.png" bind:__l="__l" class="data-v-c77353e2" isBack="{{true}}" vueId="26f62652-1" vueSlots="{{['content']}}">
+        <view class="data-v-c77353e2" slot="content">充电开票历史</view>
+    </cu-custom>
+    <view class="invoice_history data-v-c77353e2" style="padding-top:32rpx;">
+        <view class="invoice-content data-v-c77353e2">
+            <cc-pull-scrool-view backTop="{{true}}" bind:__l="__l" class="pullScrollView data-v-c77353e2 vue-ref" data-ref="pullScroll" pullDown="{{pullDown}}" vueId="26f62652-2" vueSlots="{{['default']}}">
+                <view class="{{['block','data-v-c77353e2',index===$root.g0-1?'last-block':'']}}" wx:for="{{$root.l0}}" wx:key="index">
+                    <view class="block_top flex item-center justify-between data-v-c77353e2">
+                        <view class="flex item-center data-v-c77353e2">
+                            <image class="data-v-c77353e2" mode="aspectFit" src="/pagesCharge/static/invoice/order.png"></image>
+                            <view class="name data-v-c77353e2">充电订单</view>
+                        </view>
+                        <view class="status data-v-c77353e2" style="{{'color:'+item.m0+';'}}">{{''+item[$orig].invoiceStatusStr+''}}</view>
+                    </view>
+                    <view class="block_content data-v-c77353e2">
+                        <view class="item flex item-center data-v-c77353e2">
+                            <view class="name data-v-c77353e2">发票抬头：</view>
+                            <view class="desc data-v-c77353e2">{{''+(item[$orig].invoiceTitle||'xxx科技发展有限公司')+''}}</view>
+                        </view>
+                        <view class="item flex item-center data-v-c77353e2">
+                            <view class="name data-v-c77353e2">发票类型：</view>
+                            <view class="desc data-v-c77353e2">{{''+( (item[$orig].invoiceType===1?'普票':'专票')||'-' )+''}}</view>
+                        </view>
+                        <view class="item flex item-center data-v-c77353e2">
+                            <view class="name data-v-c77353e2">接收邮箱：</view>
+                            <view class="desc data-v-c77353e2">{{''+(item[$orig].email||'-')+''}}</view>
+                        </view>
+                        <view class="item flex item-center data-v-c77353e2" wx:if="{{item[$orig].status==='CLOSED'}}">
+                            <view class="name data-v-c77353e2">失败原因：</view>
+                            <view class="desc data-v-c77353e2">{{''+(item[$orig].remark||'-')+''}}</view>
+                        </view>
+                    </view>
+                    <view class="block_bottom flex item-center justify-between data-v-c77353e2">
+                        <view class="time flex item-center data-v-c77353e2">
+                            <image class="data-v-c77353e2" mode="aspectFit" src="/pagesCharge/static/invoice/time.png"></image>{{''+(item[$orig].createDtme||'-')+''}}</view>
+                        <view class="money data-v-c77353e2">开票金额：<text class="number data-v-c77353e2">{{''+(item[$orig].allMoney||'-')+''}}</text>元</view>
+                    </view>
+                </view>
+            </cc-pull-scrool-view>
+        </view>
+        <u-popup bind:__l="__l" bind:close="__e" class="data-v-c77353e2" closeOnClickOverlay="{{true}}" customStyle="{{margin:'0 95rpx'}}" data-event-opts="{{[ [ '^close',[ ['imgDialog'] ] ] ]}}" mode="center" round="{{16}}" safeAreaInsetBottom="{{false}}" show="{{show}}" vueId="26f62652-3" vueSlots="{{['default']}}">
+            <view class="popup-announcement data-v-c77353e2">
+                <u-image bind:__l="__l" class="data-v-c77353e2" height="454rpx" radius="16rpx" src="{{detail.invoiceImgUrl}}" vueId="{{'26f62652-4'+','+'26f62652-3'}}" width="686rpx"></u-image>
+            </view>
+        </u-popup>
+        <view class="data-v-c77353e2" style="margin-top:130rpx;text-align:center;" wx:if="{{noData}}">
+            <image mode class="data-v-c77353e2" src="/static/charging/bg_no_content.png" style="width:600rpx;height:500rpx;"></image>
+            <view class="data-v-c77353e2" style="color:#3C3D43;font-size:32rpx;margin-top:40rpx;">暂无受理中的发票申请</view>
+        </view>
+        <no-more bind:__l="__l" class="data-v-c77353e2" vueId="26f62652-5" wx:if="{{$root.g1}}"></no-more>
+        <view class="dialog-bg data-v-c77353e2" wx:if="{{sendDialog}}"></view>
+        <view class="dialog-content data-v-c77353e2" style="width:100%;bottom:0;top:unset;left:unset;transform:unset;padding:32rpx 0;" wx:if="{{sendDialog}}">
+            <view bindtap="__e" class="flex data-v-c77353e2" data-event-opts="{{[ [ 'tap',[ ['resentDialog'] ] ] ]}}" style="justify-content:flex-end;padding-right:32rpx;">
+                <u-image bind:__l="__l" class="data-v-c77353e2" height="40rpx" src="/static/charging/ic_close.png" vueId="26f62652-6" width="40rpx"></u-image>
+            </view>
+            <view class="data-v-c77353e2" style="font-size:32rpx;color:#272727;text-align:center;">重发至邮箱</view>
+            <view class="data-v-c77353e2" style="margin-top:36rpx;padding:0 32rpx;">
+                <u--input bind:__l="__l" bind:input="__e" border="bottom" class="data-v-c77353e2" clearable="{{true}}" data-event-opts="{{[ [ '^input',[ [ '__set_model',[ '','email','$event',[] ] ] ] ] ]}}" placeholder="请输入电子邮箱" value="{{email}}" vueId="26f62652-7"></u--input>
+            </view>
+            <view class="data-v-c77353e2" style="font-size:24rpx;color:#95979E;text-align:left;padding:0 32rpx;margin-top:32rpx;">电子发票需要一定时间才能重发至邮箱，请耐心等待。</view>
+            <view class="data-v-c77353e2">
+                <view bindtap="__e" class="commit-btn data-v-c77353e2" data-event-opts="{{[ [ 'tap',[ [ 'sendEmail',['$event'] ] ] ] ]}}" style="margin-top:132rpx;position:relative;">确认发送</view>
+            </view>
+        </view>
+    </view>
+</view>

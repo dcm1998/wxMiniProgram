@@ -1,0 +1,16 @@
+<view class="open-charge data-v-354610ac">
+    <cu-custom bind:__l="__l" class="data-v-354610ac" vueId="737c85da-1" vueSlots="{{['content']}}">
+        <view class="data-v-354610ac" slot="content">等待启动中</view>
+    </cu-custom>
+    <view class="bg data-v-354610ac">
+        <view class="circle_bg data-v-354610ac"></view>
+    </view>
+    <view class="btn data-v-354610ac">{{'正在启动中，请勿拔枪...'+times+'s'}}</view>
+    <view class="tips_cell data-v-354610ac">
+        <view class="title data-v-354610ac">充电tips</view>
+        <view class="desc flex item-center justify-between data-v-354610ac">
+            <view class="word data-v-354610ac">雨天建议选择室内充电站，如必须在室外充电时，开启车辆充电口和插拔充电枪时要做好遮挡，保护自身和车辆安全</view>
+            <view class="charge-img data-v-354610ac"></view>
+        </view>
+    </view>
+</view>

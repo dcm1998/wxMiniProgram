@@ -1,0 +1,8 @@
+<view bindtap="__e" class="u-divider data-v-5257fd26" data-event-opts="{{[ [ 'tap',[ [ 'click',['$event'] ] ] ] ]}}" style="{{$root.s0}}">
+    <u-line bind:__l="__l" class="data-v-5257fd26" color="{{lineColor}}" customStyle="{{leftLineStyle}}" dashed="{{dashed}}" hairline="{{hairline}}" vueId="03acad39-1"></u-line>
+    <text class="u-divider__dot data-v-5257fd26" wx:if="{{dot}}">●</text>
+    <block wx:else>
+        <text class="u-divider__text data-v-5257fd26" style="{{$root.s1}}" wx:if="{{text}}">{{text}}</text>
+    </block>
+    <u-line bind:__l="__l" class="data-v-5257fd26" color="{{lineColor}}" customStyle="{{rightLineStyle}}" dashed="{{dashed}}" hairline="{{hairline}}" vueId="03acad39-2"></u-line>
+</view>

@@ -1,0 +1,42 @@
+<view class="couponCardItemBox cardBox data-v-e72ec8c4">
+    <view class="flex_row_bet data-v-e72ec8c4" style="align-items:stretch;">
+        <view class="coupon-content-left data-v-e72ec8c4" style="{{'background:'+showStype.bgColor+';'}}">
+            <view class="coupon-content flex_column data-v-e72ec8c4">
+                <view class="topBox data-v-e72ec8c4">
+                    <image class="typeImg data-v-e72ec8c4" src="{{showStype.typeBgScr}}"></image>
+                    <view class="small typeLabel data-v-e72ec8c4" style="{{'color:'+showStype.typeTextColor+';'}}">{{convertLabel}}</view>
+                </view>
+                <view class="flex_column data-v-e72ec8c4">
+                    <view class="bold data-v-e72ec8c4" style="{{'font-size:30px;'+'color:'+showStype.textColor+';'}}" wx:if="{{item.type==3}}">{{''+$root.g0}}<label class="leftText _span data-v-e72ec8c4" style="font-size:14px;">折</label>
+                    </view>
+                    <view class="bold data-v-e72ec8c4" style="{{'font-family:PingFang SC, PingFang SC;font-weight:Bold;font-size:64rpx;'+'color:'+showStype.textColor+';'}}" wx:else>
+                        <label class="_span data-v-e72ec8c4" style="font-family:PingFang SC, PingFang SC;font-weight:600;font-size:26rpx;">￥</label>{{''+item.discountData+''}}</view>
+                    <view class="small data-v-e72ec8c4" style="{{'color:'+showStype.textColor+';'}}">{{formatDiscountLimitMsg}}</view>
+                    <view class="yhTyptText data-v-e72ec8c4" style="{{'color:'+showStype.textColor+';'+'border:'+showStype.border+';'}}">{{''+(item.couponMoneyRange==2?'服务费 电费优惠':'服务费优惠')}}</view>
+                </view>
+            </view>
+        </view>
+        <view class="coupon-content-right data-v-e72ec8c4">
+            <view class="bigbig black oneLine data-v-e72ec8c4" style="font-family:PingFang SC, PingFang SC;font-weight:500;font-size:28rpx;color:#212121;line-height:44rpx;">{{item.couponName}}</view>
+            <view class="small gray data-v-e72ec8c4" style="margin-top:10rpx;" wx:if="{{couponType==3}}">{{'失效原因：'+overReason}}</view>
+            <view class="small gray data-v-e72ec8c4" style="margin-top:10rpx;font-family:PingFang SC, PingFang SC;font-weight:400;font-size:24rpx;color:#212121;line-height:24rpx;" wx:else>{{'有效期至：'+formatValidTime}}</view>
+            <view class="small gray useTimeText flex_row data-v-e72ec8c4" style="padding:10rpx 0rpx;border-bottom:1px dashed #eaeaea;flex-wrap:wrap;" wx:if="{{$root.g1}}">
+                <view class="use data-v-e72ec8c4" style="margin-top:10rpx;">可用时段：</view>
+                <view class="data-v-e72ec8c4" wx:for="{{item.effectivePeriodList}}" wx:key="*this">
+                    <view class="usetimes data-v-e72ec8c4">{{item}}</view>
+                </view>
+            </view>
+            <view class="flex_row data-v-e72ec8c4" style="margin-top:10rpx;width:410rpx;">
+                <view class="small gray data-v-e72ec8c4" style="flex:1;" wx:if="{{showDes}}">{{item.useLimitDesc}}</view>
+                <view class="small gray oneLine data-v-e72ec8c4" style="flex:1;" wx:else>{{item.useLimitDesc}}</view>
+                <view class="flex_row_bet data-v-e72ec8c4" style="padding:1px 5px 1px 0px;width:150rpx;">
+                    <view bindtap="__e" class="data-v-e72ec8c4" data-event-opts="{{[ [ 'tap',[ [ 'showAllDes',['$event'] ] ] ] ]}}" style="padding:5rpx 5rpx 3rpx;">
+                        <image class="data-v-e72ec8c4" src="{{showDesImg}}" style="width:24rpx;height:24rpx;"></image>
+                    </view>
+                    <view bindtap="__e" class="lookAllAite data-v-e72ec8c4" data-event-opts="{{[ [ 'tap',[ [ 'actionOpenCouponStation',['$event'] ] ] ] ]}}" wx:if="{{couponType!=3}}">可用站点</view>
+                    <view class="lookAllDisabled data-v-e72ec8c4" wx:else>已失效</view>
+                </view>
+            </view>
+        </view>
+    </view>
+</view>

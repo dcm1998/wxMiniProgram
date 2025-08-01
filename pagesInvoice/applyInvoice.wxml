@@ -1,0 +1,112 @@
+<view class="invoice_header data-v-7ba7d147">
+    <u-form bind:__l="__l" class="data-v-7ba7d147 vue-ref" data-ref="uForm" errorType="message" labelPosition="left" labelStyle="{{$root.a0}}" labelWidth="180rpx" model="{{invoice}}" vueId="0d5a4ec2-1" vueSlots="{{['default']}}">
+        <u-form-item bind:__l="__l" borderBottom="{{true}}" class="data-v-7ba7d147" label="抬头类型" prop="type" vueId="{{'0d5a4ec2-2'+','+'0d5a4ec2-1'}}" vueSlots="{{['default']}}">
+            <view class="flex data-v-7ba7d147" style="position:absolute;right:16rpx;top:20rpx;">
+                <u-radio-group activeColor="#FD7704" align="right" bind:__l="__l" bind:change="__e" bind:input="__e" class="data-v-7ba7d147" data-event-opts="{{[ [ '^change',[ ['radioChange'] ] ],[ '^input',[ [ '__set_model',[ '$0','type','$event',[] ],['invoice'] ] ] ] ]}}" value="{{invoice.type}}" vueId="{{'0d5a4ec2-3'+','+'0d5a4ec2-2'}}" vueSlots="{{['default']}}">
+                    <u-radio bind:__l="__l" class="data-v-7ba7d147" customStyle="marginRight:20rpx;" label="{{item}}" name="{{item}}" vueId="{{'0d5a4ec2-4-'+index+','+'0d5a4ec2-3'}}" wx:for="{{radioType}}" wx:key="index"></u-radio>
+                </u-radio-group>
+            </view>
+        </u-form-item>
+        <u-form-item bind:__l="__l" borderBottom="{{true}}" class="data-v-7ba7d147 vue-ref" data-ref="item" label="发票抬头" prop="name" vueId="{{'0d5a4ec2-5'+','+'0d5a4ec2-1'}}" vueSlots="{{['default']}}">
+            <view bindtap="__e" class="data-v-7ba7d147" data-event-opts="{{[ [ 'tap',[ [ 'e0',['$event'] ] ] ] ]}}" style="padding-right:32rpx;">
+                <u-input bind:__l="__l" bind:input="__e" border="none" class="data-v-7ba7d147" data-event-opts="{{[ [ '^input',[ [ '__set_model',[ '$0','name','$event',[] ],['invoice'] ] ] ] ]}}" inputAlign="right" placeholder="{{invoice.type==='公司'?'请输入公司名称':'建议填写个人姓名'}}" value="{{invoice.name}}" vueId="{{'0d5a4ec2-6'+','+'0d5a4ec2-5'}}"></u-input>
+            </view>
+        </u-form-item>
+        <u-form-item bind:__l="__l" borderBottom="{{true}}" class="data-v-7ba7d147" label="发票税号" prop="number" vueId="{{'0d5a4ec2-7'+','+'0d5a4ec2-1'}}" vueSlots="{{['default']}}" wx:if="{{invoice.type==='公司'}}">
+            <view class="data-v-7ba7d147" style="padding-right:32rpx;">
+                <u-input bind:__l="__l" bind:input="__e" border="none" class="data-v-7ba7d147" data-event-opts="{{[ [ '^input',[ [ '__set_model',[ '$0','number','$event',[] ],['invoice'] ] ] ] ]}}" inputAlign="right" placeholder="请输入发票税号" value="{{invoice.number}}" vueId="{{'0d5a4ec2-8'+','+'0d5a4ec2-7'}}"></u-input>
+            </view>
+        </u-form-item>
+        <u-form-item bind:__l="__l" borderBottom="{{true}}" class="data-v-7ba7d147" label="发票内容" prop="content" vueId="{{'0d5a4ec2-9'+','+'0d5a4ec2-1'}}" vueSlots="{{['default']}}">
+            <view class="data-v-7ba7d147" style="padding-right:32rpx;">
+                <u-input bind:__l="__l" bind:input="__e" border="none" class="data-v-7ba7d147" data-event-opts="{{[ [ '^input',[ [ '__set_model',[ '$0','content','$event',[] ],['invoice'] ] ] ] ]}}" disabled="{{true}}" disabledColor="transparent" inputAlign="right" placeholder="充电订单" value="{{invoice.content}}" vueId="{{'0d5a4ec2-10'+','+'0d5a4ec2-9'}}"></u-input>
+            </view>
+        </u-form-item>
+        <u-form-item bind:__l="__l" class="data-v-7ba7d147" label="总金额" prop="price" vueId="{{'0d5a4ec2-11'+','+'0d5a4ec2-1'}}" vueSlots="{{['right']}}">
+            <view bindtap="__e" class="data-v-7ba7d147" data-event-opts="{{[ [ 'tap',[ [ 'navToDetail',['$event'] ] ] ] ]}}" slot="right" style="margin-right:24rpx;">
+                <u-icon bind:__l="__l" class="data-v-7ba7d147" color="#7E7E7E" label="{{price+'元'}}" labelColor="#FD7704" labelPos="left" name="arrow-right" vueId="{{'0d5a4ec2-12'+','+'0d5a4ec2-11'}}"></u-icon>
+            </view>
+        </u-form-item>
+        <view class="data-v-7ba7d147" style="font-size:20rpx;color:#95979E;margin-left:32rpx;position:relative;top:-10rpx;">{{'共'+invoiceCount+'张，查看详情'}}</view>
+        <view class="data-v-7ba7d147" style="background-color:#F6F6F6;padding:20rpx 32rpx;">
+            <u-text bind:__l="__l" class="data-v-7ba7d147" color="#95979E" size="24rpx" text="接收方式" vueId="{{'0d5a4ec2-13'+','+'0d5a4ec2-1'}}"></u-text>
+        </view>
+        <u-form-item bind:__l="__l" class="data-v-7ba7d147" prop="email" vueId="{{'0d5a4ec2-14'+','+'0d5a4ec2-1'}}" vueSlots="{{['default']}}">
+            <view class="data-v-7ba7d147" style="padding-right:32rpx;padding-left:40rpx;">
+                <u-input bind:__l="__l" bind:input="__e" border="none" class="data-v-7ba7d147" data-event-opts="{{[ [ '^input',[ [ '__set_model',[ '$0','email','$event',[] ],['invoice'] ] ] ] ]}}" disabledColor="transparent" placeholder="请输入电子邮箱" type="email" value="{{invoice.email}}" vueId="{{'0d5a4ec2-15'+','+'0d5a4ec2-14'}}"></u-input>
+            </view>
+        </u-form-item>
+    </u-form>
+    <view class="bottom_banner data-v-7ba7d147">
+        <view class="container data-v-7ba7d147">
+            <view bindtap="__e" class="commit-btn data-v-7ba7d147" data-event-opts="{{[ [ 'tap',[ [ 'finalSubmit',['$event'] ] ] ] ]}}">提交</view>
+        </view>
+    </view>
+    <u-popup bind:__l="__l" bind:close="__e" class="data-v-7ba7d147" closeIconPos="top-left" closeable="{{true}}" data-event-opts="{{[ [ '^close',[ ['closePopup'] ] ] ]}}" show="{{showPopup}}" vueId="0d5a4ec2-16" vueSlots="{{['default']}}">
+        <view class="data-v-7ba7d147" style="margin:25rpx auto;">
+            <u-text align="center" bind:__l="__l" class="data-v-7ba7d147" size="28rpx" text="开具电子发票" vueId="{{'0d5a4ec2-17'+','+'0d5a4ec2-16'}}"></u-text>
+        </view>
+        <u-cell-group bind:__l="__l" border="{{false}}" class="data-v-7ba7d147" vueId="{{'0d5a4ec2-18'+','+'0d5a4ec2-16'}}" vueSlots="{{['default']}}">
+            <u-cell bind:__l="__l" class="data-v-7ba7d147" vueId="{{'0d5a4ec2-19-'+index+','+'0d5a4ec2-18'}}" vueSlots="{{['title']}}" wx:for="{{invoice.type==='个人/非企业'?$root.g0:defaultList}}" wx:key="index">
+                <view class="data-v-7ba7d147" slot="title" style="display:flex;">
+                    <view class="data-v-7ba7d147" style="width:200rpx;">
+                        <u-text bind:__l="__l" class="data-v-7ba7d147" color="#7E7E7E" size="30rpx" text="{{item.title}}" vueId="{{'0d5a4ec2-20-'+index+','+'0d5a4ec2-19-'+index}}"></u-text>
+                    </view>
+                    <u-text bind:__l="__l" class="data-v-7ba7d147" size="26rpx" text="{{item.value}}" vueId="{{'0d5a4ec2-21-'+index+','+'0d5a4ec2-19-'+index}}"></u-text>
+                </view>
+            </u-cell>
+        </u-cell-group>
+        <view bindtap="__e" class="data-v-7ba7d147" data-event-opts="{{[ [ 'tap',[ [ 'e1',['$event'] ] ] ] ]}}" style="transform:rotateZ(-90deg);margin:0 auto;padding:20rpx;" wx:if="{{!showExtraList&&invoice.type==='企业单位'}}">
+            <view class="data-v-7ba7d147">
+                <u-icon bind:__l="__l" class="data-v-7ba7d147" name="arrow-left-double" size="50rpx" vueId="{{'0d5a4ec2-22'+','+'0d5a4ec2-16'}}"></u-icon>
+            </view>
+        </view>
+        <u-cell-group bind:__l="__l" border="{{false}}" class="data-v-7ba7d147" vueId="{{'0d5a4ec2-23'+','+'0d5a4ec2-16'}}" vueSlots="{{['default']}}" wx:if="{{showExtraList}}">
+            <u-cell bind:__l="__l" class="data-v-7ba7d147" vueId="{{'0d5a4ec2-24-'+index+','+'0d5a4ec2-23'}}" vueSlots="{{['title']}}" wx:for="{{extraList}}" wx:key="index">
+                <view class="data-v-7ba7d147" slot="title" style="display:flex;">
+                    <view class="data-v-7ba7d147" style="width:200rpx;">
+                        <u-text bind:__l="__l" class="data-v-7ba7d147" color="#7E7E7E" size="30rpx" text="{{item.title}}" vueId="{{'0d5a4ec2-25-'+index+','+'0d5a4ec2-24-'+index}}"></u-text>
+                    </view>
+                    <u-text bind:__l="__l" class="data-v-7ba7d147" size="26rpx" text="{{item.value}}" vueId="{{'0d5a4ec2-26-'+index+','+'0d5a4ec2-24-'+index}}"></u-text>
+                </view>
+            </u-cell>
+        </u-cell-group>
+        <view class="data-v-7ba7d147" style="margin:20rpx auto;">
+            <u-text bind:__l="__l" class="data-v-7ba7d147" color="#C4C4C4" size="22rpx" text="请确认邮箱无误，电子发票将在系统开具后发送至您的邮箱，请注意查收" vueId="{{'0d5a4ec2-27'+','+'0d5a4ec2-16'}}"></u-text>
+        </view>
+        <view class="data-v-7ba7d147" style="margin:0 50rpx;">
+            <u-button bind:__l="__l" bind:click="__e" class="data-v-7ba7d147" color="#FD7704" customStyle="margin:0;padding:0;height:95rpx;fontSize:30rpx;" data-event-opts="{{[ [ '^click',[ ['finalSubmit'] ] ] ]}}" size="large" text="确认提交" vueId="{{'0d5a4ec2-28'+','+'0d5a4ec2-16'}}"></u-button>
+        </view>
+    </u-popup>
+    <u-popup bind:__l="__l" bind:close="__e" class="data-v-7ba7d147" closeable="true" data-event-opts="{{[ [ '^close',[ ['e2'] ] ] ]}}" round="{{10}}" show="{{showTaitou}}" vueId="0d5a4ec2-29" vueSlots="{{['default']}}">
+        <view class="popup-announcement data-v-7ba7d147" style="padding:32rpx 0;">
+            <view class="popup-title data-v-7ba7d147" style="font-size:32rpx;color:#272727;text-align:center;margin-bottom:20rpx;">选中发票抬头</view>
+            <view bindtap="__e" class="item flex data-v-7ba7d147" data-event-opts="{{[ [ 'tap',[ [ 'selectInvoice',['$0',index],[ [ ['list','',index] ] ] ] ] ] ]}}" style="justify-content:space-between;" wx:for="{{list}}">
+                <view class="data-v-7ba7d147">
+                    <view class="flex data-v-7ba7d147">
+                        <view class="data-v-7ba7d147" style="font-size:28rpx;color:#3C3D43;">{{item.invoiceTitle}}</view>
+                        <view class="default data-v-7ba7d147" wx:if="{{item.isDefault==1}}">默认</view>
+                    </view>
+                    <view class="data-v-7ba7d147" style="font-size:24rpx;color:#B4B6BD;margin-top:16rpx;" wx:if="{{item.issueType==1}}">{{'邮箱：'+item.email}}</view>
+                    <view class="data-v-7ba7d147" style="font-size:24rpx;color:#B4B6BD;margin-top:16rpx;" wx:if="{{item.issueType==2}}">{{'税号：'+item.dutyParagraph}}</view>
+                </view>
+                <view class="data-v-7ba7d147" wx:if="{{item.show}}">
+                    <u-icon bind:__l="__l" class="data-v-7ba7d147" color="#FD7704" name="checkmark" size="28" vueId="{{'0d5a4ec2-30-'+index+','+'0d5a4ec2-29'}}"></u-icon>
+                </view>
+            </view>
+            <view bindtap="__e" class="commit-btn data-v-7ba7d147" data-event-opts="{{[ [ 'tap',[ [ 'goInvoiceSave',['$event'] ] ] ] ]}}" style="position:relative;margin-top:92rpx;bottom:0;">新增发票抬头</view>
+        </view>
+    </u-popup>
+    <view class="dialog-bg data-v-7ba7d147" wx:if="{{submitSuccess}}"></view>
+    <view class="dialog-content data-v-7ba7d147" wx:if="{{submitSuccess}}">
+        <view class="flex data-v-7ba7d147" style="justify-content:center;">
+            <u-image bind:__l="__l" class="data-v-7ba7d147" height="102rpx" src="/static/charging/ic_success.png" vueId="0d5a4ec2-31" width="102rpx"></u-image>
+        </view>
+        <view class="data-v-7ba7d147" style="font-size:36rpx;color:#272727;margin-top:36rpx;text-align:center;">提交成功</view>
+        <view class="dialog-content-txt data-v-7ba7d147" style="color:#3C3D43;font-size:28rpx;margin-top:36rpx;">发票会在提交后30个工作日内开具完成， 您可在开票历史中查看开具进度。</view>
+        <view class="flex data-v-7ba7d147" style="margin-top:34rpx;">
+            <view bindtap="__e" class="dialog-cancel-btn data-v-7ba7d147" data-event-opts="{{[ [ 'tap',[ [ 'goHome',['$event'] ] ] ] ]}}">返回首页</view>
+            <view bindtap="__e" class="dialog-sure-btn data-v-7ba7d147" data-event-opts="{{[ [ 'tap',[ [ 'goInvoiceHis',['$event'] ] ] ] ]}}">查看开票历史</view>
+        </view>
+    </view>
+</view>

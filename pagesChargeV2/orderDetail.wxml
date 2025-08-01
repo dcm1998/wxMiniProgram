@@ -1,0 +1,110 @@
+<view class="data-v-5ddfef74">
+    <cu-custom bgImage="https://img.lgfw24hours.com:8443/upload/parkingManage/2023-12-21/1703145140335Theme=Light@2x.png" bind:__l="__l" class="data-v-5ddfef74" isBack="{{true}}" vueId="50f18180-1" vueSlots="{{['content']}}">
+        <view class="data-v-5ddfef74" slot="content">订单详情</view>
+    </cu-custom>
+    <view class="container data-v-5ddfef74">
+        <scroll-view class="scroll-view_H data-v-5ddfef74" scrollY="true" style="{{'height:'+StatusBar-150+'px'}}">
+            <view class="data-v-5ddfef74" style="background:#FFFFFF;padding:32rpx;">
+                <view class="flex data-v-5ddfef74" hidden="{{!newStatus}}">
+                    <u-image bind:__l="__l" class="data-v-5ddfef74" height="32rpx" src="/static/charging/ic_complate.png" vueId="50f18180-2" width="32rpx"></u-image>
+                    <u-text bind:__l="__l" block="{{true}}" class="data-v-5ddfef74" color="{{statusList[newStatus].color}}" customStyle="margin-left: 12rpx;" size="28rpx" text="{{statusList[newStatus].text}}" vueId="50f18180-3"></u-text>
+                </view>
+                <view class="data-v-5ddfef74" style="margin-top:16rpx;background-color:#EBEBEB;height:2rpx;"></view>
+                <view class="data-v-5ddfef74" style="font-size:32rpx;color:#3A3A3A;margin-top:32rpx;">{{(orderData.stationName||'-')+''}}</view>
+                <view class="data-v-5ddfef74" style="font-size:24rpx;color:#95979E;margin-top:20rpx;">{{'接口编号：'+(orderData.equipmentId||'-')+''}}<image bindtap="__e" class="data-v-5ddfef74" data-event-opts="{{[ [ 'tap',[ [ 'handleCopy',['$0'],['orderData.equipmentId'] ] ] ] ]}}" src="/static/charging/copy_icon.png" style="width:24rpx;height:24rpx;"></image>
+                </view>
+                <view class="data-v-5ddfef74" style="font-size:24rpx;color:#95979E;margin-top:20rpx;">{{'设备类型：'+(orderData.equipmentType||'-')}}</view>
+                <view class="data-v-5ddfef74">
+                    <view class="flex data-v-5ddfef74" style="justify-content:space-between;margin-top:40rpx;">
+                        <view class="data-v-5ddfef74" style="font-size:28rpx;color:#95979E;">充电量</view>
+                        <view class="data-v-5ddfef74" style="font-size:28rpx;color:#3A3A3A;">{{(orderData.elect||0)+'度'}}</view>
+                    </view>
+                    <view class="flex data-v-5ddfef74" style="justify-content:space-between;margin-top:24rpx;">
+                        <view class="data-v-5ddfef74" style="font-size:28rpx;color:#95979E;">充电时间</view>
+                        <view class="data-v-5ddfef74" style="font-size:28rpx;color:#3A3A3A;">{{$root.m0}}</view>
+                    </view>
+                    <view class="data-v-5ddfef74" style="display:flex;justify-content:space-between;margin-top:24rpx;border:1px solid #66D0A5;border-radius:16rpx;padding:32rpx;background-color:#F9FFFD;">
+                        <view class="data-v-5ddfef74" style="display:flex;font-size:32rpx;">
+                            <view class="timeStart data-v-5ddfef74">开始</view>
+                            <view class="data-v-5ddfef74" style="margin-left:8rpx;line-height:40rpx;">{{$root.f0}}</view>
+                        </view>
+                        <view class="data-v-5ddfef74">
+                            <view class="data-v-5ddfef74" style="font-size:24rpx;color:#5AB9BB;">APP停止充电</view>
+                            <view class="lineView data-v-5ddfef74" style="border-bottom:1px dashed #5AB9BB;margin-top:12rpx;"></view>
+                        </view>
+                        <view class="data-v-5ddfef74" style="display:flex;font-size:32rpx;">
+                            <view class="timeEnd data-v-5ddfef74">结束</view>
+                            <view class="data-v-5ddfef74" style="margin-left:8rpx;line-height:40rpx;">{{$root.f1}}</view>
+                        </view>
+                    </view>
+                </view>
+            </view>
+            <view class="data-v-5ddfef74" style="background:#FFFFFF;padding:32rpx;margin-top:16rpx;">
+                <view class="flex_row_bet data-v-5ddfef74">
+                    <view class="data-v-5ddfef74" style="font-size:32rpx;color:#3A3A3A;">付款明细</view>
+                    <image class="data-v-5ddfef74" src="/static/icon/common/ic_vip.png" style="width:72rpx;height:34rpx;" wx:if="{{isVip}}"></image>
+                </view>
+                <view class="data-v-5ddfef74" style="margin-top:32rpx;padding-left:20rpx;">
+                    <view class="flex data-v-5ddfef74" style="justify-content:space-between;margin-top:24rpx;">
+                        <view class="data-v-5ddfef74" style="font-size:28rpx;color:#95979E;">电费</view>
+                        <view class="flex_row data-v-5ddfef74">
+                            <view class="middle gray data-v-5ddfef74" style="text-decoration:line-through;margin-right:20rpx;" wx:if="{{isVip}}">{{'¥'+$root.m1}}</view>
+                            <view class="data-v-5ddfef74" style="font-size:28rpx;color:#3A3A3A;" wx:if="{{isVip}}">{{'¥'+$root.m2}}</view>
+                            <view class="data-v-5ddfef74" style="font-size:28rpx;color:#3A3A3A;" wx:else>{{'¥'+$root.m3}}</view>
+                        </view>
+                    </view>
+                    <view class="flex data-v-5ddfef74" style="justify-content:space-between;margin-top:24rpx;">
+                        <view class="data-v-5ddfef74" style="font-size:28rpx;color:#95979E;">服务费</view>
+                        <view class="flex_row data-v-5ddfef74">
+                            <view class="middle gray data-v-5ddfef74" style="text-decoration:line-through;margin-right:20rpx;" wx:if="{{isVip}}">{{'¥'+$root.m4}}</view>
+                            <view class="data-v-5ddfef74" style="font-size:28rpx;color:#3A3A3A;" wx:if="{{isVip}}">{{'¥'+$root.m5}}</view>
+                            <view class="data-v-5ddfef74" style="font-size:28rpx;color:#3A3A3A;" wx:else>{{'¥'+$root.m6}}</view>
+                        </view>
+                    </view>
+                    <view class="flex data-v-5ddfef74" style="justify-content:space-between;margin-top:24rpx;">
+                        <view class="data-v-5ddfef74" style="font-size:28rpx;color:#95979E;">订单总金额</view>
+                        <view class="flex_row data-v-5ddfef74">
+                            <view class="middle gray data-v-5ddfef74" style="text-decoration:line-through;margin-right:20rpx;" wx:if="{{isVip}}">{{'¥'+$root.m7}}</view>
+                            <view class="data-v-5ddfef74" style="font-size:28rpx;color:#3A3A3A;" wx:if="{{isVip}}">{{'¥'+$root.m8}}</view>
+                            <view class="data-v-5ddfef74" style="font-size:28rpx;color:#3A3A3A;" wx:else>{{'¥'+$root.m9}}</view>
+                        </view>
+                    </view>
+                    <view class="flex data-v-5ddfef74" style="justify-content:space-between;margin-top:24rpx;" wx:for="{{payDetailList}}" wx:key="index">
+                        <view class="data-v-5ddfef74" style="font-size:28rpx;color:#95979E;">{{item.payChannel=='礼品卡'?'悦享卡':item.payChannel}}</view>
+                        <view class="data-v-5ddfef74" style="font-size:28rpx;color:#3A3A3A;">{{item.payMoney}}</view>
+                    </view>
+                    <view class="flex data-v-5ddfef74" style="justify-content:space-between;margin-top:24rpx;">
+                        <view class="data-v-5ddfef74" style="font-size:28rpx;color:#95979E;">总优惠</view>
+                        <view class="data-v-5ddfef74" style="font-size:28rpx;color:#B4B6BD;">{{'-¥'+$root.m10}}</view>
+                    </view>
+                    <view class="flex data-v-5ddfef74" style="justify-content:flex-end;margin-top:32rpx;">
+                        <view class="data-v-5ddfef74" style="font-size:32rpx;color:#3A3A3A;">实付</view>
+                        <view class="data-v-5ddfef74" style="font-size:32rpx;color:#FD7704;margin-left:30rpx;">{{'¥'+$root.m11}}</view>
+                    </view>
+                </view>
+            </view>
+            <view class="data-v-5ddfef74" style="background:#FFFFFF;padding:32rpx;margin-top:16rpx;">
+                <view class="data-v-5ddfef74" style="font-size:32rpx;color:#3A3A3A;">订单信息</view>
+                <view class="data-v-5ddfef74" style="margin-top:32rpx;padding-left:20rpx;">
+                    <view class="flex data-v-5ddfef74" style="justify-content:space-between;margin-bottom:28rpx;">
+                        <view class="data-v-5ddfef74" style="font-size:28rpx;color:#95979E;">订单编号</view>
+                        <view class="data-v-5ddfef74" style="font-size:28rpx;color:#3A3A3A;">{{''+orderData.chargeSeq+''}}<image bindtap="__e" class="data-v-5ddfef74" data-event-opts="{{[ [ 'tap',[ [ 'handleCopy',['$0'],['orderData.chargeSeq'] ] ] ] ]}}" src="/static/charging/copy_icon.png" style="width:24rpx;height:24rpx;"></image>
+                        </view>
+                    </view>
+                    <view class="flex data-v-5ddfef74" style="justify-content:space-between;margin-bottom:28rpx;">
+                        <view class="data-v-5ddfef74" style="font-size:28rpx;color:#95979E;">充电开始时间</view>
+                        <view class="data-v-5ddfef74" style="font-size:28rpx;color:#3A3A3A;">{{orderData.startTime||'-'}}</view>
+                    </view>
+                    <view class="flex data-v-5ddfef74" style="justify-content:space-between;margin-bottom:28rpx;">
+                        <view class="data-v-5ddfef74" style="font-size:28rpx;color:#95979E;">充电结束时间</view>
+                        <view class="data-v-5ddfef74" style="font-size:28rpx;color:#3A3A3A;">{{orderData.endTime||'-'}}</view>
+                    </view>
+                    <view class="flex data-v-5ddfef74" style="justify-content:space-between;margin-bottom:28rpx;" wx:if="{{newStatus==1||newStatus==4}}">
+                        <view class="data-v-5ddfef74" style="font-size:28rpx;color:#95979E;">支付时间</view>
+                        <view class="data-v-5ddfef74" style="font-size:28rpx;color:#3A3A3A;">{{orderData.payTime||'-'}}</view>
+                    </view>
+                </view>
+            </view>
+        </scroll-view>
+    </view>
+</view>

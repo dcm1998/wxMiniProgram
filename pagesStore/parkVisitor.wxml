@@ -1,0 +1,61 @@
+<view class="data-v-6722e7a0">
+    <cu-custom bgImage="https://img.lgfw24hours.com:8443/upload/parkingManage/2023-12-21/1703145140335Theme=Light@2x.png" bind:__l="__l" class="data-v-6722e7a0" isBack="{{true}}" vueId="7d3a8d66-1" vueSlots="{{['content']}}">
+        <view class="data-v-6722e7a0" slot="content">邀请访客</view>
+    </cu-custom>
+    <view class="block-cell data-v-6722e7a0">
+        <view class="cell data-v-6722e7a0">
+            <view bindtap="__e" class="cell-block data-v-6722e7a0" data-event-opts="{{[ [ 'tap',[ [ 'e0',['$event'] ] ] ] ]}}">
+                <view class="name flex item-center data-v-6722e7a0">
+                    <image class="png data-v-6722e7a0" mode="aspectFit" src="/pagesStore/static/visitor/storage.png"></image>场库名称</view>
+                <u-input bind:__l="__l" bind:input="__e" border="none" class="data-v-6722e7a0" clearable="{{true}}" color="#9e9e9e" customStyle="{{paddingLeft:'0',paddingTop:'30rpx',paddingBottom:'22rpx',borderBottom:'2rpx solid rgba(189,189,189,0.2)'}}" data-event-opts="{{[ [ '^input',[ [ '__set_model',[ '$0','warehouseName','$event',[] ],['userEdit'] ] ] ] ]}}" disabled="{{true}}" disabledColor="#ffffff" fontSize="28rpx" placeholder="请选择" placeholderStyle="{{color:'#9e9e9e'}}" suffixIcon="arrow-down" suffixIconStyle="color: #9e9e9e" value="{{userEdit.warehouseName}}" vueId="7d3a8d66-2"></u-input>
+            </view>
+            <view class="cell-block data-v-6722e7a0">
+                <view class="name flex item-center data-v-6722e7a0">
+                    <image class="png data-v-6722e7a0" mode="aspectFit" src="/pagesStore/static/visitor/inviteName.png"></image>邀请人姓名</view>
+                <u-input adjustPosition="{{false}}" bind:__l="__l" bind:input="__e" border="none" class="data-v-6722e7a0" clearable="{{true}}" color="#9e9e9e" customStyle="{{paddingLeft:'0',paddingTop:'30rpx',paddingBottom:'22rpx',borderBottom:'2rpx solid rgba(189,189,189,0.2)'}}" data-event-opts="{{[ [ '^input',[ [ '__set_model',[ '$0','inviteName','$event',[] ],['userEdit'] ] ] ] ]}}" fontSize="28rpx" placeholder="请输入邀请人姓名" placeholderStyle="{{color:'#9e9e9e'}}" value="{{userEdit.inviteName}}" vueId="7d3a8d66-3"></u-input>
+            </view>
+            <view class="cell-block data-v-6722e7a0">
+                <view class="name flex item-center data-v-6722e7a0">
+                    <image class="png data-v-6722e7a0" mode="aspectFit" src="/pagesStore/static/visitor/inviteAddress.png"></image>邀请人住址</view>
+                <u-input adjustPosition="{{false}}" bind:__l="__l" bind:input="__e" border="none" class="data-v-6722e7a0" clearable="{{true}}" color="#9e9e9e" customStyle="{{paddingLeft:'0',paddingTop:'30rpx',paddingBottom:'22rpx',borderBottom:'2rpx solid rgba(189,189,189,0.2)'}}" data-event-opts="{{[ [ '^input',[ [ '__set_model',[ '$0','inviteAddress','$event',[] ],['userEdit'] ] ] ] ]}}" fontSize="28rpx" placeholder="请输入邀请人住址" placeholderStyle="{{color:'#9e9e9e'}}" value="{{userEdit.inviteAddress}}" vueId="7d3a8d66-4"></u-input>
+            </view>
+            <view class="cell-block data-v-6722e7a0">
+                <view class="name flex item-center data-v-6722e7a0">
+                    <image class="png data-v-6722e7a0" mode="aspectFit" src="/pagesStore/static/visitor/visitDuration.png"></image>访问时长/天</view>
+                <u-input adjustPosition="{{false}}" bind:__l="__l" bind:input="__e" border="none" class="data-v-6722e7a0" clearable="{{true}}" color="#9e9e9e" customStyle="{{paddingLeft:'0',paddingTop:'30rpx',paddingBottom:'22rpx',borderBottom:'2rpx solid rgba(189,189,189,0.2)'}}" data-event-opts="{{[ [ '^input',[ [ '__set_model',[ '$0','visitDuration','$event',[] ],['userEdit'] ] ] ] ]}}" fontSize="28rpx" placeholder="请输入访问时长" placeholderStyle="{{color:'#9e9e9e'}}" type="number" value="{{userEdit.visitDuration}}" vueId="7d3a8d66-5"></u-input>
+            </view>
+            <view class="cell-block data-v-6722e7a0">
+                <view class="name flex item-center data-v-6722e7a0">
+                    <image class="png data-v-6722e7a0" mode="aspectFit" src="/pagesStore/static/visitor/visitorName.png"></image>访客姓名</view>
+                <u-input adjustPosition="{{false}}" bind:__l="__l" bind:input="__e" border="none" class="data-v-6722e7a0" clearable="{{true}}" color="#9e9e9e" customStyle="{{paddingLeft:'0',paddingTop:'30rpx',paddingBottom:'22rpx',borderBottom:'2rpx solid rgba(189,189,189,0.2)'}}" data-event-opts="{{[ [ '^input',[ [ '__set_model',[ '$0','visitorName','$event',[] ],['userEdit'] ] ] ] ]}}" fontSize="28rpx" placeholder="请输入访客姓名" placeholderStyle="{{color:'#9e9e9e'}}" value="{{userEdit.visitorName}}" vueId="7d3a8d66-6"></u-input>
+            </view>
+            <view class="cell-block data-v-6722e7a0">
+                <view class="name flex item-center data-v-6722e7a0">
+                    <image class="png data-v-6722e7a0" mode="aspectFit" src="/pagesStore/static/visitor/visitorPhone.png"></image>访客手机号</view>
+                <u-input adjustPosition="{{false}}" bind:__l="__l" bind:input="__e" border="none" class="data-v-6722e7a0" clearable="{{true}}" color="#9e9e9e" customStyle="{{paddingLeft:'0',paddingTop:'30rpx',paddingBottom:'22rpx',borderBottom:'2rpx solid rgba(189,189,189,0.2)'}}" data-event-opts="{{[ [ '^input',[ [ '__set_model',[ '$0','visitorPhone','$event',[] ],['userEdit'] ] ] ] ]}}" fontSize="28rpx" placeholder="请输入访客手机号" placeholderStyle="{{color:'#9e9e9e'}}" type="number" value="{{userEdit.visitorPhone}}" vueId="7d3a8d66-7"></u-input>
+            </view>
+            <view bindtap="__e" class="cell-block data-v-6722e7a0" data-event-opts="{{[ [ 'tap',[ [ 'e1',['$event'] ] ] ] ]}}">
+                <view class="name flex item-center data-v-6722e7a0">
+                    <image class="png data-v-6722e7a0" mode="aspectFit" src="/pagesStore/static/visitor/visitorPlateNo.png"></image>访客车牌号</view>
+                <u-input bind:__l="__l" bind:input="__e" border="none" class="data-v-6722e7a0" clearable="{{true}}" color="#9e9e9e" customStyle="{{paddingLeft:'0',paddingTop:'30rpx',paddingBottom:'22rpx',borderBottom:'2rpx solid rgba(189,189,189,0.2)'}}" data-event-opts="{{[ [ '^input',[ [ '__set_model',[ '$0','visitorPlateNo','$event',[] ],['userEdit'] ] ] ] ]}}" disabled="{{true}}" disabledColor="#ffffff" fontSize="28rpx" placeholder="请选择" placeholderStyle="{{color:'#9e9e9e'}}" suffixIcon="arrow-down" suffixIconStyle="color: #9e9e9e" value="{{userEdit.visitorPlateNo}}" vueId="7d3a8d66-8"></u-input>
+            </view>
+            <view bindtap="__e" class="cell-block data-v-6722e7a0" data-event-opts="{{[ [ 'tap',[ [ 'e2',['$event'] ] ] ] ]}}">
+                <view class="name flex item-center data-v-6722e7a0">
+                    <image class="png data-v-6722e7a0" mode="aspectFit" src="/pagesStore/static/visitor/visitorSex.png"></image>访客性别</view>
+                <u-input bind:__l="__l" bind:input="__e" border="none" class="data-v-6722e7a0" clearable="{{true}}" color="#9e9e9e" customStyle="{{paddingLeft:'0',paddingTop:'30rpx',paddingBottom:'22rpx',borderBottom:'2rpx solid rgba(189,189,189,0.2)'}}" data-event-opts="{{[ [ '^input',[ [ '__set_model',[ '$0','visitorSex','$event',[] ],['userEdit'] ] ] ] ]}}" disabled="{{true}}" disabledColor="#ffffff" fontSize="28rpx" placeholder="请选择" placeholderStyle="{{color:'#9e9e9e'}}" suffixIcon="arrow-down" suffixIconStyle="color: #9e9e9e" value="{{userEdit.visitorSex}}" vueId="7d3a8d66-9"></u-input>
+            </view>
+            <view bindtap="__e" class="cell-block data-v-6722e7a0" data-event-opts="{{[ [ 'tap',[ [ 'e3',['$event'] ] ] ] ]}}">
+                <view class="name flex item-center data-v-6722e7a0">
+                    <image class="png data-v-6722e7a0" mode="aspectFit" src="/pagesStore/static/visitor/visitTime.png"></image>访问日期</view>
+                <u-input bind:__l="__l" bind:input="__e" border="none" class="data-v-6722e7a0" clearable="{{true}}" color="#9e9e9e" customStyle="{{paddingLeft:'0',paddingTop:'30rpx',paddingBottom:'22rpx',borderBottom:'2rpx solid rgba(189,189,189,0.2)'}}" data-event-opts="{{[ [ '^input',[ [ '__set_model',[ '$0','visitTime','$event',[] ],['userEdit'] ] ] ] ]}}" disabled="{{true}}" disabledColor="#ffffff" fontSize="28rpx" placeholder="请选择" placeholderStyle="{{color:'#9e9e9e'}}" suffixIcon="arrow-down" suffixIconStyle="color: #9e9e9e" value="{{userEdit.visitTime}}" vueId="7d3a8d66-10"></u-input>
+            </view>
+        </view>
+    </view>
+    <view class="bottom-btn data-v-6722e7a0">
+        <uni-button bind:__l="__l" bind:tap="__e" class="common-btn data-v-6722e7a0" data-event-opts="{{[ [ '^tap',[ ['handleSave'] ] ] ]}}" vueId="7d3a8d66-11" vueSlots="{{['default']}}">保存</uni-button>
+    </view>
+    <plate-input bind:__l="__l" bind:close="__e" bind:export="__e" bind:typeChange="__e" class="data-v-6722e7a0" data-event-opts="{{[ [ '^typeChange',[ ['typeChange'] ] ],[ '^export',[ ['setPlate'] ] ],[ '^close',[ ['e4'] ] ] ]}}" plate="{{userEdit.visitorPlateNo}}" vueId="7d3a8d66-12" wx:if="{{showPlantNo}}"></plate-input>
+    <u-calendar bind:__l="__l" bind:close="__e" bind:confirm="__e" class="data-v-6722e7a0" closeOnClickOverlay="{{true}}" data-event-opts="{{[ [ '^confirm',[ ['handleConfirmTime'] ] ],[ '^close',[ ['e5'] ] ] ]}}" mode="single" monthNum="24" round="{{20}}" show="{{showTime}}" vueId="7d3a8d66-13"></u-calendar>
+    <u-action-sheet actions="{{warehouseList}}" bind:__l="__l" bind:close="__e" bind:select="__e" cancelText="取消" class="data-v-6722e7a0" data-event-opts="{{[ [ '^close',[ ['e6'] ] ],[ '^select',[ ['handleSelectWarehouse'] ] ] ]}}" safeAreaInsetBottom="true" show="{{showWarehouse}}" vueId="7d3a8d66-14"></u-action-sheet>
+    <u-action-sheet actions="{{sexList}}" bind:__l="__l" bind:close="__e" bind:select="__e" cancelText="取消" class="data-v-6722e7a0" data-event-opts="{{[ [ '^close',[ ['e7'] ] ],[ '^select',[ ['handleSelectSex'] ] ] ]}}" safeAreaInsetBottom="true" show="{{showSex}}" vueId="7d3a8d66-15"></u-action-sheet>
+</view>

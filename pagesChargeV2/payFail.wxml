@@ -1,0 +1,15 @@
+<view class="data-v-54268a26">
+    <cu-custom bgImage="https://img.lgfw24hours.com:8443/upload/parkingManage/2023-12-21/1703145140335Theme=Light@2x.png" bind:__l="__l" class="data-v-54268a26" isBack="{{false}}" vueId="30a9b88e-1" vueSlots="{{['content']}}">
+        <view class="data-v-54268a26" slot="content">支付失败</view>
+    </cu-custom>
+    <view class="container data-v-54268a26" style="{{'background-color: white;padding-top:'+StatusBar+'px'}}">
+        <view class="data-v-54268a26" style="color:#3C3D43;font-size:32rpx;text-align:center;">支付失败</view>
+        <view class="flex data-v-54268a26" style="justify-content:center;margin-top:30rpx;">
+            <u-image bind:__l="__l" class="data-v-54268a26" height="124rpx" src="/static/charging/ic_fail.png" vueId="30a9b88e-2" width="124rpx"></u-image>
+        </view>
+        <view class="data-v-54268a26" style="font-size:28rpx;color:#272727;margin-top:36rpx;text-align:center;">抱歉订单支付失败</view>
+        <view class="flex data-v-54268a26" style="margin-top:34rpx;">
+            <view bindtap="__e" class="btn data-v-54268a26" data-event-opts="{{[ [ 'tap',[ [ 'toHome',['$event'] ] ] ] ]}}" style="position:relative;bottom:0;">返回首页</view>
+        </view>
+    </view>
+</view>

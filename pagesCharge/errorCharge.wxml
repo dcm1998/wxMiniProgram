@@ -1,0 +1,26 @@
+<view class="error-charge data-v-7a427147">
+    <cu-custom bind:__l="__l" class="data-v-7a427147" isBack="{{true}}" vueId="63e78ec2-1" vueSlots="{{['content']}}">
+        <view class="data-v-7a427147" slot="content"></view>
+    </cu-custom>
+    <view class="error_word flex justify-center data-v-7a427147">
+        <view class="cell data-v-7a427147">
+            <view class="error_img data-v-7a427147"></view>
+            <view class="error_desc data-v-7a427147">启动失败</view>
+            <view class="error_tips data-v-7a427147">{{''+msg+''}}</view>
+            <view class="error_word flex item-center justify-center data-v-7a427147">
+                <image class="data-v-7a427147" mode="aspectFit" src="/pagesCharge/static/errorCharge/smile.png"></image>感谢您的耐心使用！</view>
+        </view>
+    </view>
+    <view class="car_img data-v-7a427147"></view>
+    <view bindtap="__e" class="error_btn data-v-7a427147" data-event-opts="{{[ [ 'tap',[ [ 'routeHome',['$event'] ] ] ] ]}}">返回首页</view>
+    <u-popup bind:__l="__l" bind:close="__e" class="data-v-7a427147" closeOnClickOverlay="{{true}}" data-event-opts="{{[ [ '^close',[ ['e0'] ] ] ]}}" mode="center" round="{{10}}" safeAreaInsetBottom="{{false}}" show="{{showPopup}}" vueId="63e78ec2-2" vueSlots="{{['default']}}">
+        <view class="popup-cell data-v-7a427147">
+            <view class="title data-v-7a427147">确认要放弃充电吗</view>
+            <view class="tips data-v-7a427147">请不要轻易放弃哟，再试试吧~</view>
+            <view class="choose_btn flex item-center justify-around data-v-7a427147">
+                <view bindtap="__e" class="cancel_btn data-v-7a427147" data-event-opts="{{[ [ 'tap',[ [ 'e1',['$event'] ] ] ] ]}}">取消</view>
+                <view class="sure_btn data-v-7a427147">确认</view>
+            </view>
+        </view>
+    </u-popup>
+</view>

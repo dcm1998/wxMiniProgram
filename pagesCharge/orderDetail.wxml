@@ -1,0 +1,69 @@
+<view class="order-detail data-v-126ea62a">
+    <nav-custom bind:__l="__l" class="data-v-126ea62a" isBack="{{true}}" isBackHome="{{!isDetail}}" vueId="3b66a01c-1" vueSlots="{{['content']}}">
+        <view class="data-v-126ea62a" slot="content">订单详情</view>
+    </nav-custom>
+    <view class="cell data-v-126ea62a">
+        <view class="top-cell flex item-center justify-between data-v-126ea62a">
+            <view class="word data-v-126ea62a">{{'订单'+(orderInfo.payStatus===1?'待支付':'已完成')+'!'}}</view>
+            <view class="car data-v-126ea62a"></view>
+        </view>
+        <view class="content data-v-126ea62a">
+            <view class="flex item-center content-top data-v-126ea62a">
+                <image class="data-v-126ea62a" mode="aspectFit" src="/pagesCharge/static/orderDetail/chongdian.png"></image>{{''+(orderInfo.stationName||'-')+''}}</view>
+            <view class="info flex item-center justify-between data-v-126ea62a">
+                <view class="title data-v-126ea62a">充电设备编号</view>
+                <view class="desc data-v-126ea62a">{{''+(orderInfo.connectorId||'-')+''}}</view>
+            </view>
+            <view class="info flex item-center justify-between data-v-126ea62a">
+                <view class="title data-v-126ea62a">订单编号</view>
+                <view class="desc data-v-126ea62a">{{''+(orderInfo.orderNo||'-')+''}}</view>
+            </view>
+            <view class="info flex item-center justify-between data-v-126ea62a">
+                <view class="title data-v-126ea62a">充电电量</view>
+                <view class="desc data-v-126ea62a">{{''+(orderInfo.totalPower||0)+''}}</view>
+            </view>
+            <view class="info line flex item-center justify-between data-v-126ea62a">
+                <view class="title data-v-126ea62a">充电时长</view>
+                <view class="desc data-v-126ea62a">{{''+(orderInfo.chargeDuration||0)+''}}</view>
+            </view>
+            <view class="process flex data-v-126ea62a">
+                <view class="process-img data-v-126ea62a"></view>
+                <view class="process-desc data-v-126ea62a">
+                    <view class="title data-v-126ea62a">{{''+(orderInfo.startTime||'-')+''}}</view>
+                    <view class="desc data-v-126ea62a">充电开始</view>
+                    <view class="title data-v-126ea62a">{{''+(orderInfo.endTime||'-')+''}}</view>
+                    <view class="desc data-v-126ea62a">充电结束</view>
+                </view>
+            </view>
+        </view>
+        <view class="money data-v-126ea62a">
+            <view class="money_cell flex item-center justify-between data-v-126ea62a">
+                <view class="title data-v-126ea62a">电费</view>
+                <view class="desc data-v-126ea62a">{{'¥ '+(orderInfo.totalElecMoney||0)+''}}</view>
+            </view>
+            <view class="money_cell flex item-center justify-between data-v-126ea62a">
+                <view class="title data-v-126ea62a">服务费</view>
+                <view class="desc data-v-126ea62a">{{'¥ '+(orderInfo.totalServiceMoney||0)+''}}</view>
+            </view>
+            <view class="money_cell flex item-center justify-between data-v-126ea62a">
+                <view class="title data-v-126ea62a">总计</view>
+                <view class="desc data-v-126ea62a">{{'¥ '+(orderInfo.totalMoney||0)+''}}</view>
+            </view>
+            <view bindtap="__e" class="money_cell flex item-center justify-between data-v-126ea62a" data-event-opts="{{[ [ 'tap',[ [ 'routeToCouponList',['$event'] ] ] ] ]}}">
+                <view class="title data-v-126ea62a">优惠</view>
+                <view class="dikou data-v-126ea62a">
+                    <text class="name data-v-126ea62a">已抵扣</text>
+                    <text class="unit orange data-v-126ea62a">¥</text>
+                    <text class="price data-v-126ea62a">{{''+(orderInfo.discountAmount||'0.00')+''}}</text>
+                </view>
+            </view>
+            <view class="line data-v-126ea62a"></view>
+            <view class="money_cell flex item-center justify-between data-v-126ea62a">
+                <view class="title data-v-126ea62a">实际付费</view>
+                <view class="shiji data-v-126ea62a">{{'¥ '+(orderInfo.actualPayment||0)+''}}</view>
+            </view>
+        </view>
+        <button bindtap="__e" class="btn data-v-126ea62a" data-event-opts="{{[ [ 'tap',[ [ 'handleSave',['$event'] ] ] ] ]}}" disabled="{{isLoading}}" loading="{{isLoading}}" wx:if="{{orderInfo.payStatus===1}}">立即支付</button>
+        <view bindtap="__e" class="btn data-v-126ea62a" data-event-opts="{{[ [ 'tap',[ [ 'backToHome',['$event'] ] ] ] ]}}" wx:else>返回首页</view>
+    </view>
+</view>

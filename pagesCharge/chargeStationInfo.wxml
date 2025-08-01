@@ -1,0 +1,63 @@
+<view class="data-v-2b8a804e">
+    <map class="data-v-2b8a804e" id="mymap" style="display:none;"></map>
+    <cu-custom bgImage="https://img.lgfw24hours.com:8443/upload/parkingManage/2023-12-21/1703145140335Theme=Light@2x.png" bind:__l="__l" class="data-v-2b8a804e" isBack="{{true}}" vueId="5d1dbc4d-1" vueSlots="{{['content']}}">
+        <view class="data-v-2b8a804e" slot="content">站点信息</view>
+    </cu-custom>
+    <view class="info data-v-2b8a804e">
+        <view class="_div data-v-2b8a804e" style="position:relative;">
+            <scroll-view class="scroll-view_H data-v-2b8a804e" scrollLeft="0" scrollX="true">
+                <view class="scroll-view-item_H data-v-2b8a804e" wx:for="{{pics}}" wx:for-index="__i0__" wx:key="id">
+                    <view class="scrollImage data-v-2b8a804e" style="{{'background-image:url('+item+');width: 326rpx;height: 180rpx;background-size: cover;'}}"></view>
+                </view>
+            </scroll-view>
+            <view class="pages data-v-2b8a804e">{{'共'+$root.g0+'张'}}</view>
+        </view>
+        <view class="form-cell data-v-2b8a804e">
+            <view class="station data-v-2b8a804e">{{stationInfo.stationName||'-'}}</view>
+            <view class="service data-v-2b8a804e">
+                <text class="title data-v-2b8a804e">充电服务时间</text>{{''+(stationInfo.busineHours||'-')+''}}</view>
+            <view class="flex item-center justify-between data-v-2b8a804e">
+                <view class="data-v-2b8a804e">
+                    <view class="service data-v-2b8a804e">{{stationInfo.address||'-'}}</view>
+                    <view class="distance data-v-2b8a804e">{{'距离您当前位置约 '+(distance||'0')+' km'}}</view>
+                </view>
+                <view bindtap="__e" class="navi data-v-2b8a804e" data-event-opts="{{[ [ 'tap',[ [ 'startNavi',['$event'] ] ] ] ]}}">
+                    <image class="naviImage data-v-2b8a804e" mode="aspectFit" src="/pagesCharge/static/chargeInfo/navi.png"></image>
+                    <view class="naviText data-v-2b8a804e">导航</view>
+                </view>
+            </view>
+            <view class="left_cell flex item-center data-v-2b8a804e">
+                <view class="slow_btn flex item-center justify-center data-v-2b8a804e">
+                    <view class="slow_word data-v-2b8a804e">慢</view>
+                    <text class="other data-v-2b8a804e">{{''+(stationInfo.equipmentDetailMap.occupySlow||0)+''}}</text>
+                    <text class="total data-v-2b8a804e">{{'/'+(stationInfo.equipmentDetailMap.slow||0)+''}}</text>
+                </view>
+                <view class="fast_btn flex item-center justify-center data-v-2b8a804e">
+                    <view class="fast_word data-v-2b8a804e">快</view>
+                    <text class="other data-v-2b8a804e">{{''+(stationInfo.equipmentDetailMap.occupyFast||0)+''}}</text>
+                    <text class="total data-v-2b8a804e">{{'/'+(stationInfo.equipmentDetailMap.fast||0)+''}}</text>
+                </view>
+            </view>
+        </view>
+        <view class="form-cell2 data-v-2b8a804e">
+            <view class="priceInfo flex item-center data-v-2b8a804e">
+                <view class="icon data-v-2b8a804e"></view>
+                <view class="title data-v-2b8a804e">价格详情</view>
+                <view class="time data-v-2b8a804e">（00:00-24:00）</view>
+            </view>
+            <u-read-more bind:__l="__l" class="data-v-2b8a804e vue-ref" closeText="查看更多" data-ref="uReadMore" showHeight="{{200}}" textIndent="-" toggle="{{true}}" vueId="5d1dbc4d-2" vueSlots="{{['default']}}" wx:if="{{$root.g1}}">
+                <view class="readMore data-v-2b8a804e" wx:for="{{stationInfo.chargeRuleTimeConfigList}}" wx:for-index="__i1__" wx:key="*this">
+                    <view class="time data-v-2b8a804e">{{'时间：'+(item.beginTime||'-')+' - '+(item.endTime||'-')}}</view>
+                    <view class="flex items-center justify-between data-v-2b8a804e">
+                        <view class="price data-v-2b8a804e">电费：￥<text class="number data-v-2b8a804e">{{item.electricityFee||'0'}}</text>/ 度</view>
+                        <view class="data-v-2b8a804e">服务费：￥<text class="number data-v-2b8a804e">{{item.serviceFee||'0'}}</text>/ 度</view>
+                    </view>
+                </view>
+            </u-read-more>
+        </view>
+    </view>
+    <view class="bottom_cell flex item-center data-v-2b8a804e">
+        <view bindtap="__e" class="scan-btn data-v-2b8a804e" data-event-opts="{{[ [ 'tap',[ [ 'scanCharge',['$event'] ] ] ] ]}}">
+            <image class="png data-v-2b8a804e" mode="aspectFit" src="/pagesCharge/static/chargeInfo/scan.png"></image>扫码充电</view>
+    </view>
+</view>

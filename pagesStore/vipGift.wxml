@@ -1,0 +1,69 @@
+<view class="data-v-a6c0a22e">
+    <cu-custom bgImage="https://img.lgfw24hours.com:8443/upload/parkingManage/2023-12-21/1703145140335Theme=Light@2x.png" bind:__l="__l" class="data-v-a6c0a22e" isBack="{{true}}" vueId="3152a186-1" vueSlots="{{['content']}}">
+        <view class="data-v-a6c0a22e" slot="content">帮人购买</view>
+    </cu-custom>
+    <view class="cell data-v-a6c0a22e">
+        <view class="top-cell flex item-center justify-center data-v-a6c0a22e">
+            <view class="top-cell-title data-v-a6c0a22e">
+                <view class="title data-v-a6c0a22e">帮人购买</view>
+                <view class="desc data-v-a6c0a22e">VIP Gifts</view>
+            </view>
+            <image class="data-v-a6c0a22e" mode="aspectFit" src="https://img.lgfw24hours.com:8443/upload/parkingManage/2023-11-23/1700732358691image 1085@2x.png"></image>
+        </view>
+        <view class="form-cell data-v-a6c0a22e">
+            <view class="form-item data-v-a6c0a22e">
+                <view class="form-item-title data-v-a6c0a22e">车牌号</view>
+                <view bindtap="__e" class="data-v-a6c0a22e" data-event-opts="{{[ [ 'tap',[ [ 'e0',['$event'] ] ] ] ]}}">
+                    <u-input bind:__l="__l" bind:input="__e" border="none" class="data-v-a6c0a22e" clearable="{{true}}" color="#9e9e9e" customStyle="{{paddingLeft:'0',paddingTop:'30rpx',paddingBottom:'22rpx',borderBottom:'2rpx solid rgba(189,189,189,0.2)'}}" data-event-opts="{{[ [ '^input',[ [ '__set_model',[ '','plateNo','$event',[] ] ] ] ] ]}}" disabled="{{true}}" disabledColor="#ffffff" fontSize="32rpx" placeholder="请选择车牌号" placeholderStyle="{{color:'#9e9e9e'}}" suffixIcon="arrow-down" suffixIconStyle="color: #9e9e9e" value="{{plateNo}}" vueId="3152a186-2"></u-input>
+                </view>
+            </view>
+            <view class="form-item data-v-a6c0a22e">
+                <view class="form-item-title data-v-a6c0a22e">车主手机号</view>
+                <view class="data-v-a6c0a22e">
+                    <u-input bind:__l="__l" bind:input="__e" border="none" class="data-v-a6c0a22e" clearable="{{true}}" color="#9e9e9e" customStyle="{{paddingLeft:'0',paddingTop:'30rpx',paddingBottom:'22rpx',borderBottom:'2rpx solid rgba(189,189,189,0.2)'}}" data-event-opts="{{[ [ '^input',[ [ '__set_model',[ '','phoneNumber','$event',[] ] ] ] ] ]}}" fontSize="32rpx" maxlength="11" placeholder="请输入车主手机号" placeholderStyle="{{color:'#9e9e9e'}}" suffixIcon="edit-pen" suffixIconStyle="color: #9e9e9e" type="number" value="{{phoneNumber}}" vueId="3152a186-3"></u-input>
+                </view>
+            </view>
+            <view class="form-item data-v-a6c0a22e">
+                <view class="form-item-title data-v-a6c0a22e">场库选择</view>
+                <view bindtap="__e" class="data-v-a6c0a22e" data-event-opts="{{[ [ 'tap',[ [ 'e1',['$event'] ] ] ] ]}}">
+                    <u-input bind:__l="__l" bind:input="__e" border="none" class="data-v-a6c0a22e" clearable="{{true}}" color="#9e9e9e" customStyle="{{paddingLeft:'0',paddingTop:'30rpx',paddingBottom:'22rpx',borderBottom:'2rpx solid rgba(189,189,189,0.2)'}}" data-event-opts="{{[ [ '^input',[ [ '__set_model',[ '$0','name','$event',[] ],['warehouseInfo'] ] ] ] ]}}" disabled="{{true}}" disabledColor="#ffffff" fontSize="32rpx" placeholder="请选择场库" placeholderStyle="{{color:'#9e9e9e'}}" suffixIcon="arrow-down" suffixIconStyle="color: #9e9e9e" value="{{warehouseInfo.name}}" vueId="3152a186-4"></u-input>
+                </view>
+            </view>
+            <view class="form-item data-v-a6c0a22e">
+                <view class="form-item-title data-v-a6c0a22e">开通类型</view>
+                <view bindtap="__e" class="data-v-a6c0a22e" data-event-opts="{{[ [ 'tap',[ [ 'handleChoosePackage',['$event'] ] ] ] ]}}">
+                    <u-input bind:__l="__l" bind:input="__e" border="none" class="data-v-a6c0a22e" clearable="{{true}}" color="#9e9e9e" customStyle="{{paddingLeft:'0',paddingTop:'30rpx',paddingBottom:'22rpx',borderBottom:'2rpx solid rgba(189,189,189,0.2)'}}" data-event-opts="{{[ [ '^input',[ [ '__set_model',[ '$0','name','$event',[] ],['packageInfo'] ] ] ] ]}}" disabled="{{true}}" disabledColor="#ffffff" fontSize="32rpx" placeholder="请选择开通类型" placeholderStyle="{{color:'#9e9e9e'}}" suffixIcon="arrow-down" suffixIconStyle="color: #9e9e9e" value="{{packageInfo.name}}" vueId="3152a186-5"></u-input>
+                </view>
+            </view>
+            <view class="form-item data-v-a6c0a22e">
+                <view class="form-item-title data-v-a6c0a22e">开通时间</view>
+                <view bindtap="__e" class="data-v-a6c0a22e" data-event-opts="{{[ [ 'tap',[ [ 'e2',['$event'] ] ] ] ]}}">
+                    <u-input bind:__l="__l" bind:input="__e" border="none" class="data-v-a6c0a22e" clearable="{{true}}" color="#9e9e9e" customStyle="{{paddingLeft:'0',paddingTop:'30rpx',paddingBottom:'22rpx',borderBottom:'2rpx solid rgba(189,189,189,0.2)'}}" data-event-opts="{{[ [ '^input',[ [ '__set_model',[ '','beginVipTime','$event',[] ] ] ] ] ]}}" disabled="{{true}}" disabledColor="#ffffff" fontSize="32rpx" placeholder="请选择开通时间" placeholderStyle="{{color:'#9e9e9e'}}" suffixIcon="arrow-down" suffixIconStyle="color: #9e9e9e" value="{{beginVipTime}}" vueId="3152a186-6"></u-input>
+                </view>
+            </view>
+            <block wx:if="{{warehouseInfo.vipParkSign}}">
+                <view class="form-item data-v-a6c0a22e">
+                    <view class="form-item-title data-v-a6c0a22e">区域选择</view>
+                    <view bindtap="__e" class="data-v-a6c0a22e" data-event-opts="{{[ [ 'tap',[ [ 'chooseAreaName',['$event'] ] ] ] ]}}">
+                        <u-input bind:__l="__l" bind:input="__e" border="none" class="data-v-a6c0a22e" clearable="{{true}}" color="#9e9e9e" customStyle="{{paddingLeft:'0',paddingTop:'30rpx',paddingBottom:'22rpx',borderBottom:'2rpx solid rgba(189,189,189,0.2)'}}" data-event-opts="{{[ [ '^input',[ [ '__set_model',[ '','areaName','$event',[] ] ] ] ] ]}}" disabled="{{true}}" disabledColor="#ffffff" fontSize="32rpx" placeholder="请选择" placeholderStyle="{{color:'#9e9e9e'}}" suffixIcon="arrow-down" suffixIconStyle="color: #9e9e9e" value="{{areaName}}" vueId="3152a186-7"></u-input>
+                    </view>
+                </view>
+                <view class="form-item data-v-a6c0a22e" wx:if="{{areaName}}">
+                    <view class="form-item-title data-v-a6c0a22e">车位选择</view>
+                    <view bindtap="__e" class="data-v-a6c0a22e" data-event-opts="{{[ [ 'tap',[ [ 'chooseVipParkCar',['$event'] ] ] ] ]}}">
+                        <u-input bind:__l="__l" bind:input="__e" border="none" class="data-v-a6c0a22e" clearable="{{true}}" color="#9e9e9e" customStyle="{{paddingLeft:'0',paddingTop:'30rpx',paddingBottom:'22rpx',borderBottom:'2rpx solid rgba(189,189,189,0.2)'}}" data-event-opts="{{[ [ '^input',[ [ '__set_model',[ '','parkingSpaceNo','$event',[] ] ] ] ] ]}}" disabled="{{true}}" disabledColor="#ffffff" fontSize="32rpx" placeholder="请选择" placeholderStyle="{{color:'#9e9e9e'}}" suffixIcon="arrow-down" suffixIconStyle="color: #9e9e9e" value="{{parkingSpaceNo}}" vueId="3152a186-8"></u-input>
+                    </view>
+                </view>
+            </block>
+        </view>
+    </view>
+    <view class="padding flex flex-direction data-v-a6c0a22e" style="margin-bottom:100rpx;">
+        <uni-button bind:__l="__l" bind:tap="__e" class="common-btn data-v-a6c0a22e" data-event-opts="{{[ [ '^tap',[ ['handleSave'] ] ] ]}}" vueId="3152a186-9" vueSlots="{{['default']}}">添加</uni-button>
+    </view>
+    <u-calendar bind:__l="__l" bind:close="__e" bind:confirm="__e" class="data-v-a6c0a22e" closeOnClickOverlay="{{true}}" data-event-opts="{{[ [ '^confirm',[ ['handleConfirmTime'] ] ],[ '^close',[ ['e3'] ] ] ]}}" defaultDate="{{beginVipTime}}" minDate="{{disabledTime}}" mode="single" monthNum="24" round="{{20}}" show="{{showTime}}" vueId="3152a186-10" wx:if="{{showTime}}"></u-calendar>
+    <u-action-sheet actions="{{warehouseList}}" bind:__l="__l" bind:close="__e" bind:select="__e" cancelText="取消" class="data-v-a6c0a22e" data-event-opts="{{[ [ '^close',[ ['e4'] ] ],[ '^select',[ ['handleSelectWarehouse'] ] ] ]}}" round="20" safeAreaInsetBottom="true" show="{{showWarehouse}}" title="场库选择" vueId="3152a186-11"></u-action-sheet>
+    <u-action-sheet actions="{{packageList}}" bind:__l="__l" bind:close="__e" bind:select="__e" cancelText="取消" class="data-v-a6c0a22e" data-event-opts="{{[ [ '^close',[ ['e5'] ] ],[ '^select',[ ['handleSelectPackage'] ] ] ]}}" round="20" safeAreaInsetBottom="true" show="{{showPackage}}" title="开通类型" vueId="3152a186-12"></u-action-sheet>
+    <plate-input bind:__l="__l" bind:close="__e" bind:export="__e" bind:typeChange="__e" class="data-v-a6c0a22e" data-event-opts="{{[ [ '^typeChange',[ ['typeChange'] ] ],[ '^export',[ ['setPlate'] ] ],[ '^close',[ ['e6'] ] ] ]}}" plate="{{plateNo}}" vueId="3152a186-13" wx:if="{{plateShow}}"></plate-input>
+    <u-action-sheet actions="{{areaNameList}}" bind:__l="__l" bind:close="__e" bind:select="__e" cancelText="取消" class="data-v-a6c0a22e" data-event-opts="{{[ [ '^close',[ ['e7'] ] ],[ '^select',[ ['handleSelectAreaName'] ] ] ]}}" round="20" safeAreaInsetBottom="true" show="{{showAreaName}}" title="区域选择" vueId="3152a186-14"></u-action-sheet>
+    <u-action-sheet actions="{{vipParkCarList}}" bind:__l="__l" bind:close="__e" bind:select="__e" cancelText="取消" class="data-v-a6c0a22e" data-event-opts="{{[ [ '^close',[ ['e8'] ] ],[ '^select',[ ['handleSelectVipParkCar'] ] ] ]}}" round="20" safeAreaInsetBottom="true" show="{{showVipParkCar}}" title="车位选择" vueId="3152a186-15"></u-action-sheet>
+</view>

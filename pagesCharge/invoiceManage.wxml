@@ -1,0 +1,65 @@
+<view class="invoice_manage data-v-61a0099d">
+    <cu-custom bgImage="https://img.lgfw24hours.com:8443/upload/parkingManage/2023-12-21/1703145140335Theme=Light@2x.png" bind:__l="__l" class="data-v-61a0099d" isBack="{{true}}" vueId="5b3ca9ee-1" vueSlots="{{['content']}}">
+        <view class="data-v-61a0099d" slot="content">发票管理</view>
+    </cu-custom>
+    <view class="invoice-content data-v-61a0099d">
+        <cc-pull-scrool-view backTop="{{true}}" bind:__l="__l" class="pullScrollView data-v-61a0099d vue-ref" data-ref="pullScroll" pullDown="{{pullDown}}" vueId="5b3ca9ee-2" vueSlots="{{['default']}}">
+            <view class="{{['block','data-v-61a0099d',index===$root.g0-1?'last-block':'']}}" wx:for="{{$root.l0}}" wx:key="id">
+                <view class="block_top flex item-center justify-between data-v-61a0099d">
+                    <view class="flex item-center data-v-61a0099d">
+                        <block wx:if="{{item[$orig].functionType===1}}">
+                            <image class="data-v-61a0099d" mode="aspectFit" src="/pagesCharge/static/invoice/park.png"></image>
+                            <view class="name data-v-61a0099d">停车订单</view>
+                        </block>
+                        <block wx:else>
+                            <block wx:if="{{item[$orig].functionType===2}}">
+                                <image class="data-v-61a0099d" mode="aspectFit" src="/pagesCharge/static/invoice/vip.png"></image>
+                                <view class="name data-v-61a0099d">会员订单</view>
+                            </block>
+                            <block wx:else>
+                                <block wx:if="{{item[$orig].functionType===3}}">
+                                    <image class="data-v-61a0099d" mode="aspectFit" src="/pagesCharge/static/invoice/order.png"></image>
+                                    <view class="name data-v-61a0099d">充电订单</view>
+                                </block>
+                                <block wx:else>
+                                    <block wx:if="{{item[$orig].functionType===5}}">
+                                        <image class="data-v-61a0099d" mode="aspectFit" src="/pagesCharge/static/invoice/vip.png"></image>
+                                        <view class="name data-v-61a0099d">团购订单</view>
+                                    </block>
+                                    <block wx:else>
+                                        <image class="data-v-61a0099d" mode="aspectFit" src="/pagesCharge/static/invoice/order.png"></image>
+                                        <view class="name data-v-61a0099d">-</view>
+                                    </block>
+                                </block>
+                            </block>
+                        </block>
+                    </view>
+                    <view class="status data-v-61a0099d" style="{{'color:'+item.m0+';'}}">{{''+item.m1+''}}</view>
+                </view>
+                <view class="block_content data-v-61a0099d">
+                    <view class="item flex item-center data-v-61a0099d">
+                        <view class="name data-v-61a0099d">发票抬头：</view>
+                        <view class="desc data-v-61a0099d">{{''+(item[$orig].invoiceTitleContent||'xxx科技发展有限公司')+''}}</view>
+                    </view>
+                    <view class="item flex item-center data-v-61a0099d">
+                        <view class="name data-v-61a0099d">发票类型：</view>
+                        <view class="desc data-v-61a0099d">{{''+(item[$orig].id?item[$orig].invoiceType===0?'普票':'专票':'-')+''}}</view>
+                    </view>
+                    <view class="item flex item-center data-v-61a0099d">
+                        <view class="name data-v-61a0099d">接收邮箱：</view>
+                        <view class="desc data-v-61a0099d">{{''+(item[$orig].notifyEmail||'-')+''}}</view>
+                    </view>
+                    <view class="item flex item-center data-v-61a0099d" wx:if="{{item[$orig].status==='CLOSED'}}">
+                        <view class="name data-v-61a0099d">失败原因：</view>
+                        <view class="desc data-v-61a0099d">{{''+(item[$orig].remark||'-')+''}}</view>
+                    </view>
+                </view>
+                <view class="block_bottom flex item-center justify-between data-v-61a0099d">
+                    <view class="time flex item-center data-v-61a0099d">
+                        <image class="data-v-61a0099d" mode="aspectFit" src="/pagesCharge/static/invoice/time.png"></image>{{''+(item[$orig].issueDate||'-')+''}}</view>
+                    <view class="money data-v-61a0099d">开票金额：<text class="number data-v-61a0099d">{{''+(item[$orig].totalMoney||'-')+''}}</text>元</view>
+                </view>
+            </view>
+        </cc-pull-scrool-view>
+    </view>
+</view>

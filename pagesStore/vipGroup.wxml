@@ -1,0 +1,41 @@
+<view class="data-v-6f8f0a96">
+    <cu-custom bgImage="https://img.lgfw24hours.com:8443/upload/parkingManage/2023-12-21/1703145140335Theme=Light@2x.png" bind:__l="__l" class="data-v-6f8f0a96" isBack="{{true}}" vueId="fb5a6da0-1" vueSlots="{{['content']}}">
+        <view class="data-v-6f8f0a96" slot="content">VIP客户</view>
+    </cu-custom>
+    <view class="common data-v-6f8f0a96" wx:if="{{$root.g0>0}}">
+        <cc-pull-scrool-view backTop="{{true}}" bind:__l="__l" bind:handleOnReachBottom="__e" class="pullScrollView data-v-6f8f0a96 vue-ref" data-event-opts="{{[ [ '^handleOnReachBottom',[ ['handleOnReachBottom'] ] ] ]}}" data-ref="pullScroll" pullDown="{{pullDown}}" vueId="fb5a6da0-2" vueSlots="{{['default']}}">
+            <view class="cell data-v-6f8f0a96" wx:for="{{carList}}" wx:key="id">
+                <view class="top-cell flex item-center justify-between data-v-6f8f0a96">
+                    <view class="plateNo data-v-6f8f0a96">
+                        <view class="plateNo-title flex item-center data-v-6f8f0a96">
+                            <view class="name data-v-6f8f0a96">{{''+(item.plateNo||'')+''}}</view>
+                        </view>
+                        <view class="plateNo-desc data-v-6f8f0a96">{{''+(item.warehouseName||'')+''}}</view>
+                        <view class="plateNo-desc data-v-6f8f0a96">{{''+(item.phoneNumber||'-')+''}}</view>
+                        <view class="plateNo-time data-v-6f8f0a96">{{''+(item.beginVipTime||'')+' ~ '+(item.endVipTime||'')+''}}</view>
+                    </view>
+                    <image class="data-v-6f8f0a96" mode="aspectFit" src="https://img.lgfw24hours.com:8443/upload/parkingManage/2024-01-01/1704073310193Frame 691316065@2x.png"></image>
+                </view>
+                <view class="bottom-cell flex item-center justify-between data-v-6f8f0a96">
+                    <block wx:if="{{item.id}}">
+                        <view class="data-v-6f8f0a96"></view>
+                        <view bindtap="__e" class="delete flex item-center data-v-6f8f0a96" data-event-opts="{{[ [ 'tap',[ [ 'handleRenew',['$0'],[ [ ['carList','id',item.id] ] ] ] ] ] ]}}">
+                            <image class="data-v-6f8f0a96" mode="aspectFit" src="https://img.lgfw24hours.com:8443/upload/parkingManage/2024-09-06/140846.png"></image>
+                            <view class="data-v-6f8f0a96">续费</view>
+                        </view>
+                    </block>
+                    <block wx:else>
+                        <view bindtap="__e" class="delete flex item-center data-v-6f8f0a96" data-event-opts="{{[ [ 'tap',[ [ 'handleAdd',[index] ] ] ] ]}}">
+                            <image class="data-v-6f8f0a96" mode="aspectFit" src="https://img.lgfw24hours.com:8443/upload/parkingManage/2024-09-06/140846.png"></image>
+                            <view class="data-v-6f8f0a96">编辑</view>
+                        </view>
+                        <view class="data-v-6f8f0a96"></view>
+                    </block>
+                </view>
+            </view>
+        </cc-pull-scrool-view>
+    </view>
+    <view class="empty flex item-center justify-center data-v-6f8f0a96" wx:else>
+        <tn-empty bind:__l="__l" class="data-v-6f8f0a96" mode="data" vueId="fb5a6da0-3"></tn-empty>
+    </view>
+</view>

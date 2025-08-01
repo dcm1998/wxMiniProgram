@@ -1,0 +1,27 @@
+<view class="data-v-4fe492cc">
+    <cu-custom bgImage="https://img.lgfw24hours.com:8443/upload/parkingManage/2023-12-21/1703145140335Theme=Light@2x.png" bind:__l="__l" class="data-v-4fe492cc" vueId="a6a3708c-1" vueSlots="{{['content']}}">
+        <view class="data-v-4fe492cc" slot="content">送TA心意</view>
+    </cu-custom>
+    <view class="cell data-v-4fe492cc">
+        <view class="top-cell flex item-center justify-center data-v-4fe492cc">
+            <image class="data-v-4fe492cc" mode="aspectFit" src="https://img.lgfw24hours.com:8443/upload/parkingManage/2024-02-22/1708584553284image 1131@2x.png"></image>
+        </view>
+        <view class="center_cell data-v-4fe492cc">{{'好友 '+nickName+' 送你一张优惠券'}}</view>
+        <view class="form-cell data-v-4fe492cc">
+            <view class="left_cell data-v-4fe492cc"></view>
+            <view class="right_cell data-v-4fe492cc">
+                <view class="data-v-4fe492cc">
+                    <view class="name data-v-4fe492cc">{{''+discountTypeName+''}}</view>
+                    <view class="date data-v-4fe492cc">{{'有效期至：'+endTime+''}}</view>
+                </view>
+            </view>
+            <view class="tips_word data-v-4fe492cc">待领取</view>
+        </view>
+    </view>
+    <view class="padding flex flex-direction data-v-4fe492cc">
+        <uni-button bind:__l="__l" bind:tap="__e" class="common-btn data-v-4fe492cc" data-event-opts="{{[ [ '^tap',[ ['handleGet'] ] ] ]}}" vueId="a6a3708c-2" vueSlots="{{['default']}}">立即领取</uni-button>
+    </view>
+    <view bindtap="__e" class="return_cell data-v-4fe492cc" data-event-opts="{{[ [ 'tap',[ [ 'routeToHome',['$event'] ] ] ] ]}}">
+        <text class="return_home data-v-4fe492cc">返回首页</text>
+    </view>
+</view>

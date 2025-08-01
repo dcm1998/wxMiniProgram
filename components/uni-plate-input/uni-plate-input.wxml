@@ -1,0 +1,78 @@
+<view class="so-mask data-v-d5bf861c">
+    <view class="so-plate animation-scale-up data-v-d5bf861c">
+        <view class="so-plate-head data-v-d5bf861c">
+            <view class="so-plate-type data-v-d5bf861c">
+                <radio-group bindchange="__e" class="flex data-v-d5bf861c" data-event-opts="{{[ [ 'change',[ [ 'typeChange',['$event'] ] ] ] ]}}">
+                    <label class="data-v-d5bf861c">
+                        <radio checked="{{type===1}}" class="data-v-d5bf861c" value="1"></radio>
+                        <view class="name data-v-d5bf861c">普通车牌</view>
+                    </label>
+                    <label class="data-v-d5bf861c">
+                        <radio checked="{{type===2}}" class="data-v-d5bf861c" value="2"></radio>
+                        <view class="name data-v-d5bf861c">新能源车牌</view>
+                    </label>
+                </radio-group>
+            </view>
+        </view>
+        <view class="so-plate-body data-v-d5bf861c">
+            <view bindtap="__e" class="{{['so-plate-word','data-v-d5bf861c',currentInputIndex==0?'active':'']}}" data-event-opts="{{[ [ 'tap',[ [ 'inputSwitch',['$event'] ] ] ] ]}}" data-index="0">
+                <text class="data-v-d5bf861c">{{currentInputValue[0]}}</text>
+            </view>
+            <view bindtap="__e" class="{{['so-plate-word','data-v-d5bf861c',currentInputIndex==1?'active':'']}}" data-event-opts="{{[ [ 'tap',[ [ 'inputSwitch',['$event'] ] ] ] ]}}" data-index="1">
+                <text class="data-v-d5bf861c">{{currentInputValue[1]}}</text>
+            </view>
+            <view class="so-plate-dot data-v-d5bf861c"></view>
+            <view bindtap="__e" class="{{['so-plate-word','data-v-d5bf861c',currentInputIndex==2?'active':'']}}" data-event-opts="{{[ [ 'tap',[ [ 'inputSwitch',['$event'] ] ] ] ]}}" data-index="2">
+                <text class="data-v-d5bf861c">{{currentInputValue[2]}}</text>
+            </view>
+            <view bindtap="__e" class="{{['so-plate-word','data-v-d5bf861c',currentInputIndex==3?'active':'']}}" data-event-opts="{{[ [ 'tap',[ [ 'inputSwitch',['$event'] ] ] ] ]}}" data-index="3">
+                <text class="data-v-d5bf861c">{{currentInputValue[3]}}</text>
+            </view>
+            <view bindtap="__e" class="{{['so-plate-word','data-v-d5bf861c',currentInputIndex==4?'active':'']}}" data-event-opts="{{[ [ 'tap',[ [ 'inputSwitch',['$event'] ] ] ] ]}}" data-index="4">
+                <text class="data-v-d5bf861c">{{currentInputValue[4]}}</text>
+            </view>
+            <view bindtap="__e" class="{{['so-plate-word','data-v-d5bf861c',currentInputIndex==5?'active':'']}}" data-event-opts="{{[ [ 'tap',[ [ 'inputSwitch',['$event'] ] ] ] ]}}" data-index="5">
+                <text class="data-v-d5bf861c">{{currentInputValue[5]}}</text>
+            </view>
+            <view bindtap="__e" class="{{['so-plate-word','data-v-d5bf861c',currentInputIndex==6?'active':'']}}" data-event-opts="{{[ [ 'tap',[ [ 'inputSwitch',['$event'] ] ] ] ]}}" data-index="6">
+                <text class="data-v-d5bf861c">{{currentInputValue[6]}}</text>
+            </view>
+            <view bindtap="__e" class="{{['so-plate-word','data-v-d5bf861c',currentInputIndex==7?'active':'']}}" data-event-opts="{{[ [ 'tap',[ [ 'inputSwitch',['$event'] ] ] ] ]}}" data-index="7" wx:if="{{type==2}}">
+                <text class="data-v-d5bf861c">{{currentInputValue[7]}}</text>
+            </view>
+        </view>
+        <view class="so-plate-foot data-v-d5bf861c">
+            <view class="so-plate-keyboard data-v-d5bf861c" style="{{'height:'+keyboardHeight+';'}}">
+                <view class="data-v-d5bf861c" id="keyboard">
+                    <block wx:if="{{inputType==1}}">
+                        <view bindtap="__e" class="so-plate-key data-v-d5bf861c" data-event-opts="{{[ [ 'tap',[ [ 'chooseKey',['$event'] ] ] ] ]}}" data-value="{{el}}" hoverClass="hover" wx:for="{{provinceText}}" wx:for-index="__i0__" wx:for-item="el" wx:key="*this">{{el}}</view>
+                    </block>
+                    <text class="so-plate-key fill-block data-v-d5bf861c" wx:if="{{inputType==1}}"></text>
+                    <block wx:if="{{inputType>=3}}">
+                        <view bindtap="__e" class="so-plate-key data-v-d5bf861c" data-event-opts="{{[ [ 'tap',[ [ 'chooseKey',['$event'] ] ] ] ]}}" data-value="{{el}}" hoverClass="hover" wx:for="{{numberText}}" wx:for-index="__i1__" wx:for-item="el" wx:key="*this">{{el}}</view>
+                    </block>
+                    <block wx:if="{{inputType>=2}}">
+                        <view bindtap="__e" class="so-plate-key data-v-d5bf861c" data-event-opts="{{[ [ 'tap',[ [ 'chooseKey',['$event'] ] ] ] ]}}" data-value="{{el}}" hoverClass="hover" wx:for="{{wordText}}" wx:for-index="__i2__" wx:for-item="el" wx:key="*this">{{el}}</view>
+                    </block>
+                    <block wx:if="{{inputType==3}}">
+                        <text class="so-plate-key fill-block data-v-d5bf861c" wx:for="{{fillBlock}}" wx:for-index="__i3__" wx:for-item="el" wx:key="num"></text>
+                    </block>
+                    <block wx:if="{{inputType==4}}">
+                        <view bindtap="__e" class="so-plate-key data-v-d5bf861c" data-event-opts="{{[ [ 'tap',[ [ 'chooseKey',['$event'] ] ] ] ]}}" data-value="{{el}}" hoverClass="hover" wx:for="{{lastWordText}}" wx:for-index="__i4__" wx:for-item="el" wx:key="*this">{{el}}</view>
+                    </block>
+                    <text class="so-plate-key fill-block data-v-d5bf861c" wx:if="{{inputType==4}}"></text>
+                </view>
+            </view>
+            <view class="so-plate-btn-group data-v-d5bf861c">
+                <view class="data-v-d5bf861c">
+                    <button bindtap="__e" class="so-plate-btn so-plate-btn--cancel data-v-d5bf861c" data-event-opts="{{[ [ 'tap',[ [ '$emit',['close'] ] ] ] ]}}">取消</button>
+                </view>
+                <view class="data-v-d5bf861c">
+                    <button bindtap="__e" class="so-plate-btn so-plate-btn--delete data-v-d5bf861c" data-event-opts="{{[ [ 'tap',[ [ 'deleteKey',['$event'] ] ] ] ]}}">删除</button>
+                    <button bindtap="__e" class="so-plate-btn so-plate-btn--submit data-v-d5bf861c" data-event-opts="{{[ [ 'tap',[ [ 'exportPlate',['$event'] ] ] ] ]}}">完成</button>
+                </view>
+            </view>
+        </view>
+    </view>
+    <view class="safe-area-inset-bottom data-v-d5bf861c"></view>
+</view>

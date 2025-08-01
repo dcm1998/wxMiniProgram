@@ -1,0 +1,142 @@
+<view class="data-v-5a1f1683">
+    <cu-custom bgImage="https://img.lgfw24hours.com:8443/upload/parkingManage/2023-12-21/1703145140335Theme=Light@2x.png" bind:__l="__l" class="data-v-5a1f1683" isBack="{{true}}" vueId="2c778a3a-1" vueSlots="{{['content']}}">
+        <view class="data-v-5a1f1683" slot="content">待支付订单</view>
+    </cu-custom>
+    <load-refresh bind:__l="__l" class="data-v-5a1f1683" headHeight="{{headHeight}}" showState="{{showHeadState}}" style="margin-bottom:10rpx;" textColor="{{textColor}}" vueId="2c778a3a-2" wx:if="{{downLoad}}"></load-refresh>
+    <view class="container data-v-5a1f1683">
+        <scroll-view class="scroll-view_H data-v-5a1f1683" scrollY="true" style="{{'height:'+StatusBar-150+'px'}}">
+            <view class="data-v-5a1f1683" style="background:#FFFFFF;padding:32rpx;">
+                <view class="flex data-v-5a1f1683" hidden="{{!newStatus}}" style="align-items:center;">
+                    <u-image bind:__l="__l" class="data-v-5a1f1683" height="32rpx" src="/static/charging/dangqian.png" vueId="2c778a3a-3" width="32rpx"></u-image>
+                    <view class="data-v-5a1f1683" style="font-size:40rpx;color:#3A3A3A;margin-left:6rpx;">{{''+(currentStatus||'')+''}}</view>
+                </view>
+                <view class="data-v-5a1f1683" style="margin-top:16rpx;background-color:#EBEBEB;height:2rpx;"></view>
+                <view class="data-v-5a1f1683" style="font-size:32rpx;color:#3A3A3A;margin-top:32rpx;">{{(orderData.stationName||'-')+''}}</view>
+                <view class="data-v-5a1f1683" style="font-size:24rpx;color:#95979E;margin-top:20rpx;">{{'接口编号：'+(orderData.equipmentId||'-')+''}}<image bindtap="__e" class="data-v-5a1f1683" data-event-opts="{{[ [ 'tap',[ [ 'handleCopy',['$0'],['orderData.equipmentId'] ] ] ] ]}}" src="/static/charging/copy_icon.png" style="width:24rpx;height:24rpx;"></image>
+                </view>
+                <view class="data-v-5a1f1683" style="font-size:24rpx;color:#95979E;margin-top:20rpx;">{{'设备类型：'+(orderData.equipmentType||'-')}}</view>
+                <view class="data-v-5a1f1683">
+                    <view class="flex data-v-5a1f1683" style="justify-content:space-between;margin-top:40rpx;">
+                        <view class="data-v-5a1f1683" style="font-size:28rpx;color:#95979E;">充电量</view>
+                        <view class="data-v-5a1f1683" style="font-size:28rpx;color:#3A3A3A;">{{(orderData.elect||0)+'度'}}</view>
+                    </view>
+                    <view class="flex data-v-5a1f1683" style="justify-content:space-between;margin-top:24rpx;">
+                        <view class="data-v-5a1f1683" style="font-size:28rpx;color:#95979E;">充电时间</view>
+                        <view class="data-v-5a1f1683" style="font-size:28rpx;color:#3A3A3A;">{{$root.m0}}</view>
+                    </view>
+                    <view class="data-v-5a1f1683" style="display:flex;justify-content:space-between;margin-top:24rpx;border:1px solid #66D0A5;border-radius:16rpx;padding:32rpx;background-color:#F9FFFD;">
+                        <view class="data-v-5a1f1683" style="display:flex;font-size:32rpx;">
+                            <view class="timeStart data-v-5a1f1683">开始</view>
+                            <view class="data-v-5a1f1683" style="margin-left:8rpx;line-height:40rpx;">{{$root.f0}}</view>
+                        </view>
+                        <view class="data-v-5a1f1683">
+                            <view class="data-v-5a1f1683" style="font-size:24rpx;color:#5AB9BB;">APP停止充电</view>
+                            <view class="lineView data-v-5a1f1683" style="border-bottom:1px dashed #5AB9BB;margin-top:12rpx;"></view>
+                        </view>
+                        <view class="data-v-5a1f1683" style="display:flex;font-size:32rpx;">
+                            <view class="timeEnd data-v-5a1f1683">结束</view>
+                            <view class="data-v-5a1f1683" style="margin-left:8rpx;line-height:40rpx;">{{$root.f1}}</view>
+                        </view>
+                    </view>
+                </view>
+            </view>
+            <view class="data-v-5a1f1683" style="background:#FFFFFF;padding:32rpx;margin-top:16rpx;">
+                <view class="flex_row_bet data-v-5a1f1683">
+                    <view class="data-v-5a1f1683" style="font-size:32rpx;color:#3A3A3A;">费用明细</view>
+                </view>
+                <view class="data-v-5a1f1683" style="margin-top:32rpx;padding-left:20rpx;">
+                    <view class="flex data-v-5a1f1683" style="justify-content:space-between;margin-top:24rpx;align-items:center;">
+                        <view class="data-v-5a1f1683" style="font-size:28rpx;color:#95979E;">电费</view>
+                        <view class="flex_row data-v-5a1f1683">
+                            <view class="data-v-5a1f1683" style="font-size:28rpx;color:#3A3A3A;">{{'¥'+$root.m1}}</view>
+                        </view>
+                    </view>
+                    <view class="flex data-v-5a1f1683" style="justify-content:space-between;margin-top:24rpx;align-items:center;">
+                        <view class="data-v-5a1f1683" style="font-size:28rpx;color:#95979E;">服务费</view>
+                        <view class="flex_row data-v-5a1f1683">
+                            <view class="data-v-5a1f1683" style="font-size:28rpx;color:#3A3A3A;">{{'¥'+$root.m2}}</view>
+                        </view>
+                    </view>
+                    <view class="flex data-v-5a1f1683" style="justify-content:space-between;margin-top:24rpx;align-items:center;">
+                        <view class="data-v-5a1f1683" style="font-size:28rpx;color:#95979E;">订单总金额</view>
+                        <view class="flex_row data-v-5a1f1683">
+                            <view class="data-v-5a1f1683" style="font-size:28rpx;color:#3A3A3A;">{{'¥'+$root.m3}}</view>
+                        </view>
+                    </view>
+                    <view class="flex data-v-5a1f1683" style="justify-content:space-between;margin-top:28rpx;align-items:center;" wx:if="{{discount.totalDiscountMoney!=0&&station_coupon_pay!=0}}">
+                        <view class="data-v-5a1f1683" style="font-size:28rpx;color:#95979E;">限时折扣</view>
+                        <view class="data-v-5a1f1683" style="font-size:28rpx;color:#246bfd;font-weight:700;">{{'-¥'+(station_coupon_pay||0)}}</view>
+                    </view>
+                    <view class="flex data-v-5a1f1683" style="justify-content:space-between;margin-top:28rpx;align-items:center;" wx:if="{{$root.g0}}">
+                        <view class="data-v-5a1f1683" style="font-size:28rpx;color:#95979E;">消费券</view>
+                        <view bindtap="__e" class="order-item-r _div data-v-5a1f1683" data-event-opts="{{[ [ 'tap',[ [ 'selectCoupon',['$event'] ] ] ] ]}}">
+                            <text class="data-v-5a1f1683" style="{{couponLableStyle}}">{{showCouponNumber}}</text>
+                            <text class="iconfont icon-youjiantou data-v-5a1f1683"></text>
+                        </view>
+                    </view>
+                    <view class="flex data-v-5a1f1683" style="justify-content:flex-end;margin-top:32rpx;align-items:center;">
+                        <view class="data-v-5a1f1683" style="font-size:32rpx;color:#3A3A3A;">应付</view>
+                        <view class="data-v-5a1f1683" style="font-size:32rpx;color:#246bfd;margin-left:30rpx;">{{'¥ '+(sumMoeny||0)}}</view>
+                    </view>
+                    <u-popup bind:__l="__l" class="data-v-5a1f1683" mode="bottom" show="{{showCoupon}}" vueId="2c778a3a-4" vueSlots="{{['default']}}">
+                        <view class="data-v-5a1f1683" style="display:flex;justify-content:space-between;padding:20rpx;">
+                            <view class="data-v-5a1f1683" style="text-align:center;width:100%;color:#555;">我的消费券</view>
+                            <u-icon bind:__l="__l" bind:click="__e" class="data-v-5a1f1683" data-event-opts="{{[ [ '^click',[ ['closeCoupon'] ] ] ]}}" name="close" vueId="{{'2c778a3a-5'+','+'2c778a3a-4'}}"></u-icon>
+                        </view>
+                        <view class="couponcard-out data-v-5a1f1683" wx:if="{{$root.g1>0}}">
+                            <view class="couponcard data-v-5a1f1683" style="{{'justify-content:space-between;padding-right:20rpx;'+'background:'+(index===couponIndex?'rgba(146, 37, 42, 0.1);':'#fff')+';'}}" wx:for="{{$root.l0}}" wx:key="userCouponId">
+                                <view class="data-v-5a1f1683" style="display:flex;">
+                                    <view class="coupon-left data-v-5a1f1683">
+                                        <view class="price-con data-v-5a1f1683" wx:if="{{item[$orig].type!=3}}">￥<text class="price-num data-v-5a1f1683">{{item[$orig].discountData}}</text>
+                                        </view>
+                                        <view class="price-con size-small data-v-5a1f1683" wx:if="{{item[$orig].type==3}}">
+                                            <text class="price-num data-v-5a1f1683">{{item.m4.value}}</text>
+                                        </view>
+                                        <view class="{{[ 'data-v-5a1f1683','tips '+(couponType===3?'guoqi-color':'') ]}}" wx:if="{{item[$orig].type==1}}">{{'满'+item[$orig].needMoney+'元可用'}}</view>
+                                        <view class="{{[ 'data-v-5a1f1683','tips '+(couponType===3?'guoqi-color':'') ]}}" wx:if="{{item[$orig].type==2}}">{{'满'+item[$orig].needMoney+'元可用'}}</view>
+                                        <view class="{{[ 'data-v-5a1f1683','tips '+(couponType===3?'guoqi-color':'') ]}}" wx:if="{{item[$orig].type==3}}">{{''+item.m5.label}}</view>
+                                        <view class="round round-top data-v-5a1f1683"></view>
+                                        <view class="round round-bottom data-v-5a1f1683"></view>
+                                    </view>
+                                    <view class="coupon-right data-v-5a1f1683">
+                                        <view class="name data-v-5a1f1683">{{item[$orig].couponName}}</view>
+                                        <view class="time data-v-5a1f1683">{{item[$orig].startTime+'~'+item[$orig].endTime}}</view>
+                                        <view class="bottom data-v-5a1f1683">
+                                            <view class="info data-v-5a1f1683">{{''+(item[$orig].discountMsg||item[$orig].useLimitDesc||'')}}</view>
+                                        </view>
+                                    </view>
+                                </view>
+                                <u-checkbox-group bind:__l="__l" bind:change="__e" bind:input="__e" class="data-v-5a1f1683" data-event-opts="{{[ [ '^change',[ ['chooseCoupon'] ] ],[ '^input',[ [ '__set_model',[ '','checked','$event',[] ] ] ] ] ]}}" placement="row" size="32rpx" value="{{checked}}" vueId="{{'2c778a3a-6-'+index+','+'2c778a3a-4'}}" vueSlots="{{['default']}}">
+                                    <u-checkbox activeColor="#246bfd" bind:__l="__l" class="data-v-5a1f1683" name="{{item[$orig].userCouponId}}" shape="circle" vueId="{{'2c778a3a-7-'+index+','+'2c778a3a-6-'+index}}"></u-checkbox>
+                                </u-checkbox-group>
+                            </view>
+                        </view>
+                        <view class="data-v-5a1f1683" style="text-align:center;" wx:else>
+                            <image class="data-v-5a1f1683" src="/static/charging/cost.png" style="width:240rpx;height:240rpx;margin:50rpx auto 0;display:block;"></image>
+                            <view class="data-v-5a1f1683" style="margin:42rpx auto 24rpx;color:#969798;font-size:32rpx;">暂无可用消费券</view>
+                        </view>
+                    </u-popup>
+                </view>
+            </view>
+            <view class="data-v-5a1f1683" style="background:#FFFFFF;padding:32rpx;margin-top:16rpx;">
+                <view class="data-v-5a1f1683" style="font-size:32rpx;color:#3A3A3A;">订单信息</view>
+                <view class="data-v-5a1f1683" style="margin-top:32rpx;padding-left:20rpx;">
+                    <view class="flex data-v-5a1f1683" style="justify-content:space-between;margin-bottom:28rpx;">
+                        <view class="data-v-5a1f1683" style="font-size:28rpx;color:#95979E;">订单编号</view>
+                        <view class="data-v-5a1f1683" style="font-size:28rpx;color:#3A3A3A;">{{''+orderData.chargeSeq+''}}<image bindtap="__e" class="data-v-5a1f1683" data-event-opts="{{[ [ 'tap',[ [ 'handleCopy',['$0'],['orderData.chargeSeq'] ] ] ] ]}}" src="/static/charging/copy_icon.png" style="width:24rpx;height:24rpx;"></image>
+                        </view>
+                    </view>
+                    <view class="flex data-v-5a1f1683" style="justify-content:space-between;margin-bottom:28rpx;">
+                        <view class="data-v-5a1f1683" style="font-size:28rpx;color:#95979E;">充电开始时间</view>
+                        <view class="data-v-5a1f1683" style="font-size:28rpx;color:#3A3A3A;">{{orderData.startTime||'-'}}</view>
+                    </view>
+                    <view class="flex data-v-5a1f1683" style="justify-content:space-between;margin-bottom:28rpx;">
+                        <view class="data-v-5a1f1683" style="font-size:28rpx;color:#95979E;">充电结束时间</view>
+                        <view class="data-v-5a1f1683" style="font-size:28rpx;color:#3A3A3A;">{{orderData.endTime||'-'}}</view>
+                    </view>
+                </view>
+            </view>
+        </scroll-view>
+        <view bindtap="__e" class="commit-btn data-v-5a1f1683" data-event-opts="{{[ [ 'tap',[ [ 'e0',['$event'] ] ] ] ]}}" wx:if="{{newStatus==3&&chargeMode==6}}">立即支付</view>
+    </view>
+</view>
